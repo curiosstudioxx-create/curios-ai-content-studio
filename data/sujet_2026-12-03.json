@@ -1,11 +1,12 @@
 {
-  "titre": "La guerre la plus inutile de l'Histoire",
-  "angle_humour": "Traiter un conflit international majeur comme une dispute de cours de récréation entre deux monarques qui n'avaient vraiment rien d'autre à faire de leurs journées.",
+  "titre": "La guerre entre le Salvador et le Honduras déclenchée par un match de football",
+  "angle_humour": "Quand ton amour pour le ballon rond est tellement toxique qu'il provoque un conflit armé international.",
   "faits": [
-    "En 1859, le Liechtenstein a envoyé 80 soldats à la guerre contre l'Italie.",
-    "Ils sont the_restris avec 81 hommes car ils se sont fait un ami italien en chemin.",
-    "Bilan des pertes : zéro mort au combat, mais un welche (fromage) en trop dans les rations."
+    "En juin 1969, le Salvador et le Honduras disputent trois matchs de barrage houleux pour se qualifier pour la Coupe du monde de football de 1970.",
+    "Le 14 juillet 1969, sur fond de tensions migratoires et agraires, l'armée salvadorienne lance une offensive militaire contre le Honduras.",
+    "Le cessez-le-feu est signé le 18 juillet 1969 après l'intervention de l'Organisation des États américains, laissant un bilan de plusieurs milliers de morts."
   ],
+  "avertissement": "",
   "duree_cible_sec": 45,
   "id": "2026-12-03-001",
   "statut": "propose",
