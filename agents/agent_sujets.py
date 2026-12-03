@@ -4,11 +4,16 @@ CLE = os.environ["GEMINI_API_KEY"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 PROMPT = """Tu es l'agent Sujets de CURIOS, une chaîne de vidéos courtes françaises, drôles et absurdes.
-Propose UN sujet de vidéo basé sur une anecdote étonnante et VRAIE.
+Propose UN sujet de vidéo basé sur une anecdote étonnante, célèbre et facile à vérifier.
+Règles strictes :
+- N'invente AUCUN détail, nom, chiffre ou date. En cas de doute, choisis un autre sujet.
+- Écris en français correct, sans mot inventé ni mot étranger.
+- Donne 3 faits courts, précis et vérifiables, avec les dates exactes.
+- Si l'anecdote est controversée ou peut être une légende, dis-le dans le champ "avertissement".
+- Le titre doit correspondre exactement aux faits.
+- Pas de harcèlement ni de discrimination.
 Réponds uniquement avec un objet JSON de ce format, sans aucun autre texte :
-{"titre": "...", "angle_humour": "...", "faits": ["...", "..."], "duree_cible_sec": 45}
-Pas de harcèlement ni de discrimination. Si tu n'es pas sûr d'un fait, choisis un autre sujet."""
-
+{"titre": "...", "angle_humour": "...", "faits": ["...", "...", "..."], "avertissement": "... ou vide", "duree_cible_sec": 45}"""
 
 def appeler(url, corps=None):
     data = json.dumps(corps).encode() if corps else None
