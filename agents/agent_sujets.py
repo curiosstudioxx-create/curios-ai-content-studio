@@ -5,7 +5,7 @@ BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 PROMPT = """Tu es l'agent Sujets de CURIOS, une chaîne de vidéos courtes françaises, drôles et absurdes.
 Propose UN sujet de vidéo basé sur une anecdote étonnante et VRAIE.
-Réponds uniquement avec un JSON de ce format :
+Réponds uniquement avec un objet JSON de ce format, sans aucun autre texte :
 {"titre": "...", "angle_humour": "...", "faits": ["...", "..."], "duree_cible_sec": 45}
 Pas de harcèlement ni de discrimination. Si tu n'es pas sûr d'un fait, choisis un autre sujet."""
 
@@ -15,8 +15,15 @@ def appeler(url, corps=None):
     req = urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": CLE}
     )
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=90) as r:
         return json.load(r)
+
+
+def extraire_json(texte):
+    debut, fin = texte.find("{"), texte.rfind("}")
+    if debut == -1 or fin == -1:
+        raise ValueError("pas de JSON dans la réponse : " + texte[:200])
+    return json.loads(texte[debut : fin + 1])
 
 
 modeles = appeler(BASE + "/models?pageSize=200")["models"]
@@ -26,31 +33,32 @@ noms = [
     if "generateContent" in m.get("supportedGenerationMethods", [])
 ]
 interdits = ("preview", "exp", "image", "tts", "live", "audio", "robotics", "computer")
-candidats = sorted(
-    [n for n in noms if ("flash" in n or "gemma" in n) and not any(x in n for x in interdits)],
-    reverse=True,
-)
+valides = [
+    n for n in noms
+    if ("flash" in n or "gemma" in n) and not any(x in n for x in interdits)
+]
+gemini = sorted([n for n in valides if n.startswith("gemini")], reverse=True)
+autres = sorted([n for n in valides if not n.startswith("gemini")], reverse=True)
+candidats = gemini + autres
 print("Modèles à essayer :", candidats)
 
-corps = {
-    "contents": [{"parts": [{"text": PROMPT}]}],
-    "generationConfig": {"responseMimeType": "application/json"},
-}
-rep = None
-for modele in candidats[:8]:
+corps = {"contents": [{"parts": [{"text": PROMPT}]}]}
+sujet = None
+for modele in candidats[:10]:
     try:
         rep = appeler(f"{BASE}/models/{modele}:generateContent", corps)
+        parties = rep["candidates"][0]["content"]["parts"]
+        texte = "".join(p.get("text", "") for p in parties if not p.get("thought"))
+        sujet = extraire_json(texte)
         print("OK avec :", modele)
         break
     except urllib.error.HTTPError as e:
-        print("ECHEC", modele, e.code, e.read().decode()[:300])
+        print("ECHEC", modele, e.code, e.read().decode()[:200])
+    except Exception as e:
+        print("ECHEC", modele, repr(e)[:300])
 
-if rep is None:
-    raise SystemExit("Aucun modèle n'a répondu (voir les messages ci-dessus).")
-
-sujet = json.loads(rep["candidates"][0]["content"]["parts"][0]["text"])
-if isinstance(sujet, list):
-    sujet = sujet[0]
+if sujet is None:
+    raise SystemExit("Aucun modèle n'a fonctionné (voir les messages ci-dessus).")
 
 date = datetime.date.today().isoformat()
 sujet["id"] = date + "-001"
