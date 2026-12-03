@@ -1,0 +1,22 @@
+name: Agent Sujets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sujets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Générer un sujet
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: python3 agents/agent_sujets.py
+      - name: Enregistrer
+        run: |
+          git config user.name "curios-bot"
+          git config user.email "curios-bot@users.noreply.github.com"
+          git add data
+          git commit -m "Nouveau sujet" || echo "rien à enregistrer"
+          git push
