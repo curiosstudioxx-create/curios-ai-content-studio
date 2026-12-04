@@ -1,82 +1,286 @@
-
-name: Test vidéo Agnes
+name: Test vidéo CURIOS
 
 on:
   workflow_dispatch:
+    inputs:
+      scenario_file:
+        description: "JSON à utiliser dans data/ (vide = scénario le plus récent)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curios-video-test
+  cancel-in-progress: false
 
 jobs:
-  test-video:
+  generate:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 360
     steps:
-      - name: Générer un clip de 5 secondes
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Générer les scènes en chaîne
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          SCENARIO_FILE: ${{ inputs.scenario_file }}
         run: |
-          set -e
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, glob, json, math, os, pathlib, re
+          import subprocess, time, urllib.error, urllib.parse, urllib.request
 
-          echo "Lancement du test Agnes..."
+          API = "https://apihub.agnes-ai.com"
+          MODEL = "agnes-video-2.5-flash"
+          KEY = os.environ.get("AGNES_API_KEY", "").strip()
+          if not KEY:
+              raise SystemExit("Secret AGNES_API_KEY absent.")
 
-          RESPONSE=$(curl -sS -X POST \
-            "https://apihub.agnes-ai.com/v1/videos" \
-            -H "Authorization: Bearer $AGNES_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "model": "agnes-video-2.5-flash",
-              "prompt": "Vertical 9:16 cinematic 3D blocky Roblox-inspired scene. A young adventurer walks through a mysterious abandoned city at sunset. He notices a strange glowing door, slowly approaches it, and the door opens with bright blue light. Smooth camera movement, detailed environment, no dialogue, no text, no subtitles.",
-              "seconds": "5",
-              "mode": "text",
-              "size": "720P",
-              "aspect_ratio": "9:16"
-            }')
+          chosen = os.environ.get("SCENARIO_FILE", "").strip()
+          if chosen:
+              p = pathlib.Path(chosen)
+              if not chosen.startswith("data/") or p.suffix != ".json" or not p.is_file():
+                  raise SystemExit("Choisis un fichier JSON existant dans data/.")
+              scenario_path = p
+          else:
+              files = sorted(glob.glob("data/sujet_*.json"))
+              valid = []
+              for name in files:
+                  try:
+                      obj = json.loads(pathlib.Path(name).read_text(encoding="utf-8"))
+                      if obj.get("histoire"):
+                          valid.append(name)
+                  except Exception:
+                      pass
+              if not valid:
+                  raise SystemExit("Aucun scénario data/sujet_*.json trouvé.")
+              scenario_path = pathlib.Path(valid[-1])
 
-          echo "$RESPONSE" | jq .
+          scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+          story = str(scenario.get("histoire", "")).strip()
+          title = str(scenario.get("titre", "Histoire CURIOS"))
+          if not story:
+              raise SystemExit("Le scénario ne contient pas 'histoire'.")
 
-          VIDEO_ID=$(echo "$RESPONSE" | jq -r '.video_id // empty')
+          estimated = int(scenario.get("duree_estimee_sec") or round(len(story.split()) * 0.38))
+          seconds_per_clip = 8
+          number = max(9, min(15, math.ceil(estimated / seconds_per_clip)))
+          target_seconds = number * seconds_per_clip
+          if not 65 <= target_seconds <= 120:
+              raise SystemExit(f"Durée cible calculée incorrecte : {target_seconds}s.")
 
-          if [ -z "$VIDEO_ID" ]; then
-            echo "Erreur : Agnes n'a pas renvoyé de video_id."
-            exit 1
-          fi
+          # Découpage en scènes en conservant tout le texte, dans l'ordre.
+          sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', story) if s.strip()]
+          if not sentences:
+              sentences = [story]
+          total_words = sum(len(s.split()) for s in sentences)
+          scenes = []
+          current, count = [], 0
+          for sentence in sentences:
+              words = len(sentence.split())
+              if current and len(scenes) < number - 1 and count + words > math.ceil(total_words / number):
+                  scenes.append(" ".join(current))
+                  current, count = [], 0
+              current.append(sentence)
+              count += words
+          if current:
+              scenes.append(" ".join(current))
+          # Si les phrases sont très longues ou nombreuses, regrouper/compléter jusqu'au nombre prévu.
+          while len(scenes) > number:
+              scenes[-2] += " " + scenes.pop()
+          if len(scenes) < number:
+              # Re-découpe équilibrée par mots pour atteindre le nombre exact de scènes.
+              words = story.split()
+              chunk = math.ceil(len(words) / number)
+              scenes = [" ".join(words[i:i+chunk]) for i in range(0, len(words), chunk)]
+              while len(scenes) > number:
+                  scenes[-2] += " " + scenes.pop()
+          if len(scenes) != number:
+              raise SystemExit(f"Découpage inattendu : {len(scenes)} scènes au lieu de {number}.")
 
-          echo "Clip créé : $VIDEO_ID"
+          os.makedirs("output/clips", exist_ok=True)
+          os.makedirs("output/references", exist_ok=True)
+          pathlib.Path("output/scenes.txt").write_text(
+              f"Fichier : {scenario_path}\nTitre : {title}\nDurée estimée du scénario : {estimated}s\n"
+              f"Clips : {number} × {seconds_per_clip}s = {target_seconds}s\n\n" +
+              "\n\n".join(f"SCÈNE {i+1}\n{text}" for i, text in enumerate(scenes)),
+              encoding="utf-8"
+          )
+          print(f"Scénario : {scenario_path}")
+          print(f"Durée estimée : {estimated}s ; {number} scènes × {seconds_per_clip}s = {target_seconds}s")
 
-          for i in $(seq 1 120); do
-            RESULT=$(curl -sS \
-              "https://apihub.agnes-ai.com/agnesapi?video_id=$VIDEO_ID&model_name=agnes-video-2.5-flash" \
-              -H "Authorization: Bearer $AGNES_API_KEY")
+          def call_json(url, payload=None, method=None):
+              body = json.dumps(payload).encode("utf-8") if payload is not None else None
+              req = urllib.request.Request(
+                  url, data=body, method=method,
+                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as resp:
+                      return resp.status, resp.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", "replace")
 
-            STATUS=$(echo "$RESULT" | jq -r '.status // "unknown"')
+          def as_json(raw):
+              try:
+                  return json.loads(raw)
+              except Exception:
+                  return {"raw": raw[:1000]}
 
-            echo "État : $STATUS"
+          def submit(scene_no, scene_text, ref_images):
+              if scene_no == 1:
+                  mode = "text"
+                  prompt = (
+                      "Vertical 9:16 cinematic 3D blocky animated game-world scene. "
+                      "Show a continuous visual story, not a character narrating. Main character Matheo, "
+                      "same recognizable young adventurer and outfit throughout. No talking avatar, no lip sync, "
+                      "no dialogue, no text, no subtitles, no watermark. Show the described action clearly, "
+                      "with cinematic camera movement and expressive environment. "
+                      f"Story: {title}. Scene 1/{number}: {scene_text}"
+                  )
+              else:
+                  mode = "reference"
+                  prompt = (
+                      "Continue the exact visual story from the immediately previous clip. "
+                      "Use <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> as consecutive reference frames "
+                      "from the previous clip's final moments. Picture 4 is the latest frame. "
+                      "Continue from that moment; keep the same Matheo character, outfit, environment, "
+                      "lighting, color palette and camera direction. Do not restart or redesign anything. "
+                      "Vertical 9:16 cinematic 3D blocky animated game-world scene. "
+                      "Visual storytelling only; no speaking character, no lip sync, no dialogue, "
+                      "no text, no subtitles, no watermark. "
+                      f"Story: {title}. Scene {scene_no}/{number}: {scene_text}"
+                  )
+              payload = {
+                  "model": MODEL,
+                  "prompt": prompt,
+                  "mode": mode,
+                  "seconds": str(seconds_per_clip),
+                  "size": "720P",
+                  "aspect_ratio": "9:16",
+                  "n": 1
+              }
+              if ref_images:
+                  payload["images"] = ref_images
 
-            if [ "$STATUS" = "completed" ]; then
-              VIDEO_URL=$(echo "$RESULT" | jq -r '.url // empty')
-              break
-            fi
+              for attempt in range(1, 13):
+                  code, raw = call_json(API + "/v1/videos", payload, "POST")
+                  result = as_json(raw)
+                  data = result.get("data") if isinstance(result.get("data"), dict) else {}
+                  video_id = result.get("video_id") or result.get("task_id") or result.get("id") or data.get("video_id") or data.get("id")
+                  err = str(result.get("code", "")).lower()
+                  if code < 300 and video_id:
+                      print(f"Agnes a accepté le clip {scene_no}/{number}.")
+                      return str(video_id)
+                  temporary = err == "video_queue_full" or code in (408, 429, 500, 502, 503, 504, 520, 522, 524)
+                  if not temporary:
+                      raise RuntimeError(f"Agnes refuse le clip {scene_no} (HTTP {code}) : {json.dumps(result, ensure_ascii=False)[:1000]}")
+                  delay = min(120, 30 * attempt)
+                  print(f"File Agnes pleine ({err or code}). Attente {delay}s, tentative {attempt}/12.")
+                  time.sleep(delay)
+              raise RuntimeError(f"Agnes n'a pas accepté le clip {scene_no} après 12 tentatives.")
 
-            if [ "$STATUS" = "failed" ]; then
-              echo "$RESULT" | jq .
-              exit 1
-            fi
+          def wait_video(scene_no, video_id):
+              url = API + "/agnesapi?" + urllib.parse.urlencode({"video_id": video_id, "model_name": MODEL})
+              for attempt in range(1, 91):
+                  code, raw = call_json(url, None, "GET")
+                  result = as_json(raw)
+                  if code in (408, 429, 500, 502, 503, 504, 520, 522, 524):
+                      time.sleep(20)
+                      continue
+                  status = str(result.get("status", "")).lower()
+                  print(f"Clip {scene_no}/{number} : {status or 'statut inconnu'}")
+                  if status == "completed":
+                      video_url = result.get("url") or result.get("video_url")
+                      if not video_url and isinstance(result.get("metadata"), dict):
+                          video_url = result["metadata"].get("url")
+                      if not video_url:
+                          raise RuntimeError(f"Clip {scene_no} terminé mais URL absente.")
+                      return video_url
+                  if status == "failed":
+                      raise RuntimeError(f"Agnes a échoué au clip {scene_no} : {json.dumps(result, ensure_ascii=False)[:1000]}")
+                  time.sleep(20)
+              raise RuntimeError(f"Le clip {scene_no} n'est pas terminé après 30 minutes.")
 
-            sleep 5
-          done
+          def download(url, path):
+              req = urllib.request.Request(url, headers={"User-Agent": "CURIOS-video-test"})
+              with urllib.request.urlopen(req, timeout=180) as response, open(path, "wb") as out:
+                  out.write(response.read())
+              if pathlib.Path(path).stat().st_size < 1000:
+                  raise RuntimeError(f"Fichier vidéo invalide : {path}")
 
-          if [ -z "${VIDEO_URL:-}" ]; then
-            echo "Le clip n'est pas terminé dans le délai prévu."
-            exit 1
-          fi
+          def get_final_reference_images(video_path, previous_scene):
+              # Extrait 4 images espacées dans les dernières 0,9 secondes.
+              probe = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                   "-of", "default=noprint_wrappers=1:nokey=1", video_path],
+                  capture_output=True, text=True, check=True
+              )
+              duration = float(probe.stdout.strip())
+              timestamps = [max(0.02, duration - offset) for offset in (0.90, 0.65, 0.40, 0.15)]
+              refs = []
+              for frame_no, timestamp in enumerate(timestamps, 1):
+                  result = subprocess.run(
+                      ["ffmpeg", "-loglevel", "error", "-ss", str(timestamp), "-i", video_path,
+                       "-frames:v", "1", "-vf", "scale=512:-1", "-f", "image2pipe", "-vcodec", "png", "pipe:1"],
+                      capture_output=True, check=True
+                  )
+                  png = result.stdout
+                  if not png:
+                      raise RuntimeError(f"Image de continuité manquante pour le clip {previous_scene}.")
+                  image_path = f"output/references/clip_{previous_scene:02d}_frame_{frame_no}.png"
+                  pathlib.Path(image_path).write_bytes(png)
+                  refs.append("data:image/png;base64," + base64.b64encode(png).decode("ascii"))
+              return refs
 
-          curl -L -sS "$VIDEO_URL" -o test-agnes.mp4
+          clips = []
+          previous_refs = None
+          for i, scene in enumerate(scenes, 1):
+              print(f"\n--- Création du clip {i}/{number} ---")
+              video_id = submit(i, scene, previous_refs)
+              video_url = wait_video(i, video_id)
+              clip = f"output/clips/clip_{i:02d}.mp4"
+              download(video_url, clip)
+              clips.append(clip)
+              print(f"Clip {i} téléchargé ; seulement maintenant je passe au suivant.")
+              if i < number:
+                  previous_refs = get_final_reference_images(clip, i)
+                  time.sleep(10)
 
-          echo "Vidéo téléchargée."
-          ls -lh test-agnes.mp4
+          concat = pathlib.Path("output/concat.txt")
+          concat.write_text("".join(f"file '{pathlib.Path(p).resolve()}'\n" for p in clips), encoding="utf-8")
+          final = "output/curios-test.mp4"
+          subprocess.run([
+              "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
+              "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+              "-an", final
+          ], check=True)
 
-      - name: Rendre la vidéo disponible
+          duration = float(subprocess.run(
+              ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+               "-of", "default=noprint_wrappers=1:nokey=1", final],
+              capture_output=True, text=True, check=True
+          ).stdout.strip())
+          seconds = round(duration)
+          print(f"Durée réelle calculée : {seconds}s ({seconds//60} min {seconds%60:02d} s)")
+          if not 65 <= seconds <= 120:
+              raise RuntimeError(f"Durée finale {seconds}s hors cible 65 à 120 secondes.")
+          print("Test vidéo terminé. Ce test n'ajoute pas encore la voix off.")
+          PY
+
+      - name: Rendre la vidéo et les scènes téléchargeables
         uses: actions/upload-artifact@v4
         with:
-          name: test-video-agnes
-          path: test-agnes.mp4
+          name: curios-test-video
+          path: output/
           retention-days: 7
           
