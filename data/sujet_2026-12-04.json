@@ -1,14 +1,14 @@
 {
-  "titre": "La pire partie de Mathéo",
-  "verbe": "jongler avec des items",
+  "titre": "La course folle du métro",
+  "action_des_autres": "se déplace uniquement en hoverboard sur les rails du métro",
+  "action_de_matheo": "touché une planche de sa vie",
   "jeux": [
-    "Minecraft",
-    "Mario Kart",
-    "Subway Surfers"
+    "Subway Surfers",
+    "Mario Kart"
   ],
-  "histoire": "Accrochez-vous bien parce que ce qui se passe dans cette ville dépasse l'entendement. Dans cette ville, tout le monde ramasse des bananes sur les trottoirs pour balancer des carottes bleues sur les piétons, sauf Mathéo, qui n'a jamais compris pourquoi les gens conduisaient des karts en pyjama dans le salon. Chaque matin, c'est le même cirque, les habitants courent en ligne droite entre deux rails de métro en évitant des contrôleurs géants tout en posant des blocs de terre pour faire joli devant la boulangerie, pendant que Mathéo essaie juste d'acheter sa baguette auvergnate sans se prendre une carapace rouge dans l'oreille. Évidemment, la situation dégénère très vite quand le maire décide d'organiser le grand marathon du Nether sur l'avenue principale. Tout le monde saute dans tous les sens avec une pioche en diamant dans une main et un champignon turbo dans l'autre, en hurlant des trucs incompréhensibles sur fond de musique électronique répétitive. Mathéo, lui, avance tranquillement avec son vieux cabas à roulettes, complètement largué par les règles du niveau. C'est là que le drame arrive, un habitant un peu trop motivé active un super bonus mystère qui fait spawner des milliers de wagons de métro en fusion en plein milieu du carrefour, provoquant un chaos monumental digne d'un bug de serveur. Panique générale, les gens lancent des bananes sur les murs, construisent des abris en bois de chêne et jettent des potions de vitesse n'importe comment. Mathéo pousse un grand soupir, regarde le ciel et dit : « Franchement, je préfère encore retourner jouer à la marelle, c'est beaucoup moins violent. » Sauf qu'en voulant faire demi-tour, il ramasse par accident la banane dorée légendaire du niveau, ce qui téléporte instantanément toute la ville au sommet du classement mondial des joueurs les plus ridicules de l'année, pendant que lui réussit enfin à manger sa satanée baguette sans sauce piquante.",
+  "histoire": "Le maire vient de détruire la mairie à cause d’une carapace bleue lancée en plein conseil municipal. Dans cette ville, tout le monde se déplace uniquement en hoverboard sur les rails du métro, sauf Mathéo, qui n’a jamais touché une planche de sa vie. Lundi matin, pour aller chercher une baguette, tous les habitants sautent sur leur hoverboard et foncent sur les rails en ramassant des pièces d’or. Un boulanger distrait pose une banane sur la voie, faisant glisser le contrôleur et son chien hargneux qui manquent de tomber. Pendant ce temps, Mathéo marche calmement sur le trottoir avec ses baskets usées. À midi, la panique s’installe quand un rival déclenche un éclair magique qui rétrécit tous les gens sur hoverboard. Devenus minuscules, les habitants hurlent en voyant le chien du contrôleur courir après leurs planches, jusqu'à ce qu’une seconde banane glissée sous ses pattes fasse trébucher le monstre poilu. Mathéo, n’étant ni sur une planche ni touché par l’éclair, garde sa taille normale et continue son chemin. Soudain, la carapace bleue entre en scène, repère le maire en tête sur son hoverboard doré et explose, pulvérisant tous les rails et détruisant l’ensemble des planches. Les habitants, coincés au sol et terrorisés par le contrôleur en colère, crient : « Sauvez-nous ! » C’est alors que Mathéo s’avance à pied, ramasse les pièces d’or éparpillées pour payer l’amende au contrôleur et apaiser le chien. Tout le monde acclame le seul héros capable de marcher. Voilà comment le maire a détruit la mairie avec une carapace bleue, pendant que Mathéo n’a jamais touché une planche de sa vie.",
   "id": "2026-12-04-001",
   "statut": "propose",
-  "mots": 311,
-  "duree_estimee_sec": 110
+  "mots": 267,
+  "duree_estimee_sec": 94
 }
