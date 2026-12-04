@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-04_1242-001",
+  "statut": "a_relire",
+  "titre": "La ville au bord du gouffre",
+  "jeux": [
+    "The Legend of Zelda: Breath of the Wild",
+    "The Sims 4"
+  ],
+  "jeux_a_verifier": [
+    "The Legend of Zelda: Breath of the Wild",
+    "The Sims 4"
+  ],
+  "histoire": "Mardi midi : toute la rue s'effondre en plein milieu de la pause déjeuner sur le canapé du salon communal. Le maire refuse de se relever car sa jauge de divertissement est dans le rouge. Dans cette ville, tout le monde gère ses besoins physiologiques et sociaux en plaçant des objets en mode Achat/Construction au milieu de la rue, sauf Mathéo, qui n'a jamais aménagé une seule maison de sa vie. Comme dans Les Sims 4, les habitants modifient l'urbanisme en permanence pour satisfaire leurs besoins, transformant chaque trottoir en un labyrinthe de cloisons et de frigos. Résultat : le livreur de pizzas est coincé dans un mur depuis trois jours. Comme dans The Legend of Zelda: Breath of the Wild, les citoyens tentent d'escalader n'importe quelle surface des nouveaux murs en consommant toute leur endurance jusqu'à s'évanouir d'épuisement. Ils finissent tous par s'écrouler lamentablement sur le bitume. Toujours comme dans Zelda, ils essaient de cuisiner des ingrédients trouvés dans les décombres pour obtenir des plats aux effets bonus avant de planer dans les airs à l'aide d'une paravoile au-dessus du gouffre. Certains avalent des plats douteux et se retrouvent propulsés directement dans les nuages. Mathéo s'en sort indemne et remporte le concours de survie urbaine car, n'ayant jamais aménagé de maison ni utilisé de paravoile, il est resté sagement les pieds sur terre au lieu de chuter dans le vide. Mathéo rentre enfin s'asseoir tranquillement sur le canapé du salon communal.",
+  "mots": 242,
+  "duree_estimee_sec": 85,
+  "problemes": [
+    "3 phrase(s) de plus de 30 mots, à couper (ex. « Dans cette ville, tout le monde gère ses besoins physiologiques et soc… »)"
+  ],
+  "plan": {
+    "titre": "La ville au bord du gouffre",
+    "accroche": "Mardi midi : toute la rue s'effondre en plein milieu de la pause déjeuner sur le canapé du salon communal. Le maire refuse de se relever car sa jauge de divertissement est dans le rouge.",
+    "regle": "Dans cette ville, tout le monde gère ses besoins physiologiques et sociaux en plaçant des objets en mode Achat/Construction au milieu de la rue, sauf Mathéo, qui n'a jamais aménagé une seule maison de sa vie.",
+    "evenements": [
+      "Les habitants modifient l'urbanisme en permanence pour satisfaire leurs besoins, transformant chaque trottoir en un labyrinthe de cloisons et de frigos.",
+      "Comme dans The Legend of Zelda: Breath of the Wild, les citoyens tentent d'escalader n'importe quelle surface des nouveaux murs en consommant toute leur endurance jusqu'à s'évanouir d'épuisement.",
+      "Toujours comme dans Zelda, ils essaient de cuisiner des ingrédients trouvés dans les décombres pour obtenir des plats aux effets bonus avant de planer dans les airs à l'aide d'une paravoile au-dessus du gouffre."
+    ],
+    "chute": "Mathéo s'en sort indemne et remporte le concours de survie urbaine car, n'ayant jamais aménagé de maison ni utilisé de paravoile, il est resté sagement les pieds sur terre au lieu de chuter dans le vide.",
+    "phrase_finale": "Mathéo rentre enfin s'asseoir tranquillement sur le canapé du salon communal."
+  }
+}
