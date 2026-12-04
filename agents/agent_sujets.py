@@ -1,27 +1,87 @@
-import json, os, urllib.request, urllib.error, datetime
+import json, os, random, urllib.request, urllib.error, datetime
 
 CLE = os.environ["GEMINI_API_KEY"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-MIN_MOTS, MAX_MOTS = 250, 300  # shortcut: durée estimée à 170 mots/min, à mesurer avec la vraie voix
+MIN_MOTS, MAX_MOTS = 200, 280  # shortcut: durée estimée à 170 mots/min, à mesurer avec la vraie voix
+ESSAIS = 3
 
-PROMPT = """Tu es l'agent Histoires de CURIOS, une chaîne de vidéos courtes françaises, drôles et absurdes.
-Écris une histoire loufoque racontée à voix haute, qui dure environ 80 secondes.
+# Vraies mécaniques de jeux : l'IA n'a pas le droit d'en inventer d'autres.
+JEUX = {
+    "Fortnite": "le bus de combat qui largue les joueurs ; la tempête qui rétrécit la zone sûre ; construire des murs et des rampes en quelques secondes ; les danses de victoire ; être le dernier en vie pour gagner la Victoire Royale",
+    "Agar.io": "grossir en mangeant des petites boules ; se faire manger par plus gros que soi ; plus on est gros, plus on est lent ; se diviser en deux pour attaquer ; les virus verts qui font exploser les grosses boules",
+    "Among Us": "l'imposteur qui élimine les autres en secret ; les tâches à faire ; la réunion d'urgence ; le vote qui éjecte quelqu'un dans l'espace ; les conduits de ventilation que seul l'imposteur utilise",
+    "Minecraft": "casser des blocs et en poser ; le creeper qui explose ; crafter des outils ; dormir dans un lit pour passer la nuit ; les zombies qui arrivent la nuit ; le Nether",
+    "Mario Kart": "la peau de banane ; la carapace rouge qui poursuit le joueur devant, la bleue qui vise le premier ; le champignon turbo ; l'éclair qui rétrécit tout le monde ; le dernier de la course reçoit les meilleurs objets",
+    "Subway Surfers": "courir sans jamais s'arrêter sur des rails ; esquiver les trains ; le contrôleur et son chien qui poursuivent le joueur ; ramasser des pièces ; le hoverboard qui protège d'un seul choc",
+    "Pac-Man": "manger des pastilles dans un labyrinthe ; les fantômes qui poursuivent ; la super pastille qui permet de manger les fantômes ; le tunnel qui ramène de l'autre côté",
+    "Tetris": "empiler des blocs qui tombent ; une ligne complète disparaît ; quand la pile touche le haut, c'est perdu ; la longue barre qui sauve tout",
+}
 
-Structure obligatoire :
-1. Accroche : une première phrase choc et précise, qui donne envie de rester. Interdit : « accrochez-vous », « vous n'allez pas y croire » et toute phrase générique.
-2. Règle de la ville : la phrase suivante reprend ce modèle mot pour mot : « Dans cette ville, tout le monde [action], sauf Mathéo, qui n'a jamais [action]. » L'action de Mathéo est un geste concret et précis, qui s'oppose à l'action des autres.
-3. Escalade : trois situations de plus en plus absurdes, où les habitants font leur action avec les vraies mécaniques de 2 ou 3 jeux vidéo, pendant que Mathéo ne la fait toujours pas.
-4. Chute : le fait que Mathéo n'a jamais fait cette action le sauve ou résout tout, et la dernière phrase reprend l'accroche ou l'action de Mathéo.
+EXEMPLE_PLAN = """{"titre": "Le seul qui ne danse pas", "accroche": "Lundi, 8 heures du matin : quatre mille habitants dansent devant la boulangerie. Elle est fermée depuis trois ans.", "regle": "Dans cette ville, tout le monde fait une danse de victoire au moindre succès, sauf Mathéo, qui n'a jamais dansé de sa vie.", "evenements": ["Les habitants dansent pour tout et n'importe quoi ; le maire danse douze minutes après avoir ouvert une boîte aux lettres.", "Comme dans Fortnite, une tempête fait rétrécir la zone sûre vers la mairie ; les habitants s'arrêtent pour danser à chaque étape et sont éliminés.", "Comme dans Subway Surfers, le contrôleur et son chien poursuivent tout le monde sur les rails ; ceux qui esquivent un train dansent et se font rattraper."], "chute": "Mathéo gagne la Victoire Royale parce qu'il ne s'est jamais arrêté pour danser.", "phrase_finale": "Mathéo file vers la boulangerie. Elle est toujours fermée."}"""
+
+EXEMPLE_HISTOIRE = """Lundi, 8 heures du matin : quatre mille habitants dansent devant la boulangerie. Elle est fermée depuis trois ans. Dans cette ville, tout le monde fait une danse de victoire au moindre succès, sauf Mathéo, qui n'a jamais dansé de sa vie. Les gens dansent quand ils retrouvent leurs clés. Le maire, lui, a dansé douze minutes après avoir ouvert une simple boîte aux lettres. Mathéo, pendant ce temps, fait ses courses. Personne ne comprend. Un jour, le maire annonce un grand jeu. Comme dans Fortnite, une tempête s'abat sur la ville. Toutes les cinq minutes, la zone sûre rétrécit, et tout le monde doit courir vers la mairie. Seulement, à chaque étape franchie, les habitants s'arrêtent pour danser. Résultat : la tempête les rattrape et les élimine. Mathéo, lui, avance sans jamais ralentir. À la dernière zone, un nouveau danger surgit. Comme dans Subway Surfers, le contrôleur et son chien sont lâchés sur les rails du tramway. Tous ceux qui esquivent un train célèbrent avec une danse. Le chien adore ça. Il les rattrape un par un. Il ne reste que Mathéo. Il saute par-dessus un wagon, glisse sous un autre, et franchit la porte de la mairie sans le moindre déhanchement. Victoire Royale. La foule hurle : « Danse ! Danse ! Danse ! » Mathéo les regarde, hausse les épaules, et met les mains dans ses poches. Alors, pour la première fois de l'histoire, c'est toute la ville qui danse pour lui. Mathéo file vers la boulangerie. Elle est toujours fermée."""
+
+PROMPT_PLAN = """Tu es le scénariste de CURIOS, une chaîne TikTok française d'histoires loufoques.
+Tu prépares le PLAN d'une histoire. Tu n'écris pas l'histoire.
+
+Principe : dans une ville, tout le monde pratique une habitude absurde inspirée d'un jeu vidéo, sauf Mathéo, qui n'a jamais fait cette chose. Et c'est justement parce que Mathéo ne l'a jamais faite qu'il s'en sort mieux que tout le monde à la fin. La chute doit donc découler logiquement de l'habitude.
+
+Jeux imposés pour cette histoire, avec leurs vraies mécaniques (n'en invente aucune autre) :
+{{JEUX}}
+
+Règles du plan :
+- « regle » : une seule phrase, exactement de la forme : Dans cette ville, tout le monde [action], sauf Mathéo, qui n'a jamais [action]. Les deux actions sont concrètes, précises et opposées. Pas de verbe vague comme « comprendre ».
+- « accroche » : 1 ou 2 phrases courtes, drôles et précises, qui montrent la vie absurde de la ville SANS révéler la chute.
+- « evenements » : exactement 3 événements qui s'enchaînent (chacun est la conséquence du précédent), de plus en plus absurdes. Le premier montre l'habitude de la ville, le deuxième utilise une mécanique du premier jeu, le troisième une mécanique du second jeu.
+- « chute » : comment ce que Mathéo n'a jamais fait le sauve ou lui fait tout gagner.
+- « phrase_finale » : une dernière phrase courte qui reprend un élément de l'accroche.
+- Rien d'inutile : chaque élément du plan doit servir la chute.
+- Mathéo est un personnage inventé et sympathique : pas de moquerie méchante, pas de harcèlement ni de discrimination.
+
+Exemple de plan (ne réutilise ni ses idées ni ses blagues) :
+{{EXEMPLE_PLAN}}
+
+Réponds uniquement avec un objet JSON de ce format :
+{"titre": "...", "accroche": "...", "regle": "...", "evenements": ["...", "...", "..."], "chute": "...", "phrase_finale": "..."}"""
+
+PROMPT_ECRIRE = """Tu es l'auteur de CURIOS, une chaîne TikTok française d'histoires loufoques racontées à voix haute.
+Écris l'histoire complète à partir du PLAN ci-dessous. Respecte-le strictement.
+
+PLAN :
+{{PLAN}}
 
 Règles :
-- Utilise seulement de vraies mécaniques de jeux, sans rien inventer. Exemples : Mario Kart (banane, carapace rouge ou bleue, champignon turbo, éclair), Fortnite (bus de combat, tempête qui rétrécit, construire des murs, danses), Agar.io (grossir en mangeant des petites boules, se faire manger par plus gros, se diviser), Among Us (imposteur, tâches, réunion d'urgence, vote), Minecraft (creeper, miner, crafter, Nether, lit), Subway Surfers (courir sur les rails, contrôleur et son chien, pièces, hoverboard).
-- Chaque élément introduit doit resservir plus loin. Aucun détail sans rapport avec l'histoire.
-- Longueur : entre 250 et 300 mots, jamais plus de 350, jamais moins de 250.
-- Français correct et naturel, phrases courtes faciles à dire à voix haute, sans mot inventé ni anglicisme inutile.
-- Mathéo est un personnage inventé et sympathique : pas de moquerie méchante, pas de harcèlement ni de discrimination.
-- Écris l'histoire en un seul paragraphe, sans retour à la ligne, avec des guillemets « » pour les dialogues, jamais de guillemets droits.
-Réponds uniquement avec un objet JSON de ce format, sans aucun autre texte :
-{"titre": "...", "action_des_autres": "...", "action_de_matheo": "...", "jeux": ["...", "..."], "histoire": "..."}"""
+- Ordre : l'accroche du plan, puis la phrase « regle » mot pour mot, puis les 3 événements dans l'ordre, puis la chute, puis la phrase finale.
+- N'ajoute aucun personnage, lieu ou événement absent du plan, sauf de petits détails qui resservent plus loin.
+- Aucune contradiction : un lieu, un objet ou une personne ne change pas en cours de route, et ce qui est détruit reste détruit.
+- Utilise seulement les vraies mécaniques de ces jeux : {{JEUX}}.
+- Raconte au présent, comme un conteur drôle à voix haute : phrases courtes, rythme, chiffres précis et exagérés, une petite chute comique à la fin de chaque événement.
+- Nomme clairement les jeux (par exemple « comme dans Fortnite ») pour que le public reconnaisse la référence.
+- Longueur : entre 200 et 250 mots, jamais plus de 280, jamais moins de 200.
+- Français correct et naturel, sans mot inventé.
+- Un seul paragraphe, sans retour à la ligne, guillemets « » pour les dialogues, jamais de guillemets droits.
+
+Exemple de style (ne réutilise ni ses idées ni ses blagues) :
+{{EXEMPLE_HISTOIRE}}
+{{CORRECTIONS}}
+Réponds uniquement avec l'histoire, sans titre ni commentaire."""
+
+PROMPT_CONTROLE = """Tu es un relecteur très exigeant. Cherche activement les défauts de cette histoire. Au moindre doute, réponds ok=false.
+
+PLAN :
+{{PLAN}}
+
+HISTOIRE :
+{{HISTOIRE}}
+
+Vérifie :
+1. Les 3 événements du plan sont tous racontés, dans l'ordre.
+2. Aucune contradiction (lieu, objet, temps, personnage ; ce qui est détruit reste détruit).
+3. Aucun élément ajouté qui ne sert à rien ou ne resservira pas.
+4. La chute découle logiquement de ce que Mathéo n'a jamais fait.
+5. Les mécaniques de jeu citées sont réelles et bien utilisées : {{JEUX}}.
+6. Le français est correct, sans mot inventé ni phrase absurde sans raison.
+Réponds uniquement avec ce JSON : {"ok": true ou false, "problemes": ["problème précis 1", "..."]}"""
 
 
 def appeler(url, corps=None):
@@ -40,6 +100,16 @@ def extraire_json(texte):
     return json.loads(texte[debut : fin + 1], strict=False)
 
 
+def norm(t):
+    return " ".join(t.replace("’", "'").split())
+
+
+def remplir(prompt, **valeurs):
+    for cle, val in valeurs.items():
+        prompt = prompt.replace("{{" + cle + "}}", val)
+    return prompt
+
+
 modeles = appeler(BASE + "/models?pageSize=200")["models"]
 noms = [
     m["name"].split("/")[-1]
@@ -53,38 +123,100 @@ valides = [
 ]
 gemini = sorted([n for n in valides if n.startswith("gemini")], reverse=True)
 autres = sorted([n for n in valides if not n.startswith("gemini")], reverse=True)
-candidats = gemini + autres
+candidats = (gemini + autres)[:10]
 print("Modèles à essayer :", candidats)
 
-corps = {"contents": [{"parts": [{"text": PROMPT}]}]}
-sujet = None
-for modele in candidats[:10]:
-    try:
-        rep = appeler(f"{BASE}/models/{modele}:generateContent", corps)
-        parties = rep["candidates"][0]["content"]["parts"]
-        texte = "".join(p.get("text", "") for p in parties if not p.get("thought"))
-        s = extraire_json(texte)
-        mots = len(s["histoire"].split())
-        if not MIN_MOTS <= mots <= MAX_MOTS:
-            raise ValueError(f"longueur hors limites : {mots} mots")
-        sujet = s
-        print("OK avec :", modele, "-", mots, "mots")
-        break
-    except urllib.error.HTTPError as e:
-        print("ECHEC", modele, e.code, e.read().decode()[:200])
-    except Exception as e:
-        print("ECHEC", modele, repr(e)[:300])
 
-if sujet is None:
+def generer(prompt, temperature):
+    """Essaie les modèles dans l'ordre et garde en premier celui qui répond."""
+    global candidats
+    corps = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature},
+    }
+    for modele in list(candidats):
+        try:
+            rep = appeler(f"{BASE}/models/{modele}:generateContent", corps)
+            parties = rep["candidates"][0]["content"]["parts"]
+            texte = "".join(p.get("text", "") for p in parties if not p.get("thought")).strip()
+            if not texte:
+                raise ValueError("réponse vide")
+            candidats = [modele] + [m for m in candidats if m != modele]
+            return texte
+        except urllib.error.HTTPError as e:
+            print("ECHEC", modele, e.code, e.read().decode()[:200])
+        except Exception as e:
+            print("ECHEC", modele, repr(e)[:300])
     raise SystemExit("Aucun modèle n'a fonctionné (voir les messages ci-dessus).")
 
-date = datetime.date.today().isoformat()
-sujet["id"] = date + "-001"
-sujet["statut"] = "propose"
-sujet["mots"] = mots
-sujet["duree_estimee_sec"] = round(mots / 170 * 60)
 
+# Étape 1 : deux jeux tirés au hasard, puis un PLAN vérifié par le script.
+jeux = random.sample(list(JEUX), 2)
+jeux_txt = "\n".join(f"- {j} : {JEUX[j]}" for j in jeux)
+print("Jeux du jour :", jeux)
+
+plan = None
+for _ in range(ESSAIS):
+    try:
+        p = extraire_json(generer(remplir(PROMPT_PLAN, JEUX=jeux_txt, EXEMPLE_PLAN=EXEMPLE_PLAN), 1.0))
+        regle = norm(p["regle"])
+        if not regle.startswith("Dans cette ville, tout le monde ") or ", sauf Mathéo, qui n'a jamais " not in regle:
+            raise ValueError("la règle n'a pas la bonne forme : " + regle[:120])
+        if len(p["evenements"]) != 3:
+            raise ValueError("il faut exactement 3 événements")
+        for cle in ("titre", "accroche", "chute", "phrase_finale"):
+            if not str(p[cle]).strip():
+                raise ValueError("champ vide : " + cle)
+        plan = p
+        break
+    except Exception as e:
+        print("PLAN refusé :", repr(e)[:300])
+if plan is None:
+    raise SystemExit("Aucun plan valable après plusieurs essais.")
+plan_txt = json.dumps(plan, ensure_ascii=False)
+
+# Étape 2 et 3 : écriture, puis contrôle (script + relecteur IA), jusqu'à 3 essais.
+corrections, histoire, mots, problemes = "", "", 0, []
+for essai in range(1, ESSAIS + 1):
+    histoire = " ".join(
+        generer(remplir(PROMPT_ECRIRE, PLAN=plan_txt, JEUX=jeux_txt,
+                        EXEMPLE_HISTOIRE=EXEMPLE_HISTOIRE, CORRECTIONS=corrections), 0.8).split()
+    )
+    mots = len(histoire.split())
+    problemes = []
+    if not MIN_MOTS <= mots <= MAX_MOTS:
+        problemes.append(f"longueur : {mots} mots, il en faut entre 200 et 250")
+    if norm(plan["regle"]) not in norm(histoire):
+        problemes.append("la phrase « regle » du plan n'est pas reprise mot pour mot")
+    if '"' in histoire:
+        problemes.append("guillemets droits interdits, utilise « »")
+    if not problemes:
+        try:
+            verdict = extraire_json(generer(remplir(PROMPT_CONTROLE, PLAN=plan_txt, HISTOIRE=histoire, JEUX=jeux_txt), 0.2))
+            if verdict.get("ok") is not True:
+                problemes = [str(x) for x in verdict.get("problemes") or ["défaut non précisé"]]
+        except SystemExit:
+            raise
+        except Exception as e:
+            print("CONTROLE IA ignoré :", repr(e)[:200])
+    print(f"Essai {essai} : {mots} mots, problèmes : {problemes or 'aucun'}")
+    if not problemes:
+        break
+    corrections = "\nProblèmes de ta version précédente, à corriger absolument :\n- " + "\n- ".join(problemes) + "\n"
+
+date = datetime.date.today().isoformat()
+sujet = {
+    "id": date + "-001",
+    "statut": "propose" if not problemes else "a_relire",
+    "titre": plan["titre"],
+    "jeux": jeux,
+    "histoire": histoire,
+    "mots": mots,
+    "duree_estimee_sec": round(mots / 170 * 60),
+    "problemes": problemes,
+    "plan": plan,
+}
 chemin = f"data/sujet_{date}.json"
 with open(chemin, "w", encoding="utf-8") as f:
     json.dump(sujet, f, ensure_ascii=False, indent=2)
-print("Sujet écrit :", chemin)
+print("Sujet écrit :", chemin, "| statut :", sujet["statut"])
