@@ -1,29 +1,28 @@
 {
   "id": "2026-12-04-001",
   "statut": "a_relire",
-  "titre": "Le seul qui reste sur l'asphalte",
+  "titre": "La ville au lance-pierre",
   "jeux": [
-    "Tetris",
-    "Mario Kart"
+    "God of War Ragnarök",
+    "Angry Birds"
   ],
-  "histoire": "Mardi, 8 heures du matin : l'avenue principale compte un embouteillage de vingt mètres de haut. Les conducteurs du sommet saluent les oiseaux. Dans cette ville, tout le monde empile sa voiture sur celle des autres, sauf Mathéo, qui n'a jamais empilé sa voiture. Pour aller au travail, les habitants empilent leurs voitures en colonnes compactes au milieu de la rue. Comme dans Tetris, ces colonnes s'ajustent au millimètre près, et seule la longue barre droite sauve une pile mal engagée. Résultat : quarante berlines s'écrasent en tentant un créneau vertical. Des blocs de béton tombent du ciel pour effacer les lignes de voitures complètes, mais les piles montent trop vite, touchent le haut de la ville et font tout perdre aux conducteurs perchés. Toute la hauteur s'effondre dans un fracas monumental. Les conducteurs retombés au sol se battent alors comme dans Mario Kart en jetant des peaux de banane et des carapaces rouges qui poursuivent le véhicule devant. Cela attire une carapace bleue sur le leader et un éclair qui rétrécit tout le monde. Les pilotes mesurent dix centimètres et ne touchent plus le volant. Mathéo arrive le premier au travail sans une égratignure parce qu'en étant resté au sol en dernière position, il reçoit le champignon turbo et n'a jamais risqué de toucher le haut. Mathéo salue à son tour les oiseaux depuis son bureau du rez-de-chaussée.",
-  "mots": 229,
-  "duree_estimee_sec": 81,
+  "histoire": "Mardi midi, le maire tente de casser un mur en bois avec une hache Léviathan, persuadé qu'il cache un coffre légendaire. Un pigeon vert vole au-dessus de sa tête. Dans cette ville, tout le monde utilise une hache Léviathan pour résoudre des énigmes environnementales en combat rapproché, sauf Mathéo, qui n'a jamais manié cette arme. Les habitants parcourent la ville en permanence avec la hache Léviathan pour briser les murs des appartements et résoudre de fausses énigmes, ce qui inonde les salons de gravats inutiles. Comme dans God of War Ragnarök, les citoyens font appel à des personnages compagnons pour les assister au corps à corps et activer des mécanismes complexes qui bloquent la circulation, pendant que les voitures patientent sagement derrière trois types qui soulèvent des leviers géants. Comme dans Angry Birds, les habitants construisent de gigantesques structures en bois, en glace et en pierre avec un lance-pierre géant pour éliminer les cochons verts qui envahissent les rues, et tout s'écroule bruyamment sur les passants. Mathéo s'en sort indemne et remporte le gros lot de la ville parce qu'il n'a jamais utilisé la hache Léviathan pour détruire les structures, récoltant ainsi deux millions de pièces d'or intactes sous les applaudissements clairsemés des survivants. Mathéo rentre chez lui sans hache, pendant que le maire essaie encore de casser son mur en bois.",
+  "mots": 222,
+  "duree_estimee_sec": 78,
   "problemes": [
-    "Divergence par rapport au plan (Événement 3) : le plan prévoit un éclair qui rétrécit 'tous les tricheurs', alors que le texte indique qu'il rétrécit 'tout le monde'.",
-    "Mécanique de Tetris incorrecte (Critère 5) : dans Tetris, les lignes complètes disparaissent d'elles-mêmes, ce ne sont pas des blocs de béton qui tombent du ciel pour les effacer.",
-    "Élément inutile ajouté (Critère 3) : la mention de la 'longue barre droite' est un détail ajouté qui ne sert à rien et ne resservira pas dans la suite du récit."
+    "Dans le plan, l'événement 1 mentionne que les habitants parcourent la ville avec des 'Lames du Chaos et la hache Léviathan', mais dans l'histoire, la mention des Lames du Chaos a totalement disparu, créant une incohérence par rapport au plan.",
+    "L'élément sur les Lames du Chaos dans le texte de l'événement 1 du plan introduit un équipement God of War qui n'est pas cohérent avec la règle de base (qui ne parle que de la hache Léviathan)."
   ],
   "plan": {
-    "titre": "Le seul qui reste sur l'asphalte",
-    "accroche": "Mardi, 8 heures du matin : l'avenue principale compte un embouteillage de vingt mètres de haut. Les conducteurs du sommet saluent les oiseaux.",
-    "regle": "Dans cette ville, tout le monde empile sa voiture sur celle des autres, sauf Mathéo, qui n'a jamais empilé sa voiture.",
+    "titre": "La ville au lance-pierre",
+    "accroche": "Mardi midi, le maire tente de casser un mur en bois avec une hache Léviathan, persuadé qu'il cache un coffre légendaire. Un pigeon vert vole au-dessus de sa tête.",
+    "regle": "Dans cette ville, tout le monde utilise une hache Léviathan pour résoudre des énigmes environnementales en combat rapproché, sauf Mathéo, qui n'a jamais manié cette arme.",
     "evenements": [
-      "Pour aller au travail, les habitants empilent leurs voitures en colonnes compactes au milieu de la rue.",
-      "Des blocs de béton tombent du ciel pour effacer les lignes de voitures complètes, mais les piles montent trop vite, touchent le haut de la ville et font tout perdre aux conducteurs perchés.",
-      "Les conducteurs retombés au sol se battent en jetant des peaux de banane et des carapaces rouges, ce qui attire une carapace bleue sur le leader et un éclair qui rétrécit tous les tricheurs."
+      "Les habitants parcourent la ville en permanence avec des Lames du Chaos et la hache Léviathan pour briser les murs des appartements et résoudre de fausses énigmes.",
+      "Comme dans God of War Ragnarök, les citoyens font appel à des personnages compagnons pour les assister au corps à corps et activer des mécanismes complexes qui bloquent la circulation.",
+      "Comme dans Angry Birds, les habitants construisent de gigantesques structures en bois, en glace et en pierre avec un lance-pierre géant pour éliminer les cochons verts qui envahissent les rues."
     ],
-    "chute": "Mathéo arrive le premier au travail sans une égratignure parce qu'en étant resté au sol en dernière position, il reçoit le champignon turbo et n'a jamais risqué de toucher le haut.",
-    "phrase_finale": "Mathéo salue à son tour les oiseaux depuis son bureau du rez-de-chaussée."
+    "chute": "Mathéo s'en sort indemne et remporte le gros lot de la ville parce qu'il n'a jamais utilisé la hache Léviathan pour détruire les structures.",
+    "phrase_finale": "Mathéo rentre chez lui sans hache, pendant que le maire essaie encore de casser son mur en bois."
   }
 }
