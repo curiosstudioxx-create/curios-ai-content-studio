@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-04_1213-001",
+  "statut": "a_relire",
+  "titre": "Le maître des arènes et des falaises",
+  "jeux": [
+    "Pokémon Rouge et Bleu",
+    "The Legend of Zelda: Breath of the Wild"
+  ],
+  "jeux_a_verifier": [
+    "Pokémon Rouge et Bleu",
+    "The Legend of Zelda: Breath of the Wild"
+  ],
+  "histoire": "Mardi midi : toute la rue tente de cuire des pommes dans un canapé pour obtenir un bonus de santé. Personne n'a faim. Comme dans The Legend of Zelda: Breath of the Wild et Pokémon Rouge et Bleu, dans cette ville, tout le monde combat au tour par tour et cuisine des ingrédients, sauf Mathéo, qui n'a jamais affronté de champions d'arène ni cuisiné un seul plat. Les habitants s'immobilisent en pleine rue pour s'affronter alternativement avec des types élémentaires de Pokémon Rouge et Bleu ; les piétons attendent poliment leur tour pour se faire attaquer par des types Feu ou Eau. Quelle politesse absurde. Pour fuir ces combats incessants, la population tente d'escalader la façade de la mairie en consommant toute son endurance, mais tout le monde chute lamentablement au bout de trois mètres. C'est un vrai massacre musculaire. En voulant s'échapper, les citoyens glissent sur un bouclier pour descendre la pente et terminent leur course en essayant de capturer le chien du maire à l'aide de Poké Balls. Le pauvre animal aboie sans comprendre. Mathéo s'en sort haut la main et remporte la victoire sans utiliser de câble link ni manipuler d'objets métalliques avec une tablette, simplement en marchant normalement sur le trottoir. C'est d'une simplicité enfantine. Mathéo s'assoit enfin sur le canapé pour souffler.",
+  "mots": 217,
+  "duree_estimee_sec": 77,
+  "problemes": [
+    "la phrase « regle » du plan n'est pas reprise mot pour mot",
+    "2 phrase(s) de plus de 30 mots, à couper (ex. « Comme dans The Legend of Zelda: Breath of the Wild et Pokémon Rouge et… »)"
+  ],
+  "plan": {
+    "titre": "Le maître des arènes et des falaises",
+    "accroche": "Mardi midi : toute la rue tente de cuire des pommes dans un canapé pour obtenir un bonus de santé. Personne n'a faim.",
+    "regle": "Dans cette ville, tout le monde combat au tour par tour et cuisine des ingrédients, sauf Mathéo, qui n'a jamais affronté de champions d'arène ni cuisiné un seul plat.",
+    "evenements": [
+      "Les habitants s'immobilisent en pleine rue pour s'affronter alternativement avec des types élémentaires de Pokémon Rouge et Bleu ; les piétons attendent poliment leur tour pour se faire attaquer par des types Feu ou Eau.",
+      "Pour fuir ces combats incessants, la population tente d'escalader la façade de la mairie en consommant toute son endurance, mais tout le monde chute lamentablement au bout de trois mètres.",
+      "En voulant s'échapper, les citoyens glissent sur un bouclier pour descendre la pente et terminent leur course en essayant de capturer le chien du maire à l'aide de Poké Balls."
+    ],
+    "chute": "Mathéo s'en sort haut la main et remporte la victoire sans utiliser de câble link ni manipuler d'objets métalliques avec une tablette, simplement en marchant normalement sur le trottoir.",
+    "phrase_finale": "Mathéo s'assoit enfin sur le canapé pour souffler."
+  }
+}
