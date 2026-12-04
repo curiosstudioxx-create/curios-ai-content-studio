@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-04_2213-001",
+  "statut": "a_relire",
+  "titre": "La tour infernale",
+  "jeux": [
+    "The Legend of Zelda: Breath of the Wild",
+    "Tetris"
+  ],
+  "jeux_a_verifier": [
+    "The Legend of Zelda: Breath of the Wild"
+  ],
+  "histoire": "Mardi, 14 heures : le maire escalade la façade de la mairie avec un balai cassé et deux pommes de pin. C'est sa troisième tentative depuis ce matin. Dans cette ville, tout le monde escalade les murs extérieurs pour entrer dans les bâtiments, sauf Mathéo, qui n'a jamais grimpé le moindre mur de sa vie. Les habitants escaladent toutes les surfaces verticales de la ville et cuisinent des pommes de pin avec un insecte pour fabriquer des élixirs de vitesse. Pendant l'escalade, leurs armes de poing en bois se brisent net sous l'effet de l'usure, obligeant tout le monde à changer d'outil toutes les trente secondes. Soudain, des blocs géants de formes différentes se mettent à tomber du ciel et s'empilent dangereusement le long des façades. Mathéo s'en sort et gagne le jackpot car il entre par la porte d'entrée et évite la pile de blocs qui touche le haut, tandis qu'une longue barre verticale fait disparaître d'un coup tous les escaladeurs imprudents. Mathéo ressort par la porte de la mairie avec son paquet de chips.",
+  "mots": 176,
+  "duree_estimee_sec": 62,
+  "problemes": [
+    "longueur : 176 mots, il en faut entre 200 et 250",
+    "la phrase « regle » du plan n'est pas reprise mot pour mot",
+    "1 phrase(s) de plus de 30 mots, à couper (ex. « Mathéo s'en sort et gagne le jackpot car il entre par la porte d'entré… »)"
+  ],
+  "plan": {
+    "titre": "La tour infernale",
+    "accroche": "Mardi, 14 heures : le maire escalade la façade de la mairie avec un balai cassé et deux pommes de pin. C'est sa troisième tentative depuis ce matin.",
+    "regle": "Dans cette ville, tout le monde escalade les murs extérieurs pour entrer dans les bâtiments, sauf Mathéo, qui n'a jamais gréssé le moindre mur de sa vie.",
+    "evenements": [
+      "Les habitants escaladent toutes les surfaces verticales de la ville et cuisinent des pommes de pin avec un insecte pour fabriquer des élixirs de vitesse.",
+      "Pendant l'escalade, leurs armes de poing en bois se brisent net sous l'effet de l'usure, obligeant tout le monde à changer d'outil toutes les trente secondes.",
+      "Soudain, des blocs géants de formes différentes se mettent à tomber du ciel et s'empilent dangereusement le long des façades."
+    ],
+    "chute": "Mathéo s'en sort et gagne le jackpot car il entre par la porte d'entrée et évite la pile de blocs qui touche le haut, tandis qu'une longue barre verticale fait disparaître d'un coup tous les escaladeurs imprudents.",
+    "phrase_finale": "Mathéo ressort par la porte de la mairie avec son paquet de chips."
+  }
+}
