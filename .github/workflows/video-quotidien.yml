@@ -1,0 +1,51 @@
+name: Video quotidienne
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      scenario_file:
+        description: "JSON dans data/ (vide = sujet le plus récent non utilisé)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curios-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurer la progression
+        uses: actions/cache/restore@v4
+        with:
+          path: work
+          key: curios-work-${{ github.run_id }}
+          restore-keys: |
+            curios-work-
+      - name: FFmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Générer la vidéo
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          SCENARIO_FILE: ${{ inputs.scenario_file }}
+        run: python3 agents/agent_video.py
+      - name: Sauver la progression
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: work
+          key: curios-work-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publier la vidéo
+        if: hashFiles('output/curios.mp4') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-curios
+          path: output/curios.mp4
+          retention-days: 30
