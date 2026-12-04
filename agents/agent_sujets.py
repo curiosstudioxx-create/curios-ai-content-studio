@@ -15,6 +15,7 @@ JEUX = {
     "Subway Surfers": "courir sans jamais s'arrêter sur des rails ; esquiver les trains ; le contrôleur et son chien qui poursuivent le joueur ; ramasser des pièces ; le hoverboard qui protège d'un seul choc",
     "Pac-Man": "manger des pastilles dans un labyrinthe ; les fantômes qui poursuivent ; la super pastille qui permet de manger les fantômes ; le tunnel qui ramène de l'autre côté",
     "Tetris": "empiler des blocs qui tombent ; une ligne complète disparaît ; quand la pile touche le haut, c'est perdu ; la longue barre qui sauve tout",
+    
 }
 
 EXEMPLE_PLAN = """{"titre": "Le seul qui ne danse pas", "accroche": "Lundi, 8 heures du matin : quatre mille habitants dansent devant la boulangerie. Elle est fermée depuis trois ans.", "regle": "Dans cette ville, tout le monde fait une danse de victoire au moindre succès, sauf Mathéo, qui n'a jamais dansé de sa vie.", "evenements": ["Les habitants dansent pour tout et n'importe quoi ; le maire danse douze minutes après avoir ouvert une boîte aux lettres.", "Comme dans Fortnite, une tempête fait rétrécir la zone sûre vers la mairie ; les habitants s'arrêtent pour danser à chaque étape et sont éliminés.", "Comme dans Subway Surfers, le contrôleur et son chien poursuivent tout le monde sur les rails ; ceux qui esquivent un train dansent et se font rattraper."], "chute": "Mathéo gagne la Victoire Royale parce qu'il ne s'est jamais arrêté pour danser.", "phrase_finale": "Mathéo file vers la boulangerie. Elle est toujours fermée."}"""
@@ -149,6 +150,63 @@ def generer(prompt, temperature):
             print("ECHEC", modele, repr(e)[:300])
     raise SystemExit("Aucun modèle n'a fonctionné (voir les messages ci-dessus).")
 
+
+# Découverte automatique de nouveaux jeux connus
+PROMPT_NOUVEAUX_JEUX = """
+Tu es un spécialiste des jeux vidéo populaires.
+
+Propose 25 jeux vidéo EXISTANTS, connus du grand public,
+qui ne sont pas dans cette liste :
+{{JEUX_EXISTANTS}}
+
+Choisis des jeux variés : anciens, récents, mobile, PC et console.
+Évite les jeux obscurs ou inventés.
+
+Pour chaque jeu :
+- Donne son nom officiel.
+- Donne 3 à 5 mécaniques de gameplay réellement présentes.
+- Les mécaniques doivent être précises et reconnaissables.
+- N'invente aucune mécanique.
+- Ne propose pas de jeu déjà présent dans la liste.
+
+Réponds uniquement en JSON :
+{
+  "jeux": [
+    {
+      "nom": "Nom du jeu",
+      "mecaniques": "Mécanique 1 ; mécanique 2 ; mécanique 3"
+    }
+  ]
+}
+"""
+
+try:
+    jeux_existants = "\n".join(JEUX.keys())
+
+    nouveaux_jeux = extraire_json(
+        generer(
+            remplir(
+                PROMPT_NOUVEAUX_JEUX,
+                JEUX_EXISTANTS=jeux_existants
+            ),
+            0.7
+        )
+    )
+
+    ajoutes = 0
+
+    for jeu in nouveaux_jeux.get("jeux", []):
+        nom = str(jeu.get("nom", "")).strip()
+        mecaniques = str(jeu.get("mecaniques", "")).strip()
+
+        if nom and mecaniques and nom not in JEUX:
+            JEUX[nom] = mecaniques
+            ajoutes += 1
+
+    print(f"{ajoutes} nouveaux jeux ajoutés au catalogue.")
+
+except Exception as e:
+    print("Découverte de jeux impossible :", repr(e)[:200])
 
 # Étape 1 : deux jeux tirés au hasard, puis un PLAN vérifié par le script.
 jeux = random.sample(list(JEUX), 2)
