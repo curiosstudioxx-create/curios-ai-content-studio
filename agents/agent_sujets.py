@@ -2,22 +2,26 @@ import json, os, urllib.request, urllib.error, datetime
 
 CLE = os.environ["GEMINI_API_KEY"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-MIN_MOTS = 200  # shortcut: durée estimée à 170 mots/min, à mesurer avec la vraie voix
+MIN_MOTS, MAX_MOTS = 250, 300  # shortcut: durée estimée à 170 mots/min, à mesurer avec la vraie voix
 
 PROMPT = """Tu es l'agent Histoires de CURIOS, une chaîne de vidéos courtes françaises, drôles et absurdes.
-Écris une histoire loufoque, racontée à voix haute, qui suit ce modèle :
-« Dans cette ville, tout le monde [verbe], sauf Mathéo, qui n'a jamais [verbe]. »
+Écris une histoire loufoque racontée à voix haute, qui dure environ 80 secondes.
+
+Structure obligatoire :
+1. Accroche : une première phrase choc et précise, qui donne envie de rester. Interdit : « accrochez-vous », « vous n'allez pas y croire » et toute phrase générique.
+2. Règle de la ville : la phrase suivante reprend ce modèle mot pour mot : « Dans cette ville, tout le monde [action], sauf Mathéo, qui n'a jamais [action]. » L'action de Mathéo est un geste concret et précis, qui s'oppose à l'action des autres.
+3. Escalade : trois situations de plus en plus absurdes, où les habitants font leur action avec les vraies mécaniques de 2 ou 3 jeux vidéo, pendant que Mathéo ne la fait toujours pas.
+4. Chute : le fait que Mathéo n'a jamais fait cette action le sauve ou résout tout, et la dernière phrase reprend l'accroche ou l'action de Mathéo.
+
 Règles :
-- Invente un verbe ou une habitude différent à chaque fois (surprenant, drôle, concret).
-- Mélange 2 ou 3 jeux vidéo connus (Fortnite, Agar.io, Among Us, Minecraft, Mario Kart, Roblox, Subway Surfers, etc.) en les transformant en éléments de la ville et de l'histoire : par exemple la ville devient une map, les habitants suivent les règles d'un jeu, Mathéo est le seul à ne pas les connaître.
-- Première phrase = accroche qui donne envie de regarder jusqu'à la fin.
-- L'histoire monte en absurdité, avec des rebondissements et une chute finale drôle.
-- Longueur : entre 230 et 280 mots, jamais moins de 200 (la vidéo doit durer plus d'une minute).
-- Français correct et naturel, phrases courtes faciles à dire à voix haute, sans mot inventé.
+- Utilise seulement de vraies mécaniques de jeux, sans rien inventer. Exemples : Mario Kart (banane, carapace rouge ou bleue, champignon turbo, éclair), Fortnite (bus de combat, tempête qui rétrécit, construire des murs, danses), Agar.io (grossir en mangeant des petites boules, se faire manger par plus gros, se diviser), Among Us (imposteur, tâches, réunion d'urgence, vote), Minecraft (creeper, miner, crafter, Nether, lit), Subway Surfers (courir sur les rails, contrôleur et son chien, pièces, hoverboard).
+- Chaque élément introduit doit resservir plus loin. Aucun détail sans rapport avec l'histoire.
+- Longueur : entre 250 et 300 mots, jamais plus de 350, jamais moins de 250.
+- Français correct et naturel, phrases courtes faciles à dire à voix haute, sans mot inventé ni anglicisme inutile.
 - Mathéo est un personnage inventé et sympathique : pas de moquerie méchante, pas de harcèlement ni de discrimination.
 - Écris l'histoire en un seul paragraphe, sans retour à la ligne, avec des guillemets « » pour les dialogues, jamais de guillemets droits.
 Réponds uniquement avec un objet JSON de ce format, sans aucun autre texte :
-{"titre": "...", "verbe": "...", "jeux": ["...", "..."], "histoire": "..."}"""
+{"titre": "...", "action_des_autres": "...", "action_de_matheo": "...", "jeux": ["...", "..."], "histoire": "..."}"""
 
 
 def appeler(url, corps=None):
@@ -61,8 +65,8 @@ for modele in candidats[:10]:
         texte = "".join(p.get("text", "") for p in parties if not p.get("thought"))
         s = extraire_json(texte)
         mots = len(s["histoire"].split())
-        if mots < MIN_MOTS:
-            raise ValueError(f"histoire trop courte : {mots} mots")
+        if not MIN_MOTS <= mots <= MAX_MOTS:
+            raise ValueError(f"longueur hors limites : {mots} mots")
         sujet = s
         print("OK avec :", modele, "-", mots, "mots")
         break
