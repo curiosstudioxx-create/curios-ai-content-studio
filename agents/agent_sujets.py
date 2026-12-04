@@ -2,18 +2,23 @@ import json, os, urllib.request, urllib.error, datetime
 
 CLE = os.environ["GEMINI_API_KEY"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
+MIN_MOTS = 200  # shortcut: durée estimée à 170 mots/min, à mesurer avec la vraie voix
 
-PROMPT = """Tu es l'agent Sujets de CURIOS, une chaîne de vidéos courtes françaises, drôles et absurdes.
-Propose UN sujet de vidéo basé sur une anecdote étonnante, célèbre et facile à vérifier.
-Règles strictes :
-- N'invente AUCUN détail, nom, chiffre ou date. En cas de doute, choisis un autre sujet.
-- Écris en français correct, sans mot inventé ni mot étranger.
-- Donne 3 faits courts, précis et vérifiables, avec les dates exactes.
-- Si l'anecdote est controversée ou peut être une légende, dis-le dans le champ "avertissement".
-- Le titre doit correspondre exactement aux faits.
-- Pas de harcèlement ni de discrimination.
+PROMPT = """Tu es l'agent Histoires de CURIOS, une chaîne de vidéos courtes françaises, drôles et absurdes.
+Écris une histoire loufoque, racontée à voix haute, qui suit ce modèle :
+« Dans cette ville, tout le monde [verbe], sauf Mathéo, qui n'a jamais [verbe]. »
+Règles :
+- Invente un verbe ou une habitude différent à chaque fois (surprenant, drôle, concret).
+- Mélange 2 ou 3 jeux vidéo connus (Fortnite, Agar.io, Among Us, Minecraft, Mario Kart, Roblox, Subway Surfers, etc.) en les transformant en éléments de la ville et de l'histoire : par exemple la ville devient une map, les habitants suivent les règles d'un jeu, Mathéo est le seul à ne pas les connaître.
+- Première phrase = accroche qui donne envie de regarder jusqu'à la fin.
+- L'histoire monte en absurdité, avec des rebondissements et une chute finale drôle.
+- Longueur : entre 230 et 280 mots, jamais moins de 200 (la vidéo doit durer plus d'une minute).
+- Français correct et naturel, phrases courtes faciles à dire à voix haute, sans mot inventé.
+- Mathéo est un personnage inventé et sympathique : pas de moquerie méchante, pas de harcèlement ni de discrimination.
+- Écris l'histoire en un seul paragraphe, sans retour à la ligne, avec des guillemets « » pour les dialogues, jamais de guillemets droits.
 Réponds uniquement avec un objet JSON de ce format, sans aucun autre texte :
-{"titre": "...", "angle_humour": "...", "faits": ["...", "...", "..."], "avertissement": "... ou vide", "duree_cible_sec": 45}"""
+{"titre": "...", "verbe": "...", "jeux": ["...", "..."], "histoire": "..."}"""
+
 
 def appeler(url, corps=None):
     data = json.dumps(corps).encode() if corps else None
@@ -28,7 +33,7 @@ def extraire_json(texte):
     debut, fin = texte.find("{"), texte.rfind("}")
     if debut == -1 or fin == -1:
         raise ValueError("pas de JSON dans la réponse : " + texte[:200])
-    return json.loads(texte[debut : fin + 1])
+    return json.loads(texte[debut : fin + 1], strict=False)
 
 
 modeles = appeler(BASE + "/models?pageSize=200")["models"]
@@ -54,8 +59,12 @@ for modele in candidats[:10]:
         rep = appeler(f"{BASE}/models/{modele}:generateContent", corps)
         parties = rep["candidates"][0]["content"]["parts"]
         texte = "".join(p.get("text", "") for p in parties if not p.get("thought"))
-        sujet = extraire_json(texte)
-        print("OK avec :", modele)
+        s = extraire_json(texte)
+        mots = len(s["histoire"].split())
+        if mots < MIN_MOTS:
+            raise ValueError(f"histoire trop courte : {mots} mots")
+        sujet = s
+        print("OK avec :", modele, "-", mots, "mots")
         break
     except urllib.error.HTTPError as e:
         print("ECHEC", modele, e.code, e.read().decode()[:200])
@@ -68,7 +77,8 @@ if sujet is None:
 date = datetime.date.today().isoformat()
 sujet["id"] = date + "-001"
 sujet["statut"] = "propose"
-sujet["sources"] = []
+sujet["mots"] = mots
+sujet["duree_estimee_sec"] = round(mots / 170 * 60)
 
 chemin = f"data/sujet_{date}.json"
 with open(chemin, "w", encoding="utf-8") as f:
