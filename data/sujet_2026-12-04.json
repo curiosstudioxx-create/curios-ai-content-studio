@@ -1,27 +1,29 @@
 {
   "id": "2026-12-04-001",
   "statut": "a_relire",
-  "titre": "Le seul qui ne fait pas sa ventilation",
+  "titre": "Le seul qui reste sur l'asphalte",
   "jeux": [
-    "Among Us",
-    "Fortnite"
+    "Tetris",
+    "Mario Kart"
   ],
-  "histoire": "Mardi, 8 heures du matin : le maire se faufile par les conduits de ventilation pour aller acheter sa baguette. Il n'y a pourtant aucun problème de climatisation. Dans cette ville, tout le monde rampe dans les conduits de ventilation pour se déplacer, sauf Mathéo, qui n'a jamais utilisé les conduits de ventilation de sa vie. Les habitants font tous leurs déplacements quotidiens en secret par les conduits et organisent des réunions d'urgence dans le salon dès qu'un voisin louche sur le frigo. Pratique pour surveiller les tâches des copains. Pendant une réunion d'urgence au milieu du salon, tout le monde accuse le boulanger d'être l'imposteur qui élimine les clients en secret, et il est éjecté par la fenêtre comme dans l'espace. Un vrai vol plané sans parachute. Comme dans Fortnite, un bus de combat largue les habitants restants au-dessus de la place centrale où une tempête fait rétrécir la zone sûre. Ça bouscule sévère dans le vide. Mathéo s'en sort et obtient la Victoire Royale en restant simplement sur le trottoir sans construire de murs en quelques secondes ni utiliser les conduits. Quel calme olympien. Mathéo rentre chez lui à pied pendant que le maire essaie de s'acheter une baguette par le conduit d'aération. Il risque de patienter longtemps.",
-  "mots": 210,
-  "duree_estimee_sec": 74,
+  "histoire": "Mardi, 8 heures du matin : l'avenue principale compte un embouteillage de vingt mètres de haut. Les conducteurs du sommet saluent les oiseaux. Dans cette ville, tout le monde empile sa voiture sur celle des autres, sauf Mathéo, qui n'a jamais empilé sa voiture. Pour aller au travail, les habitants empilent leurs voitures en colonnes compactes au milieu de la rue. Comme dans Tetris, ces colonnes s'ajustent au millimètre près, et seule la longue barre droite sauve une pile mal engagée. Résultat : quarante berlines s'écrasent en tentant un créneau vertical. Des blocs de béton tombent du ciel pour effacer les lignes de voitures complètes, mais les piles montent trop vite, touchent le haut de la ville et font tout perdre aux conducteurs perchés. Toute la hauteur s'effondre dans un fracas monumental. Les conducteurs retombés au sol se battent alors comme dans Mario Kart en jetant des peaux de banane et des carapaces rouges qui poursuivent le véhicule devant. Cela attire une carapace bleue sur le leader et un éclair qui rétrécit tout le monde. Les pilotes mesurent dix centimètres et ne touchent plus le volant. Mathéo arrive le premier au travail sans une égratignure parce qu'en étant resté au sol en dernière position, il reçoit le champignon turbo et n'a jamais risqué de toucher le haut. Mathéo salue à son tour les oiseaux depuis son bureau du rez-de-chaussée.",
+  "mots": 229,
+  "duree_estimee_sec": 81,
   "problemes": [
-    "La règle de base indique que dans cette ville, \"tout le monde rampe dans les conduits de ventilation pour se déplacer, sauf Mathéo\", mais l'élément Among Us stipule que seuls les imposteurs utilisent les conduits (ce qui crée une contradiction logique dans l'univers de l'histoire puisque le maire et tout le monde les utilisent pour se déplacer au quotidien)."
+    "Divergence par rapport au plan (Événement 3) : le plan prévoit un éclair qui rétrécit 'tous les tricheurs', alors que le texte indique qu'il rétrécit 'tout le monde'.",
+    "Mécanique de Tetris incorrecte (Critère 5) : dans Tetris, les lignes complètes disparaissent d'elles-mêmes, ce ne sont pas des blocs de béton qui tombent du ciel pour les effacer.",
+    "Élément inutile ajouté (Critère 3) : la mention de la 'longue barre droite' est un détail ajouté qui ne sert à rien et ne resservira pas dans la suite du récit."
   ],
   "plan": {
-    "titre": "Le seul qui ne fait pas sa ventilation",
-    "accroche": "Mardi, 8 heures du matin : le maire se faufile par les conduits de ventilation pour aller acheter sa baguette. Il n'y a pourtant aucun problème de climatisation.",
-    "regle": "Dans cette ville, tout le monde rampe dans les conduits de ventilation pour se déplacer, sauf Mathéo, qui n'a jamais utilisé les conduits de ventilation de sa vie.",
+    "titre": "Le seul qui reste sur l'asphalte",
+    "accroche": "Mardi, 8 heures du matin : l'avenue principale compte un embouteillage de vingt mètres de haut. Les conducteurs du sommet saluent les oiseaux.",
+    "regle": "Dans cette ville, tout le monde empile sa voiture sur celle des autres, sauf Mathéo, qui n'a jamais empilé sa voiture.",
     "evenements": [
-      "Les habitants font tous leurs déplacements quotidiens en secret par les conduits et organisent des réunions d'urgence dans le salon dès qu'un voisin louche sur le frigo.",
-      "Pendant une réunion d'urgence au milieu du salon, tout le monde accuse le boulanger d'être l'imposteur qui élimine les clients en secret, et il est éjecté par la fenêtre comme dans l'espace.",
-      "Comme dans Fortnite, un bus de combat largue les habitants restants au-dessus de la place centrale où une tempête fait rétrécir la zone sûre."
+      "Pour aller au travail, les habitants empilent leurs voitures en colonnes compactes au milieu de la rue.",
+      "Des blocs de béton tombent du ciel pour effacer les lignes de voitures complètes, mais les piles montent trop vite, touchent le haut de la ville et font tout perdre aux conducteurs perchés.",
+      "Les conducteurs retombés au sol se battent en jetant des peaux de banane et des carapaces rouges, ce qui attire une carapace bleue sur le leader et un éclair qui rétrécit tous les tricheurs."
     ],
-    "chute": "Mathéo s'en sort et obtient la Victoire Royale en restant simplement sur le trottoir sans construire de murs en quelques secondes ni utiliser les conduits.",
-    "phrase_finale": "Mathéo rentre chez lui à pied pendant que le maire essaie de s'acheter une baguette par le conduit d'aération."
+    "chute": "Mathéo arrive le premier au travail sans une égratignure parce qu'en étant resté au sol en dernière position, il reçoit le champignon turbo et n'a jamais risqué de toucher le haut.",
+    "phrase_finale": "Mathéo salue à son tour les oiseaux depuis son bureau du rez-de-chaussée."
   }
 }
