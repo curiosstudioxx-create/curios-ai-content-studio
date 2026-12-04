@@ -1,29 +1,27 @@
 {
   "id": "2026-12-04-001",
   "statut": "a_relire",
-  "titre": "Le maître des blocs",
+  "titre": "Le seul qui ne fait pas sa ventilation",
   "jeux": [
-    "Tetris",
-    "Agar.io"
+    "Among Us",
+    "Fortnite"
   ],
-  "histoire": "Mercredi midi : les piétons portent tous un canapé sur la tête en marchant en crabe. Personne ne se pose de questions. Dans cette ville, tout le monde empile ses meubles en tas instables en attendant que la pièce se remplisse, sauf Mathéo, qui n'a jamais empilé de meuble de sa vie. C'est exactement comme dans Tetris, où les blocs tombent du ciel sans s'arrêter. Les habitants empilent donc des objets du quotidien pour faire de la place dans leur salon ; le boulanger fait soudainement tomber sa pile d'armoires, ce qui forme une ligne horizontale de placards qui disparaît instantanément du salon, le laissant complètement médusé avec ses baguettes. Mais la folie continue et la gigantesque pile de meubles de la ville finit par toucher le plafond de l'atmosphère, déclenchant une sirène d'alarme générale parce que la limite maximale est atteinte. En essayant de fuir en catastrophe dans les rues, les habitants se mettent à fusionner en une énorme masse lente, exactement comme dans Agar.io, et ils finissent par exploser bêtement en se frottant aux virus verts piquants installés en plein milieu de la place du marché, repeignant les façades en vert fluo. Heureusement, Mathéo s'en sort haut la main parce qu'il n'a jamais empilé de meubles de sa vie et qu'il attend patiemment sur le trottoir l'arrivée salvatrice d'une longue barre verticale de dix mètres qui nettoie tout le plateau d'un coup net et précis. Mathéo rentre chez lui. Le salon est vide, mais on respire enfin.",
-  "mots": 249,
-  "duree_estimee_sec": 88,
+  "histoire": "Mardi, 8 heures du matin : le maire se faufile par les conduits de ventilation pour aller acheter sa baguette. Il n'y a pourtant aucun problème de climatisation. Dans cette ville, tout le monde rampe dans les conduits de ventilation pour se déplacer, sauf Mathéo, qui n'a jamais utilisé les conduits de ventilation de sa vie. Les habitants font tous leurs déplacements quotidiens en secret par les conduits et organisent des réunions d'urgence dans le salon dès qu'un voisin louche sur le frigo. Pratique pour surveiller les tâches des copains. Pendant une réunion d'urgence au milieu du salon, tout le monde accuse le boulanger d'être l'imposteur qui élimine les clients en secret, et il est éjecté par la fenêtre comme dans l'espace. Un vrai vol plané sans parachute. Comme dans Fortnite, un bus de combat largue les habitants restants au-dessus de la place centrale où une tempête fait rétrécir la zone sûre. Ça bouscule sévère dans le vide. Mathéo s'en sort et obtient la Victoire Royale en restant simplement sur le trottoir sans construire de murs en quelques secondes ni utiliser les conduits. Quel calme olympien. Mathéo rentre chez lui à pied pendant que le maire essaie de s'acheter une baguette par le conduit d'aération. Il risque de patienter longtemps.",
+  "mots": 210,
+  "duree_estimee_sec": 74,
   "problemes": [
-    "La règle indique que les habitants empilent leurs meubles 'en attendant que la pièce se remplisse', mais l'événement 2 mentionne 'la pile de la ville', mélangeant l'échelle des pièces individuelles et celle de la ville entière sans transition logique.",
-    "L'utilisation d'Agar.io comporte une incohérence par rapport aux mécaniques réelles du jeu : les habitants fusionnent en une masse lente (ce qui correspond plutôt à un gain de taille), mais ils explosent en touchant des virus verts 'en se frottant aux virus', alors que dans Agar.io, un gros joueur explose sur un virus s'il est *plus gros* que celui-ci, et cela le fragmente en une multitude de petites boules et non en une explosion destructrice qui repeint les façades.",
-    "L'élément des 'baguettes' du boulanger est introduit sans justification préalable (le plan mentionne juste qu'il fait tomber des armoires)."
+    "La règle de base indique que dans cette ville, \"tout le monde rampe dans les conduits de ventilation pour se déplacer, sauf Mathéo\", mais l'élément Among Us stipule que seuls les imposteurs utilisent les conduits (ce qui crée une contradiction logique dans l'univers de l'histoire puisque le maire et tout le monde les utilisent pour se déplacer au quotidien)."
   ],
   "plan": {
-    "titre": "Le maître des blocs",
-    "accroche": "Mercredi midi : les piétons portent tous un canapé sur la tête en marchant en crabe. Personne ne se pose de questions.",
-    "regle": "Dans cette ville, tout le monde empile ses meubles en tas instables en attendant que la pièce se remplisse, sauf Mathéo, qui n'a jamais empilé de meuble de sa vie.",
+    "titre": "Le seul qui ne fait pas sa ventilation",
+    "accroche": "Mardi, 8 heures du matin : le maire se faufile par les conduits de ventilation pour aller acheter sa baguette. Il n'y a pourtant aucun problème de climatisation.",
+    "regle": "Dans cette ville, tout le monde rampe dans les conduits de ventilation pour se déplacer, sauf Mathéo, qui n'a jamais utilisé les conduits de ventilation de sa vie.",
     "evenements": [
-      "Les habitants empilent des objets du quotidien pour faire de la place ; le boulanger fait tomber sa pile de armoires, ce qui forme une ligne horizontale de placards qui disparaît instantanément du salon.",
-      "La pile de la ville touche le plafond de l'atmosphère, déclenchant une alarme générale parce que la limite maximale est atteinte.",
-      "En essayant de fuir, les habitants fusionnent en une énorme masse lente comme dans Agar.io et explosent en se frottant aux virus verts de la place du marché."
+      "Les habitants font tous leurs déplacements quotidiens en secret par les conduits et organisent des réunions d'urgence dans le salon dès qu'un voisin louche sur le frigo.",
+      "Pendant une réunion d'urgence au milieu du salon, tout le monde accuse le boulanger d'être l'imposteur qui élimine les clients en secret, et il est éjecté par la fenêtre comme dans l'espace.",
+      "Comme dans Fortnite, un bus de combat largue les habitants restants au-dessus de la place centrale où une tempête fait rétrécir la zone sûre."
     ],
-    "chute": "Mathéo s'en sort haut la main parce qu'il n'a jamais empilé de meubles et qu'il attend patiemment l'arrivée d'une longue barre verticale de dix mètres qui nettoie tout le plateau d'un coup.",
-    "phrase_finale": "Mathéo rentre chez lui. Le salon est vide, mais on respire enfin."
+    "chute": "Mathéo s'en sort et obtient la Victoire Royale en restant simplement sur le trottoir sans construire de murs en quelques secondes ni utiliser les conduits.",
+    "phrase_finale": "Mathéo rentre chez lui à pied pendant que le maire essaie de s'acheter une baguette par le conduit d'aération."
   }
 }
