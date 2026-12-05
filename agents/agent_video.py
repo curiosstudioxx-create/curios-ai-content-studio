@@ -249,8 +249,8 @@ def main():
     sc = json.loads(pathlib.Path(s["scenario"]).read_text(encoding="utf-8"))
     histoire, titre = sc["histoire"].strip(), sc.get("titre", "Histoire CURIOS")
     est = int(sc.get("duree_estimee_sec") or round(len(histoire.split()) * 0.38))
-    n = max(MIN_CLIPS, min(MAX_CLIPS, math.ceil(est / CLIP_S)))
-        scenes = decouper(histoire, n)
+        n = max(MIN_CLIPS, min(MAX_CLIPS, math.ceil(est / CLIP_S)))
+    scenes = decouper(histoire, n)
     n = len(scenes)
     titre_clip = titre
     try:  # Director : storyboard visuel ; si indisponible, on garde le decoupage simple
