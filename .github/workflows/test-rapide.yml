@@ -1,0 +1,63 @@
+name: Test rapide (file d'attente)
+on:
+  workflow_dispatch:
+    inputs:
+      chaines:
+        description: "8 = tous les clips d'un coup, 4 = 4 groupes de 2, 1 = un par un"
+        default: "8"
+      test_clips:
+        description: "Vide = vidéo complète. 2 ou 3 = petit test"
+        default: ""
+      scenario_file:
+        description: "JSON dans data/ (vide = sujet le plus récent non utilisé)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curios-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurer la progression du test
+        uses: actions/cache/restore@v4
+        with:
+          path: work-test
+          key: curios-test-${{ github.run_id }}
+          restore-keys: |
+            curios-test-
+      - name: FFmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Générer (envoi en parallèle)
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          CHAINES: ${{ inputs.chaines }}
+          TEST_CLIPS: ${{ inputs.test_clips }}
+          SCENARIO_FILE: ${{ inputs.scenario_file }}
+          WORK_DIR: work-test
+          OUT_DIR: output-test
+        run: python3 agents/agent_rapide.py
+      - name: Sauver la progression du test
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: work-test
+          key: curios-test-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publier les clips et le rapport
+        if: always() && hashFiles('work-test/clips/*.mp4') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-rapide
+          path: |
+            work-test/clips/*.mp4
+            output-test/*
+          retention-days: 7
