@@ -17,7 +17,9 @@ PALIER_MIN = float(os.environ.get("PALIER_MIN") or "15")   # minutes max par voi
 TEXTE_MIN = float(os.environ.get("TEXTE_MIN") or "45")     # minutes max pour un clip sans images
 av.WORK = pathlib.Path(os.environ.get("WORK_DIR") or "work-test")
 av.OUT = pathlib.Path(os.environ.get("OUT_DIR") or "output-test")
-ECART = 3.4          # secondes entre 2 requetes = 17/min (limite gratuite Agnes : 20/min)
+ECART = 3.35         # secondes entre 2 requetes = 18/min maximum (limite gratuite Agnes : 20/min)
+ECART_LENT = 4.0     # 15/min : rythme apres un rappel a l'ordre d'Agnes
+LENT_JUSQUA = [0.0]  # on reste lent jusqu'a cette heure
 PAUSE_SUIVI = 15     # secondes entre 2 verifications d'un meme clip
 ECART_COURANT = [ECART]
 DERNIER = [0.0]      # heure de la derniere requete
@@ -39,9 +41,9 @@ def http(url, payload=None):
     return av.http(url, payload)
 
 
-def ecart_pour(duree):
-    """Plus Agnes refuse longtemps, plus on ralentit : 17/min, puis 10/min, puis 6/min."""
-    return ECART if duree < 300 else 6.0 if duree < 600 else 10.0
+def ecart_pour(duree=0):
+    """18/min en temps normal ; 15/min seulement apres un rappel a l'ordre d'Agnes."""
+    return ECART_LENT if time.time() < LENT_JUSQUA[0] else ECART
 
 
 def trop_de_requetes(ou):
@@ -49,9 +51,11 @@ def trop_de_requetes(ou):
     if LIMITES[0] >= 6:
         raise Fatal("Agnes repond 'trop de requetes' 6 fois d'affilee : j'arrete pour proteger ta cle. "
                     "Relance dans quelques heures.")
-    pause = min(900, 60 * 2 ** LIMITES[0])
+    pause = min(300, 60 * LIMITES[0])                 # 1, 2, 3, 4, 5 min
     FROID[0] = time.time() + pause
-    print(f"Agnes dit 'trop de requetes' ({ou}) : pause de {pause // 60} min ({LIMITES[0]}/6).")
+    LENT_JUSQUA[0] = FROID[0] + 600                   # puis 10 min a 15/min avant de remonter a 18
+    print(f"Agnes demande de ralentir ({ou}) : pause {pause // 60} min, puis 15 requetes/min pendant 10 min, "
+          f"puis retour a 18 ({LIMITES[0]}/6).")
 
 
 def chemin(j):
@@ -206,7 +210,7 @@ def suivre(s, j, pause):
     if now - j.get("poll", 0) < pause:
         return
     j["poll"] = now
-    ECART_COURANT[0] = ECART
+    ECART_COURANT[0] = ecart_pour()
     code, r = http(av.API + "/agnesapi?" + urllib.parse.urlencode({"video_id": j["vid"], "model_name": av.MODEL}))
     if code == 429:
         trop_de_requetes("suivi")
