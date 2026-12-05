@@ -268,7 +268,7 @@ def main():
         if not clip.exists():
             prec = images_finales(WORK / "clips" / f"clip_{i - 1:02d}.mp4") if i > 1 else None
             if not generer_clip(s, i, n, titre_clip, scene, prec, clip):
-                print(f"Temps ecoule : {i - 1}/{n} clips prets, reprise au prochain lancement.")
+                print(f"::warning::Video NON terminee : {i - 1}/{n} clips prets, reprise au prochain lancement.")
                 return
             print(f"Clip {i}/{n} pret.")
         clips.append(clip)
