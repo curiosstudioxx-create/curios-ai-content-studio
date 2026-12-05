@@ -3,17 +3,20 @@ on:
   workflow_dispatch:
     inputs:
       chaines:
-        description: "8 = tous les clips d'un coup, 4 = 4 groupes de 2, 1 = un par un"
+        description: "1 = clips dans l'ordre avec continuité (recommandé). 4 ou 8 = en parallèle, sans continuité"
         default: "1"
       test_clips:
-        description: "Vide = vidéo complète. 2 ou 3 = petit test"
+        description: "Vide = vidéo complète. 3 = petit test de 3 clips"
         default: ""
       scenario_file:
-        description: "JSON dans data/ (vide = sujet le plus récent non utilisé)"
+        description: "JSON dans data/ (vide = sujet en cours ou le plus récent non utilisé)"
         default: ""
+      secours_texte:
+        description: "oui = si Agnes refuse les images trop longtemps, faire le clip sans images (continuité perdue). non = arrêter"
+        default: "non"
 
 permissions:
-  contents: read
+  contents: write   # uniquement pour publier les images de référence sur des branches curios-frames-clipNN
 
 concurrency:
   group: curios-test
@@ -34,15 +37,17 @@ jobs:
             curios-test-
       - name: FFmpeg
         run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-      - name: Générer (envoi en parallèle)
+      - name: Générer (clips dans l'ordre)
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           CHAINES: ${{ inputs.chaines }}
           TEST_CLIPS: ${{ inputs.test_clips }}
           SCENARIO_FILE: ${{ inputs.scenario_file }}
+          SECOURS_TEXTE: ${{ inputs.secours_texte }}
           WORK_DIR: work-test
           OUT_DIR: output-test
         run: python3 agents/agent_rapide.py
