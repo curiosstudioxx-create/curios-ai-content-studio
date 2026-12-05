@@ -45,6 +45,13 @@ jobs:
         run: |
           pip install piper-tts
           python3 agents/agent_montage.py
+      - name: Conformité (plagiat et légalité)
+        if: ${{ hashFiles('output/*.mp4') != '' }}
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: python3 agents/agent_conformite.py
       - name: Sauver la progression
         if: always()
         uses: actions/cache/save@v4
