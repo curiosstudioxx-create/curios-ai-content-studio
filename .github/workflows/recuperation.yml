@@ -5,34 +5,45 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
-  recuperer:
+  recuperation:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Restaurer le cache CURIOS
+      - name: Restaurer le cache complet
         uses: actions/cache/restore@v4
         with:
           path: work
-          key: curios-work-recherche-inexistante
+          key: curios-work-recuperation-clip2-${{ github.run_id }}
           restore-keys: |
             curios-work-
 
-      - name: Vérifier les fichiers récupérés
+      - name: Copier tout le cache pour le clip 2
         run: |
-          echo "Fichiers présents dans le cache :"
-          find work -type f -print
-          echo "Taille du cache récupéré :"
-          du -sh work
+          mkdir -p recuperation/clip-2
 
-      - name: Envoyer le cache dans Artifact
+          if [ -d "work" ]; then
+            cp -a work/. recuperation/clip-2/
+          else
+            echo "Dossier work introuvable"
+            exit 1
+          fi
+
+          find recuperation/clip-2 -type f \
+            -printf '%P (%s bytes)\n' \
+            | sort > recuperation/CONTENU.txt
+
+          echo "Contenu du cache copié :"
+          du -ah recuperation/clip-2 | sort -h
+
+      - name: Envoyer la copie dans les Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: recuperation-cache-curios
-          path: work/
-          retention-days: 7
+          name: curios-cache-clip-2
+          path: recuperation/
+          include-hidden-files: true
           if-no-files-found: error
+          retention-days: 7
           
