@@ -1,0 +1,38 @@
+
+name: Récupération du cache CURIOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  recuperer:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Restaurer le cache CURIOS
+        uses: actions/cache/restore@v4
+        with:
+          path: work
+          key: curios-work-recherche-inexistante
+          restore-keys: |
+            curios-work-
+
+      - name: Vérifier les fichiers récupérés
+        run: |
+          echo "Fichiers présents dans le cache :"
+          find work -type f -print
+          echo "Taille du cache récupéré :"
+          du -sh work
+
+      - name: Envoyer le cache dans Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: recuperation-cache-curios
+          path: work/
+          retention-days: 7
+          if-no-files-found: error
+          
