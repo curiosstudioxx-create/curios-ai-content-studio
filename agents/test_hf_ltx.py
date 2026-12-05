@@ -157,6 +157,8 @@ def construire(params, prompt, image):
             kw[nom] = H
         elif "width" in n:
             kw[nom] = W
+        elif n == "mode":
+            kw[nom] = "image-to-video" if image else "text-to-video"
         elif "seed" in n and "random" in n:
             kw[nom] = True
         elif "image" in n and image:
