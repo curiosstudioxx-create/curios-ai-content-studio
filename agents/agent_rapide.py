@@ -178,8 +178,11 @@ def envoyer(s, j, n, titre, scene):
     j["n_voie"] = j.get("n_voie", 0) + 1
     j["dernier"] = f"HTTP {code} {texte[:200]}"
     if j["n_voie"] == 1 or j["n_voie"] % 100 == 0:
-        print(f"Clip {j['i']} refuse (voie {voie}, essai {j['n_voie']}, rythme 1/{ECART_COURANT[0]:.0f}s) : "
-              f"HTTP {code} {texte[:300]}")
+        if "queue" in bas:
+            print(f"Clip {j['i']} : la file d'Agnes est pleine, je re-essaie "
+                  f"(essai {j['n_voie']}, 1 essai toutes les {ECART_COURANT[0]:.0f} s).")
+        else:
+            print(f"Clip {j['i']} refuse (voie {voie}, essai {j['n_voie']}) : HTTP {code} {texte[:300]}")
     if "queue" in bas or "feedplane" in bas or "capacity" in bas:
         LIMITES[0] = 0                                    # Agnes sature : normal, on re-essaie
     elif code == 429:
