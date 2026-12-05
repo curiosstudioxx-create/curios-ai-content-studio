@@ -41,7 +41,7 @@ def envoyer(s, j, n, titre, scene):
                "seconds": str(av.CLIP_S), "size": "720P", "aspect_ratio": "9:16", "n": 1}
     if prec:
         payload["images"] = prec
-        code, r = http(av.API + "/v1/videos", payload)
+    code, r = http(av.API + "/v1/videos", payload)
     vid = r.get("video_id") or r.get("id") or r.get("task_id")
     now = time.time()
     if code < 300 and vid:
@@ -117,7 +117,7 @@ def moteur(s, n, titre, scenes):
             print(f"[+{int(dernier_log - s['t0'])}s] prets {sum(j['ok'] for j in jobs)}/{n}, "
                   f"en file chez Agnes {sum(bool(j['vid']) for j in jobs)}, "
                   f"refus 'file pleine' {sum(j.get('pleine', 0) for j in jobs)}")
-        time.sleep(15)
+        time.sleep(1)
     return "temps"
 
 
