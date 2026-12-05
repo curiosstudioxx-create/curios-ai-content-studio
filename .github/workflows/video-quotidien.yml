@@ -45,6 +45,13 @@ jobs:
         with:
           path: work
           key: curios-work-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publier les clips en cours
+        if: always() && hashFiles('work/clips/*.mp4') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips-en-cours
+          path: work/clips/*.mp4
+          retention-days: 7
       - name: Publier la vidéo
         if: hashFiles('output/curios.mp4') != ''
         uses: actions/upload-artifact@v4
