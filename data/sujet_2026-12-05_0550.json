@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-05_0550-001",
+  "statut": "a_relire",
+  "titre": "La ville aux Poké Balls et aux votes",
+  "jeux": [
+    "Pokémon Rouge et Bleu",
+    "Among Us"
+  ],
+  "jeux_a_verifier": [
+    "Pokémon Rouge et Bleu"
+  ],
+  "histoire": "Lundi matin, tout le monde lance des Poké Balls dans le canapé du salon pour capturer le chat. Il est de type Normal, donc ça ne marche jamais. Dans cette ville, tout le monde capture des créatures sauvages à l'aide de Poké Balls, sauf Mathéo, qui n'a jamais capturé de créatures sauvages à l'aide de Poké Balls. Comme dans Pokémon Rouge et Bleu, les habitants parcourent les rues en provoquant les passants en combats au tour par tour basés sur les types élémentaires, transformant chaque trajet pour aller acheter du pain en marathon de dix heures. C'est très fatigant pour les jambes. Comme dans Pokémon Rouge et Bleu, la situation dégénère quand le conseil municipal exige d'affronter les 8 champions d'arène pour obtenir des badges afin d'avoir le droit de traverser le passage piéton. Personne n'arrive à traverser la route. Comme dans Among Us, la tension monte à l'Hôtel de Ville où une réunion d'urgence est convoquée, suivie d'un vote qui éjecte le maire dans l'espace via un conduit de ventilation que seul l'imposteur utilise pour éliminer les autres en secret pendant qu'ils font leurs tâches. C'est une méthode radicale pour régler les problèmes d'urbanisme. Mathéo s'en sort parce qu'il n'a jamais échangé de Pokémon via un câble Link avec l'imposteur, ce qui l'empêche d'être repéré et éliminé lors de la session de tâches finale. Il a toujours refusé d'acheter ce câble. Mathéo s'installe enfin confortablement dans le canapé du salon.",
+  "mots": 241,
+  "duree_estimee_sec": 85,
+  "problemes": [
+    "3 phrase(s) de plus de 30 mots, à couper (ex. « Comme dans Pokémon Rouge et Bleu, les habitants parcourent les rues en… »)"
+  ],
+  "plan": {
+    "titre": "La ville aux Poké Balls et aux votes",
+    "accroche": "Lundi matin, tout le monde lance des Poké Balls dans le canapé du salon pour capturer le chat. Il est de type Normal, donc ça ne marche jamais.",
+    "regle": "Dans cette ville, tout le monde capture des créatures sauvages à l'aide de Poké Balls, sauf Mathéo, qui n'a jamais capturé de créatures sauvages à l'aide de Poké Balls.",
+    "evenements": [
+      "Les habitants parcourent les rues en provoquant les passants en combats au tour par tour basés sur les types élémentaires, transformant chaque trajet pour aller acheter du pain en marathon de dix heures.",
+      "La situation dégénère quand le conseil municipal exige d'affronter les 8 champions d'arène pour obtenir des badges afin d'avoir le droit de traverser le passage piéton.",
+      "La tension monte à l'Hôtel de Ville où une réunion d'urgence est convoquée, suivie d'un vote qui éjecte le maire dans l'espace via un conduit de ventilation que seul l'imposteur utilise pour éliminer les autres en secret pendant qu'ils font leurs tâches."
+    ],
+    "chute": "Mathéo s'en sort parce qu'il n'a jamais échangé de Pokémon via un câble Link avec l'imposteur, ce qui l'empêche d'être repéré et éliminé lors de la session de tâches finale.",
+    "phrase_finale": "Mathéo s'installe enfin confortablement dans le canapé du salon."
+  }
+}
