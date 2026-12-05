@@ -187,4 +187,163 @@ def envoyer(s, j, n, titre, scene):
     elif code in av.RETRY:
         j["err"] = j.get("err", 0) + 1
         if j["err"] > 8:
-            raise Fatal
+            raise Fatal(f"Erreur Agnes repetee (HTTP {code}) sur le clip {j['i']} : {texte[:200]}")
+        j["next"] = now + min(300, 30 * j["err"])
+    elif code in (400, 422) and images:
+        print(f"Clip {j['i']} : images refusees en voie '{voie}' (HTTP {code}) : {texte[:200]}")
+        j["saut"] = True                                  # inutile d'insister : voie suivante
+    elif code in (401, 403):
+        raise Fatal(f"Agnes refuse la cle (HTTP {code}) : j'arrete tout. {texte[:200]}")
+    else:
+        raise Fatal(f"Agnes refuse le clip {j['i']} (HTTP {code}) : {texte[:300]}")
+
+
+def suivre(s, j, pause):
+    now = time.time()
+    if now - j.get("poll", 0) < pause:
+        return
+    j["poll"] = now
+    ECART_COURANT[0] = ECART
+    code, r = http(av.API + "/agnesapi?" + urllib.parse.urlencode({"video_id": j["vid"], "model_name": av.MODEL}))
+    if code == 429:
+        trop_de_requetes("suivi")
+        return
+    if code in av.RETRY:
+        return
+    LIMITES[0] = 0                                        # reponse normale : on remet le compteur a zero
+    st = str(r.get("status", "")).lower()
+    if st == "completed":
+        u = r.get("url") or r.get("video_url")
+        try:
+            if not u:
+                raise RuntimeError("pas d'url")
+            av.telecharger(u, chemin(j))
+        except Exception as e:
+            print(f"Clip {j['i']} : telechargement rate ({str(e)[:80]}), je reessaie.")
+            return
+        j.update(ok=True, vid="", t_fini=int(now - s["t0"]))
+        av.sauver(s)
+        print(f"Clip {j['i']} PRET a +{j['t_fini']}s.")
+    elif st == "failed" or code == 404:
+        j["essais"] = j.get("essais", 0) + 1
+        j.update(vid="", next=now + 30, debut=now, n_voie=0)
+        print(f"Clip {j['i']} echoue cote Agnes (essai {j['essais']}/3).")
+        if j["essais"] >= 3:
+            j["mort"] = True
+        av.sauver(s)
+
+
+def moteur(s, n, titre, scenes):
+    jobs = s["jobs"]
+    dernier_log = 0
+    while time.time() < av.DEADLINE:
+        for j in jobs:
+            if not j["ok"] and chemin(j).exists():
+                j["ok"] = True
+            p = precedent(jobs, j)
+            if p and p.get("mort") and not j["ok"]:
+                j["mort"] = True                          # sans le clip d'avant, impossible de continuer
+        if all(j["ok"] for j in jobs):
+            return "ok"
+        if all(j["ok"] or j.get("mort") for j in jobs):
+            return "bloque"
+        pause = max(PAUSE_SUIVI, 8 * sum(bool(j["vid"]) for j in jobs))
+        for j in jobs:
+            if j["ok"] or j.get("mort"):
+                continue
+            if j["vid"]:
+                suivre(s, j, pause)
+            elif time.time() >= j.get("next", 0):
+                envoyer(s, j, n, titre, scenes[j["i"] - 1])
+        av.sauver(s)
+        if time.time() - dernier_log > 300:
+            dernier_log = time.time()
+            print(f"[+{int(dernier_log - s['t0'])}s] prets {sum(j['ok'] for j in jobs)}/{n}, "
+                  f"en cours chez Agnes {sum(bool(j['vid']) for j in jobs)}, "
+                  f"refus (total) {sum(j.get('pleine', 0) for j in jobs)}")
+        time.sleep(1)
+    return "temps"
+
+
+def rapport(s, n, verdict):
+    lignes = [f"RAPPORT : {verdict} | {CHAINES} chaine(s) | {n} clips (temps en s depuis le lancement)",
+              "clip voie   accepte  fini refus(total)"]
+    for j in s["jobs"]:
+        lignes.append(f"{j['i']:>4} {j.get('voie_ok', '-'):>6} {j.get('t_envoi', '-'):>7} {j.get('t_fini', '-'):>5} "
+                      f"{j.get('pleine', 0):>6}")
+    print("\n".join(lignes))
+    av.OUT.mkdir(exist_ok=True)
+    (av.OUT / "rapport-file.txt").write_text("\n".join(lignes), encoding="utf-8")
+
+
+def main():
+    if not av.KEY:
+        sys.exit("Secret AGNES_API_KEY absent.")
+    (av.WORK / "clips").mkdir(parents=True, exist_ok=True)
+    s = av.charger()
+    manuel = os.environ.get("SCENARIO_FILE", "").strip()
+    if s["fini"] or not s["scenario"] or manuel:
+        f = manuel or av.choisir_scenario(s)
+        if not f:
+            print("Aucun nouveau sujet disponible.")
+            return
+        if not f.startswith("data/") or not pathlib.Path(f).is_file():
+            sys.exit("Fichier scenario invalide.")
+        for p in (av.WORK / "clips").glob("*.mp4"):       # nouveau sujet seulement : anciens clips inutiles
+            p.unlink()
+        s.update(scenario=f, fini=False, jobs=[])
+        s["used"].append(f)
+        av.sauver(s)
+    s["t0"] = time.time()
+    sc = json.loads(pathlib.Path(s["scenario"]).read_text(encoding="utf-8"))
+    histoire, titre = sc["histoire"].strip(), sc.get("titre", "Histoire CURIOS")
+    est = int(sc.get("duree_estimee_sec") or round(len(histoire.split()) * 0.38))
+    n = max(av.MIN_CLIPS, min(av.MAX_CLIPS, math.ceil(est / av.CLIP_S)))
+    scenes = av.decouper(histoire, n)
+    titre_clip = titre
+    try:
+        import agent_director
+        sb = agent_director.storyboard(s["scenario"], histoire, titre, n, av.WORK / "storyboard.json")
+        if sb:
+            scenes = [x["visuel"] for x in sb["scenes"]]
+            titre_clip = f"{titre}. Character and style: {sb['bible']}"
+    except Exception as e:
+        print("Director indisponible, decoupage simple :", str(e)[:150])
+    n = len(scenes)
+    if TEST_CLIPS:
+        scenes, n = scenes[:TEST_CLIPS], min(n, TEST_CLIPS)
+    k = min(CHAINES, n)
+    ancien = {j["i"]: j for j in s.get("jobs", [])}
+    # on garde tout ce qui existe deja (clips, identifiants Agnes en cours) ; seul le groupement change
+    s["jobs"] = [{**{"i": i, "vid": "", "ok": False, "mode": "", "next": 0}, **ancien.get(i, {}),
+                  "c": (i - 1) * k // n} for i in range(1, n + 1)]
+    av.sauver(s)
+    print(f"Scenario : {s['scenario']} | {titre} | {n} clips | {CHAINES} chaine(s)" + (" | TEST" if TEST_CLIPS else "")
+          + (" | secours texte ACTIF" if SECOURS_TEXTE else ""))
+    try:
+        res = moteur(s, n, titre_clip, scenes)
+    except Fatal as e:
+        av.sauver(s)
+        rapport(s, n, "ARRET")
+        print(f"::error::{e}")
+        sys.exit(1)
+    av.sauver(s)
+    if res == "temps":
+        rapport(s, n, f"NON TERMINEE ({sum(j['ok'] for j in s['jobs'])}/{n})")
+        print("::warning::Video NON terminee, reprise au prochain lancement.")
+        return
+    if res == "bloque":
+        rapport(s, n, "ECHEC (clip abandonne apres 3 essais)")
+        print("::error::Un clip a echoue 3 fois. Relance pour reessayer.")
+        sys.exit(1)
+    rapport(s, n, "TERMINEE")
+    if TEST_CLIPS:
+        return
+    d = av.assembler([chemin(j) for j in s["jobs"]])
+    s["fini"] = True
+    av.sauver(s)
+    print(f"VIDEO FINALE : {d:.1f}s -> {av.OUT}/curios.mp4")
+
+
+if __name__ == "__main__":
+    main()
