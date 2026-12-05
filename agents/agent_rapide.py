@@ -9,11 +9,19 @@ CHAINES = max(1, int(os.environ.get("CHAINES", "8")))
 TEST_CLIPS = int(os.environ.get("TEST_CLIPS", "0") or 0)
 av.WORK = pathlib.Path(os.environ.get("WORK_DIR", "work-test"))
 av.OUT = pathlib.Path(os.environ.get("OUT_DIR", "output-test"))
-PAUSE_ENVOI, ATTENTE_PLEINE, PAUSE_SUIVI = 4, 90, 45   # secondes : reste sous 20 requetes/minute
+ECART, ATTENTE_PLEINE, PAUSE_SUIVI = 3.4, 0, 30   # 3,4 s entre 2 requetes = 17/min, sous la limite de 20/min
+DERNIER = [0.0]
 
 
 class Fatal(Exception):
     pass
+def http(url, payload=None):
+    """Toutes les requetes Agnes passent ici : le plus vite possible, mais jamais plus de 17/min."""
+    attente = DERNIER[0] + ECART - time.time()
+    if attente > 0:
+        time.sleep(attente)
+    DERNIER[0] = time.time()
+    return av.http(url, payload)
 
 
 def chemin(j):
@@ -33,8 +41,7 @@ def envoyer(s, j, n, titre, scene):
                "seconds": str(av.CLIP_S), "size": "720P", "aspect_ratio": "9:16", "n": 1}
     if prec:
         payload["images"] = prec
-    code, r = av.http(av.API + "/v1/videos", payload)
-    time.sleep(PAUSE_ENVOI)
+        code, r = http(av.API + "/v1/videos", payload)
     vid = r.get("video_id") or r.get("id") or r.get("task_id")
     now = time.time()
     if code < 300 and vid:
@@ -63,7 +70,7 @@ def suivre(s, j):
     if now - j.get("poll", 0) < PAUSE_SUIVI:
         return
     j["poll"] = now
-    code, r = av.http(av.API + "/agnesapi?" + urllib.parse.urlencode({"video_id": j["vid"], "model_name": av.MODEL}))
+    code, r = http(av.API + "/agnesapi?" + urllib.parse.urlencode({"video_id": j["vid"], "model_name": av.MODEL}))
     if code in av.RETRY:
         return
     st = str(r.get("status", "")).lower()
