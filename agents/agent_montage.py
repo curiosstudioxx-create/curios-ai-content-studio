@@ -10,6 +10,8 @@ BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/
 PAUSE = 0.25      # silence entre deux phrases
 CAP = 1.25        # accélération maximale de la voix
 MIN_FINAL = 61.0
+GRAVE = 0.92      # voix plus grave : 1.0 = inchangee, 0.90 = plus grave encore
+VIE = ["--noise-scale", "0.75", "--noise-w-scale", "0.9"]   # plus de variation d'intonation
 
 
 def duree(fichier):
@@ -31,15 +33,30 @@ def telecharger_voix():
 
 
 def synth(texte, wav, modele):
-    """Piper en ligne de commande ; selon la version le module s'appelle piper_tts ou piper."""
+    """Piper en ligne de commande ; selon la version le module s'appelle piper_tts ou piper.
+    Si les options d'intonation ne sont pas acceptees, on retente sans."""
     erreur = ""
-    for module in ("piper_tts", "piper"):
-        p = subprocess.run([sys.executable, "-m", module, "-m", str(modele), "-f", str(wav), "--", texte],
-                           capture_output=True, text=True)
-        if p.returncode == 0 and pathlib.Path(wav).exists():
-            return
-        erreur = (p.stderr or p.stdout)[-300:]
+    for options in (VIE, []):
+        for module in ("piper_tts", "piper"):
+            p = subprocess.run([sys.executable, "-m", module, "-m", str(modele), "-f", str(wav), *options, "--", texte],
+                               capture_output=True, text=True)
+            if p.returncode == 0 and pathlib.Path(wav).exists():
+                return
+            erreur = (p.stderr or p.stdout)[-300:]
     raise RuntimeError("Piper a echoue : " + erreur)
+
+
+def grave(wav):
+    """Baisse la hauteur de la voix sans changer sa vitesse."""
+    if GRAVE >= 1.0:
+        return
+    with wave.open(str(wav), "rb") as r:
+        taux = r.getframerate()
+    tmp = str(wav) + ".g.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-filter:a",
+                    f"asetrate={int(taux * GRAVE)},aresample={taux},atempo={1 / GRAVE:.4f}",
+                    "-ar", str(taux), "-ac", "1", "-c:a", "pcm_s16le", tmp], check=True)
+    pathlib.Path(tmp).replace(wav)
 
 
 def phrases(texte):
@@ -70,6 +87,7 @@ def voix_scene(liste, idx, modele, synthese, tmp):
     for j, p in enumerate(liste):
         w = tmp / f"s{idx:02d}_{j:02d}.wav"
         synthese(p, w, modele)
+        grave(w)
         params, data = lire_wav(w)
         d = len(data) / (params.sampwidth * params.nchannels * params.framerate)
         sil = b"\x00" * (int(params.framerate * PAUSE) * params.sampwidth * params.nchannels)
