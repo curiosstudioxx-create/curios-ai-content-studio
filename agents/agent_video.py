@@ -250,15 +250,24 @@ def main():
     histoire, titre = sc["histoire"].strip(), sc.get("titre", "Histoire CURIOS")
     est = int(sc.get("duree_estimee_sec") or round(len(histoire.split()) * 0.38))
     n = max(MIN_CLIPS, min(MAX_CLIPS, math.ceil(est / CLIP_S)))
-    scenes = decouper(histoire, n)
+        scenes = decouper(histoire, n)
     n = len(scenes)
+    titre_clip = titre
+    try:  # Director : storyboard visuel ; si indisponible, on garde le decoupage simple
+        import agent_director
+        sb = agent_director.storyboard(s["scenario"], histoire, titre, n, WORK / "storyboard.json")
+        if sb:
+            scenes, n = [x["visuel"] for x in sb["scenes"]], len(sb["scenes"])
+            titre_clip = f"{titre}. Character and style: {sb['bible']}"
+    except Exception as e:
+        print("Director indisponible, decoupage simple :", str(e)[:150])
     print(f"Scenario : {s['scenario']} | {titre} | {n} clips de {CLIP_S}s")
     clips = []
     for i, scene in enumerate(scenes, 1):
         clip = WORK / "clips" / f"clip_{i:02d}.mp4"
         if not clip.exists():
             prec = images_finales(WORK / "clips" / f"clip_{i - 1:02d}.mp4") if i > 1 else None
-            if not generer_clip(s, i, n, titre, scene, prec, clip):
+            if not generer_clip(s, i, n, titre_clip, scene, prec, clip):
                 print(f"Temps ecoule : {i - 1}/{n} clips prets, reprise au prochain lancement.")
                 return
             print(f"Clip {i}/{n} pret.")
