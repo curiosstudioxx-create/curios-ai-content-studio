@@ -105,6 +105,7 @@ def suivre(s, j, pause):
         return
     if code in av.RETRY:
         return
+    LIMITES[0] = 0                                    # reponse normale : on remet le compteur a zero
     st = str(r.get("status", "")).lower()
     if st == "completed":
         u = r.get("url") or r.get("video_url")
