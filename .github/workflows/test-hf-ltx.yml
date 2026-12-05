@@ -1,0 +1,52 @@
+name: Test HF LTX (isole)
+on:
+  workflow_dispatch:
+    inputs:
+      nb_clips:
+        description: "Nombre de clips (3 = budget gratuit d'une journee)"
+        default: "3"
+      scenario_file:
+        description: "JSON dans data/ (vide = le plus recent)"
+        default: ""
+      spaces:
+        description: "Spaces HF a essayer, separes par des virgules (vide = liste par defaut)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curios-test-hf
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer gradio_client
+        run: pip install -q gradio_client
+      - name: FFmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Test des clips en chaine
+        env:
+          PYTHONUNBUFFERED: "1"
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+          NB_CLIPS: ${{ inputs.nb_clips }}
+          SCENARIO_FILE: ${{ inputs.scenario_file }}
+          HF_SPACES: ${{ inputs.spaces }}
+        run: python3 agents/test_hf_ltx.py
+      - name: Resultats (Artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-hf-ltx
+          path: test_hf/
+          retention-days: 7
+          if-no-files-found: ignore
