@@ -13,8 +13,7 @@ import agent_video as av
 CHAINES = max(1, int(os.environ.get("CHAINES") or "1"))
 TEST_CLIPS = int(os.environ.get("TEST_CLIPS") or "0")
 SECOURS_TEXTE = (os.environ.get("SECOURS_TEXTE") or "non").strip().lower() in ("oui", "1", "true")
-PALIER_MIN = float(os.environ.get("PALIER_MIN") or "15")   # minutes max par voie pour les clips avec images
-TEXTE_MIN = float(os.environ.get("TEXTE_MIN") or "45")     # minutes max pour un clip sans images
+
 av.WORK = pathlib.Path(os.environ.get("WORK_DIR") or "work-test")
 av.OUT = pathlib.Path(os.environ.get("OUT_DIR") or "output-test")
 ECART = 3.35         # secondes entre 2 requetes = 18/min maximum (limite gratuite Agnes : 20/min)
@@ -128,14 +127,13 @@ def envoyer(s, j, n, titre, scene):
         dep = s.get("voie_depart")
         j.update(voie=dep if (p and dep in ordre) else ordre[0], debut=now, n_voie=0, urls=None)
     j.setdefault("depuis", now)
-    limite = (TEXTE_MIN if j["voie"] == "texte" else PALIER_MIN) * 60
-    if j.pop("saut", False) or now - j["debut"] > limite:
+    if j.pop("saut", False):                              # images refusees (erreur, pas file pleine) : voie suivante
         k = ordre.index(j["voie"]) + 1
         if k >= len(ordre):
-            raise Fatal(f"Agnes refuse le clip {j['i']} depuis {int((now - j['depuis']) / 60)} min "
-                        f"(voies essayees : {', '.join(ordre)}). Dernier message d'Agnes : {j.get('dernier', '?')}. "
-                        f"J'arrete pour ne pas spammer. Relance plus tard : le clip {j['i'] - 1} est conserve.")
-        print(f"Clip {j['i']} : voie '{j['voie']}' sans succes -> voie '{ordre[k]}'.")
+            raise Fatal(f"Agnes refuse les images du clip {j['i']} (voies essayees : {', '.join(ordre)}). "
+                        f"Dernier message d'Agnes : {j.get('dernier', '?')}. "
+                        f"Relance avec secours_texte = oui si tu acceptes un clip sans images. Le clip {j['i'] - 1} est conserve.")
+        print(f"Clip {j['i']} : voie '{j['voie']}' refusee -> voie '{ordre[k]}'.")
         j.update(voie=ordre[k], debut=now, n_voie=0, urls=None)
         av.sauver(s)
     voie = j["voie"]
