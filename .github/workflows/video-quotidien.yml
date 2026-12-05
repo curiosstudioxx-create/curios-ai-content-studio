@@ -39,6 +39,12 @@ jobs:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           SCENARIO_FILE: ${{ inputs.scenario_file }}
         run: python3 agents/agent_video.py
+      - name: Montage (voix et sous-titres)
+        if: hashFiles('output/curios.mp4') != ''
+        continue-on-error: true
+        run: |
+          pip install piper-tts
+          python3 agents/agent_montage.py
       - name: Sauver la progression
         if: always()
         uses: actions/cache/save@v4
@@ -53,9 +59,9 @@ jobs:
           path: work/clips/*.mp4
           retention-days: 7
       - name: Publier la vidéo
-        if: hashFiles('output/curios.mp4') != ''
+        if: hashFiles('output/*.mp4') != ''
         uses: actions/upload-artifact@v4
         with:
           name: video-curios
-          path: output/curios.mp4
+          path: output/*.mp4
           retention-days: 30
