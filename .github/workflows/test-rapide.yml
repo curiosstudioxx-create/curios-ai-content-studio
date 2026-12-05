@@ -4,7 +4,7 @@ on:
     inputs:
       chaines:
         description: "8 = tous les clips d'un coup, 4 = 4 groupes de 2, 1 = un par un"
-        default: "8"
+        default: "1"
       test_clips:
         description: "Vide = vidéo complète. 2 ou 3 = petit test"
         default: ""
