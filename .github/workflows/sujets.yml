@@ -20,13 +20,16 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          CONTROLE_IA: "non"
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: |
           echo no > ok.txt
           for i in 1 2 3 4; do
             echo "=== Essai $i/4 ==="
             python3 agents/agent_sujets.py || true
-            if python3 agents/agent_conformite.py scenario; then echo yes > ok.txt; break; fi
+            python3 agents/agent_conformite.py scenario; code=$?
+            if [ $code -eq 0 ]; then echo yes > ok.txt; break; fi
+            if [ $code -eq 2 ]; then echo "::warning::Gemini indisponible (quota ?) : j'arrête, je réessaierai plus tard."; break; fi
             sleep 60
           done
           [ "$(cat ok.txt)" = "yes" ] || echo "::warning::Aucune histoire valide après 4 essais."
