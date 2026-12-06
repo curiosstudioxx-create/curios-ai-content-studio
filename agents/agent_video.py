@@ -434,4 +434,63 @@ def main():
         print("Video du jour deja faite.")
         return
     if s["fini"] or not s["scenario"] or manuel:
-        f = 
+        f = manuel or choisir_scenario(s)
+        if not f:
+            print("Aucun nouveau sujet disponible : j'attends le prochain.")
+            return
+        if not f.startswith("data/") or not pathlib.Path(f).is_file():
+            sys.exit("Fichier scenario invalide.")
+        for p in (WORK / "clips").glob("*.mp4"):          # nouveau sujet seulement : anciens clips inutiles
+            p.unlink()
+        s.update(scenario=f, fini=False, jobs=[], en_cours={})
+        s["used"].append(f)
+        sauver(s)
+    s["t0"] = time.time()
+    sc = json.loads(pathlib.Path(s["scenario"]).read_text(encoding="utf-8"))
+    histoire, titre = sc["histoire"].strip(), sc.get("titre", "Histoire CURIOS")
+    est = int(sc.get("duree_estimee_sec") or round(len(histoire.split()) * 0.38))
+    n = max(MIN_CLIPS, min(MAX_CLIPS, math.ceil(est / CLIP_S)))
+    scenes = decouper(histoire, n)
+    n = len(scenes)
+    titre_clip = titre
+    try:  # Director : storyboard visuel ; si indisponible, on garde le decoupage simple
+        import agent_director
+        sb = agent_director.storyboard(s["scenario"], histoire, titre, n, WORK / "storyboard.json")
+        if sb:
+            scenes, n = [x["visuel"] for x in sb["scenes"]], len(sb["scenes"])
+            titre_clip = f"{titre}. Character and style: {sb['bible']}"
+    except Exception as e:
+        print("Director indisponible, decoupage simple :", str(e)[:150])
+    ancien = {j["i"]: j for j in s.get("jobs", [])}
+    # on garde tout ce qui existe deja (clips, identifiants Agnes en cours)
+    s["jobs"] = [{**{"i": i, "vid": "", "ok": False, "mode": "", "next": 0}, **ancien.get(i, {})}
+                 for i in range(1, n + 1)]
+    sauver(s)
+    print(f"Scenario : {s['scenario']} | {titre} | {n} clips de {CLIP_S}s dans l'ordre"
+          + (" | secours texte ACTIF" if SECOURS_TEXTE else ""))
+    try:
+        res = moteur(s, n, titre_clip, scenes)
+    except Fatal as e:
+        sauver(s)
+        rapport(s, n, "ARRET")
+        print(f"::error::{e}")
+        sys.exit(1)
+    sauver(s)
+    if res == "temps":
+        faits = sum(j["ok"] for j in s["jobs"])
+        rapport(s, n, f"NON TERMINEE ({faits}/{n})")
+        print(f"::warning::Video NON terminee : {faits}/{n} clips prets, reprise au prochain lancement.")
+        return
+    if res == "bloque":
+        rapport(s, n, "ECHEC (un clip a echoue 3 fois)")
+        print("::error::Un clip a echoue 3 fois : la video n'est pas terminee. Relance le workflow pour reessayer.")
+        sys.exit(1)
+    d = assembler([chemin(j) for j in s["jobs"]])
+    s.update(fini=True, jour=jour)
+    sauver(s)
+    print(f"VIDEO FINALE : {d:.1f}s -> output/curios.mp4")
+
+
+if __name__ == "__main__":
+    main()
+    
