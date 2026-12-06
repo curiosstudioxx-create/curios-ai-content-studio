@@ -82,7 +82,7 @@ def main(appel=appeler):
 
 # ---------- partie 1 : scenario (avant la video) ----------
 MODELES_S = [m for m in (os.environ.get("GEMINI_MODEL", ""), "gemini-2.5-flash", "gemini-2.0-flash") if m]
-MIN_MOTS, MAX_MOTS, MAX_PHRASE, TOURS = 200, 280, 30, 3
+MIN_MOTS, MAX_MOTS, MAX_PHRASE, TOURS = 200, 280, 30, 4
 # Noms de personnages proteges sans ambiguite (les titres de jeux, eux, restent autorises).
 PROTEGES = ["pikachu", "dracaufeu", "salamèche", "carapuce", "bulbizarre", "luigi", "bowser", "yoshi", "kirby",
             "tom nook", "isabelle", "donkey kong", "mickey", "shrek", "naruto", "goku", "spider-man", "batman",
@@ -98,7 +98,7 @@ Travail :
 1. Corrige TOUTES les fautes : orthographe, grammaire, accords, participes (ex. « récoltants » -> « récoltant »), mots inventes, phrases bancales.
 2. Corrige les VRAIES incoherences : un objet, un lieu ou un personnage ne change pas en cours de route ; ce qui est detruit reste detruit ; la chute doit decouler de ce que Mathéo n'a jamais fait. L'humour absurde (voitures sur un toit, ballon geant, ville qui danse) est VOULU : ce n'est jamais une incoherence. Ne chipote pas.
 3. Protection des droits : les TITRES de jeux (« comme dans Fortnite ») sont autorises, mais remplace tout NOM de personnage, mascotte, marque ou personne reelle (ex. Tom Nook, Mario, Pikachu) par un equivalent generique invente (« le banquier raton », « un plombier moustachu »). N'imite aucune oeuvre, replique ou blague connue.
-4. Conformite aux attentes : Mathéo est un heros sympathique, jamais ridiculise mechamment ; aucun contenu haineux, violent, sexuel ni dangereux ; structure respectee : accroche, regle « Dans cette ville, tout le monde ... sauf Mathéo, qui n'a jamais ... », 3 evenements de plus en plus absurdes, chute qui decoule de la regle, phrase finale qui boucle sur l'accroche ; uniquement de vraies mecaniques de jeux.
+4. Conformite aux attentes : Mathéo est un heros sympathique, jamais ridiculise mechamment ; aucun contenu haineux, violent, sexuel ni dangereux ; structure respectee : accroche, phrase de situation ou de regle, 3 evenements de plus en plus absurdes avec des chiffres, chute logique qui decoule de la situation, phrase finale qui boucle sur l'accroche (le format varie d'une histoire a l'autre : ne l'impose pas) ; uniquement de vraies mecaniques de jeux.
 5. Phrases de {maxp} mots maximum, entre {minm} et {maxm} mots au total, un seul paragraphe, guillemets « » pour les dialogues (jamais de guillemets droits).
 Reponds UNIQUEMENT en JSON :
 {{"histoire": "texte corrige", "fautes_corrigees": 0, "elements_proteges_remplaces": ["..."], "incoherences_restantes": [{{"phrase_a": "citation exacte", "phrase_b": "citation exacte", "pourquoi": "..."}}]}}
@@ -150,7 +150,8 @@ def controles(h, autres):
         pb.append("guillemets droits interdits, utilise « »")
     longues = [x for x in re.split(r"(?<=[.!?])\s+", h) if len(x.split()) > MAX_PHRASE]
     if longues:
-        pb.append(f"{len(longues)} phrase(s) de plus de {MAX_PHRASE} mots, a couper")
+        pb.append(f"{len(longues)} phrase(s) de plus de {MAX_PHRASE} mots : coupe-les en deux phrases (point, pas virgule) : "
+                  + " / ".join("« " + x[:170] + " »" for x in longues[:4]))
     bas = " " + " ".join(mots(h)) + " "
     trouves = [p for p in PROTEGES if f" {p} " in bas]
     if trouves:
