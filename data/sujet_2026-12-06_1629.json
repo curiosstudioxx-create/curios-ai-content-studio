@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-06_1629-001",
+  "statut": "a_relire",
+  "titre": "La ville en l'air",
+  "jeux": [
+    "Fortnite",
+    "Rocket League"
+  ],
+  "jeux_a_verifier": [
+    "Rocket League"
+  ],
+  "histoire": "Mardi, 8 heures du matin : quatre mille habitants conduisent leur voiture sur le toit du supermarché. Les caisses sont pourtant vides. Dans cette ville, tout le monde saute en voiture pour marquer des buts géants, sauf Mathéo, qui n'a jamais conduit de voiture propulsée par des turbo. Les habitants se lèvent tous en même temps et sautent en voiture pour frapper un ballon géant sur la place du marché. Le ballon rebondit sur trois façades et écrase douze scooters garés. Comme dans Fortnite, le bus de combat largue les 4000 habitants en ville et une tempête fait rétrécir la zone sûre vers la mairie en quatre minutes. Les moteurs rugissent pendant que le brouillard violet avale les sept premiers pâtés de maisons. Comme dans Rocket League, les habitants utilisent des recharges de boost et des sauts pour faire des acrobaties aériennes au-dessus des murs construits en quelques secondes. Douze berlines font des tonneaux spectaculaires avant d'atterrir directement dans les buissons municipaux. Mathéo gagne la Victoire Royale en restant tranquillement au sol pendant que tous les autres s'encastrent en l'air. Son véhicule habituel reste sagement garé dans son garage pendant toute la partie. Mathéo gare sa trottinette devant le supermarché. Les caisses sont toujours vides.",
+  "mots": 205,
+  "duree_estimee_sec": 72,
+  "problemes": [
+    "Contradiction sur le véhicule de Mathéo : le plan et le début de l'histoire (règle) insistent sur le fait qu'il n'a jamais conduit de voiture propulsée par des turbo, impliquant qu'il a ou pourrait conduire une voiture normale, et le texte mentionne 'Son véhicule habituel reste sagement garé', mais la chute finale réväle qu'il utilise une trottinette. De plus, le début de l'histoire le montre 'sur le toit du supermarché' en train de conduire, ce qui contredit le fait qu'il n'a jamais conduit ce type de véhicule et qu'il gagne en restant au sol sans voiture.",
+    "Violation de la règle : 'quatre mille habitants conduisent leur voiture sur le toit du supermarché' au tout début contredit le fait que Mathéo (qui fait partie des habitants) n'a jamais conduit de telle voiture et gagne en restant au sol."
+  ],
+  "plan": {
+    "titre": "La ville en l'air",
+    "accroche": "Mardi, 8 heures du matin : quatre mille habitants conduisent leur voiture sur le toit du supermarché. Les caisses sont pourtant vides.",
+    "regle": "Dans cette ville, tout le monde saute en voiture pour marquer des buts géants, sauf Mathéo, qui n'a jamais conduit de voiture propulsée par des turbo.",
+    "evenements": [
+      "Les habitants se lèvent tous en même temps et sautent en voiture pour frapper un ballon géant sur la place du marché.",
+      "Comme dans Fortnite, le bus de combat largue les 4000 habitants en ville et une tempête fait rétrécir la zone sûre vers la mairie en quatre minutes.",
+      "Comme dans Rocket League, les habitants utilisent des recharges de boost et des sauts pour faire des acrobaties aériennes au-dessus des murs construits en quelques secondes."
+    ],
+    "chute": "Mathéo gagne la Victoire Royale en restant tranquillement au sol pendant que tous les autres s'encastrent en l'air.",
+    "phrase_finale": "Mathéo gare sa trottinette devant le supermarché. Les caisses sont toujours vides."
+  }
+}

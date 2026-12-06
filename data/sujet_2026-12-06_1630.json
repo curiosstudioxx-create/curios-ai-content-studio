@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-06_1630-001",
+  "statut": "a_relire",
+  "titre": "La ville ouverte et les fantômes",
+  "jeux": [
+    "The Legend of Zelda: Breath of the Wild",
+    "Pac-Man"
+  ],
+  "jeux_a_verifier": [
+    "The Legend of Zelda: Breath of the Wild"
+  ],
+  "histoire": "Mardi, 7 heures du matin : deux cent cinquante habitants escaladent la façade de la boulangerie avec des casseroles en guise d'armes. Ils mangent des pommes crues en courant pour récupérer de l'énergie. Dans cette ville, tout le monde escalade tous les murs verticaux et mange des plats cuisinés de survie, sauf Mathéo, qui n'a jamais escaladé un mur ni cuisiné de sa vie. Sur la place centrale, 250 habitants résolvent des énigmes technologiques dans des sanctuaires improvisés et cassent leurs armes en bois sur les lampadaires, ce qui les laisse totalement démunis. Dans la rue principale transformée en labyrinthe géant, comme dans Pac-Man, les habitants mangent frénétiquement des pastilles fluorescentes au sol tout en étant poursuivis par quatre fantômes multicolores qui rigolent. Les habitants avalent une super pastille clignotante et se retournent pour manger les fantômes, mais l'arme de poing de l'un d'eux se brise net en plein milieu de la mastication, provoquant un grand silence gêné. Mathéo s'en sort et gagne la partie parce qu'il traverse simplement le tunnel droit qui ramène de l'autre côté sans jamais avoir grimpé ni mangé de pastilles, sous le regard ébahi de ses voisins. Mathéo achète sa baguette tranquillement. La boulangerie est enfin ouverte.",
+  "mots": 202,
+  "duree_estimee_sec": 71,
+  "problemes": [
+    "3 phrase(s) de plus de 30 mots, à couper (ex. « Dans cette ville, tout le monde escalade tous les murs verticaux et ma… »)"
+  ],
+  "plan": {
+    "titre": "La ville ouverte et les fantômes",
+    "accroche": "Mardi, 7 heures du matin : deux cent cinquante habitants escaladent la façade de la boulangerie avec des casseroles en guise d'armes. Ils mangent des pommes crues en courant pour récupérer de l'énergie.",
+    "regle": "Dans cette ville, tout le monde escalade tous les murs verticaux et mange des plats cuisinés de survie, sauf Mathéo, qui n'a jamais escaladé un mur ni cuisiné de sa vie.",
+    "evenements": [
+      "Sur la place centrale, 250 habitants résolvent des énigmes technologiques dans des sanctuaires improvisés et cassent leurs armes en bois sur les lampadaires.",
+      "Dans la rue principale transformée en labyrinthe géant, les habitants mangent frénétiquement des pastilles fluorescentes au sol tout en étant poursuivis par quatre fantômes multicolores.",
+      "Les habitants avalent une super pastille clignotante et se retournent pour manger les fantômes, mais l'arme de poing de l'un d'eux se brise net en plein milieu de la mastication."
+    ],
+    "chute": "Mathéo s'en sort et gagne la partie parce qu'il traverse simplement le tunnel droit qui ramène de l'autre côté sans jamais avoir grimpé ni mangé de pastilles.",
+    "phrase_finale": "Mathéo achète sa baguette tranquillement. La boulangerie est enfin ouverte."
+  }
+}
