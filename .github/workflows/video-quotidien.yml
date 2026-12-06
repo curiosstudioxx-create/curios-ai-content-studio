@@ -57,7 +57,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.5-flash-lite
         run: python3 agents/agent_conformite.py
       - name: Sauver la progression
         if: always()
@@ -82,7 +82,7 @@ jobs:
             output/rapport-conformite.json
             output/rapport-file.txt
           retention-days: 30
-      - name: Relancer si un nouveau scénario existe
+      - name: Enchaîner (autre histoire validée, sinon en demander une)
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -92,24 +92,24 @@ jobs:
           state_path = pathlib.Path("work/state.json")
           state = json.loads(state_path.read_text()) if state_path.exists() else {}
           used = state.get("used", [])
-          available = False
+          available = bool(state) and not state.get("fini", True)   # video pas finie : on la reprend
           for f in sorted(pathlib.Path("data").glob("sujet_*.json"), reverse=True):
               if str(f) in used:
                   continue
               try:
-                  if json.loads(f.read_text()).get("histoire"):
+                  o = json.loads(f.read_text())
+                  if o.get("histoire") and o.get("statut") == "valide":
                       available = True
                       break
               except Exception:
                   pass
-          print("Nouveau scénario disponible :", available)
-          pathlib.Path("next.txt").write_text("yes" if available else "no")
+          print("Histoire validée disponible ou vidéo en cours :", available)
+          pathlib.Path("next.txt").write_text("video-quotidien.yml" if available else "sujets.yml")
           PY
 
-          if [ "$(cat next.txt)" = "yes" ]; then
-            curl --fail-with-body -sS -L -X POST \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/video-quotidien.yml/dispatches \
-              -d '{"ref":"main"}'
-          fi
+          curl --fail-with-body -sS -L -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/$(cat next.txt)/dispatches \
+            -d '{"ref":"main"}'
+            
