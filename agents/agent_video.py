@@ -100,8 +100,7 @@ def sauver(s):
 
 
 def choisir_scenario(s):
-    """Sujet le plus recent non utilise ; on prefere le statut 'propose'."""
-    meilleur = None
+    """Histoire validee par le Relecteur la plus recente et pas encore utilisee (jamais une histoire non relue)."""
     for f in sorted(glob.glob("data/sujet_*.json"), reverse=True):
         if f in s["used"]:
             continue
@@ -109,12 +108,9 @@ def choisir_scenario(s):
             o = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
         except ValueError:
             continue
-        if not o.get("histoire"):
-            continue
-        if o.get("statut") == "propose":
+        if o.get("histoire") and o.get("statut") == "valide":
             return f
-        meilleur = meilleur or f
-    return meilleur
+    return None
 
 
 def decouper(histoire, n):
