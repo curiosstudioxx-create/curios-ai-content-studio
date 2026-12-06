@@ -63,11 +63,17 @@ def phrases(texte):
     return [p for p in re.split(r"(?<=[.!?])\s+", texte.strip()) if p]
 
 
-def morceaux(phrase, max_mots=6):
-    mots = phrase.split()
-    n = max(1, -(-len(mots) // max_mots))
-    t = -(-len(mots) // n)
-    return [" ".join(mots[i:i + t]) for i in range(0, len(mots), t)]
+def morceaux(phrase):
+    """Un mot a la fois (style des videos de reference) ; les tout petits mots s'attachent au suivant."""
+    out, tampon = [], ""
+    for m in phrase.split():
+        tampon = (tampon + " " + m).strip()
+        if len(re.sub(r"\W", "", tampon)) > 2:
+            out.append(tampon)
+            tampon = ""
+    if tampon:
+        out.append(tampon) if not out else out.__setitem__(-1, out[-1] + " " + tampon)
+    return out
 
 
 def temps_srt(t):
@@ -120,6 +126,25 @@ def ecrire_srt(sous, chemin):
     pathlib.Path(chemin).write_text("\n".join(lignes), encoding="utf-8")
 
 
+def etiquettes(etat, n, slot):
+    """Petits textes de l'ecran (compteurs, lieux) ecrits par le Director : un par scene, affiches ~3 s."""
+    p = pathlib.Path("work/storyboard.json")
+    if not p.exists():
+        return []
+    sb = json.loads(p.read_text(encoding="utf-8"))
+    if sb.get("scenario") != etat["scenario"] or len(sb.get("scenes", [])) != n:
+        return []
+    return [(x["etiquette"], k * slot + 0.2, k * slot + min(3.2, slot - 0.2))
+            for k, x in enumerate(sb["scenes"]) if x.get("etiquette")]
+
+
+def ecrire_etiquettes(liste, chemin):
+    lignes = []
+    for n, (txt, a, b) in enumerate(liste, 1):
+        lignes += [str(n), f"{temps_srt(a)} --> {temps_srt(b)}", txt, ""]
+    pathlib.Path(chemin).write_text("\n".join(lignes), encoding="utf-8")
+
+
 def narrations(etat, histoire):
     """Une narration par scene si le storyboard correspond a cette histoire, sinon un seul bloc."""
     p = pathlib.Path("work/storyboard.json")
@@ -166,9 +191,15 @@ def main(synthese=synth):
     final_dur = max(dv, curseur + 0.7, MIN_FINAL)
     extra = max(0.0, final_dur - dv)               # si la voix deborde, on fige la derniere image
     ecrire_srt(sous, OUT / "sous-titres.srt")
-    style = "FontName=DejaVu Sans,FontSize=12,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=2,Alignment=2,MarginV=40"
-    fc = (f"[0:v]tpad=stop_mode=clone:stop_duration={extra:.2f},"
-          f"subtitles={OUT}/sous-titres.srt:force_style='{style}'[v];[1:a]apad[a]")
+    # mots : gros, blancs, contour noir, au centre (un peu sous le milieu) ; etiquettes : jaune, en haut
+    style = "FontName=DejaVu Sans,FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=3,Alignment=2,MarginV=70"
+    style_et = "FontName=DejaVu Sans,FontSize=20,Bold=1,PrimaryColour=&H0000E6FF,OutlineColour=&H00000000,Outline=3,Alignment=6,MarginV=90"
+    fc = f"[0:v]tpad=stop_mode=clone:stop_duration={extra:.2f},subtitles={OUT}/sous-titres.srt:force_style='{style}'"
+    et = etiquettes(etat, len(blocs), slot)
+    if et:
+        ecrire_etiquettes(et, OUT / "etiquettes.srt")
+        fc += f",subtitles={OUT}/etiquettes.srt:force_style='{style_et}'"
+    fc += "[v];[1:a]apad[a]"
     final = OUT / "curios-final.mp4"
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(OUT / "voix.wav"),
@@ -183,3 +214,4 @@ def main(synthese=synth):
 
 if __name__ == "__main__":
     main()
+    
