@@ -99,7 +99,7 @@ def sauver(s):
     (WORK / "state.json").write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
 
 
-def choisir_scenario(s):
+def choisir_scenario.txt(s):
     """Histoire validee par le Relecteur la plus recente et pas encore utilisee (jamais une histoire non relue)."""
     for f in sorted(glob.glob("data/sujet_*.json"), reverse=True):
         if f in s["used"]:
