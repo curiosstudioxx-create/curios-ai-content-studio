@@ -39,6 +39,7 @@ Règles du plan :
 - « phrase_finale » : une dernière phrase courte et drôle qui reprend le même objet ou le même lieu que l'accroche, pour boucler l'histoire.
 - Les mécaniques des jeux sont utilisées telles qu'elles sont décrites dans la liste, sans les déformer.
 - Rien d'inutile : chaque élément du plan doit servir la chute.
+- Chaque événement est UNE scène qu'on peut filmer : un lieu précis, une action visible, un chiffre exagéré (ex. « 173 habitants », « 4 minutes »). Un événement n'utilise qu'un seul jeu, jamais deux à la fois. Chaque événement va plus loin que le précédent.
 - Mathéo est un personnage inventé et sympathique : pas de moquerie méchante, pas de harcèlement ni de discrimination.
 
 Exemple de plan (ne réutilise ni ses idées ni ses blagues) :
@@ -59,6 +60,7 @@ Règles :
 - Aucune contradiction : un lieu, un objet ou une personne ne change pas en cours de route, et ce qui est détruit reste détruit.
 - Utilise seulement les vraies mécaniques de ces jeux : {{JEUX}}.
 - Raconte au présent, comme un conteur drôle à voix haute : rythme, chiffres précis et exagérés, une petite chute comique à la fin de chaque événement.
+- Chaque événement : 2 à 3 phrases courtes, avec un chiffre précis et une image drôle qu'on peut filmer (pas de liste de mécaniques).
 - Phrases courtes : 25 mots au maximum par phrase, jamais de phrase à rallonge avec des virgules en cascade.
 - Si des problèmes sont indiqués plus bas, ils ont priorité sur le plan : corrige l'erreur même si elle vient du plan.
 - Nomme clairement les jeux (par exemple « comme dans Fortnite ») pour que le public reconnaisse la référence.
@@ -277,3 +279,4 @@ chemin = f"data/sujet_{date}.json"
 with open(chemin, "w", encoding="utf-8") as f:
     json.dump(sujet, f, ensure_ascii=False, indent=2)
 print("Sujet écrit :", chemin, "| statut :", sujet["statut"])
+                  
