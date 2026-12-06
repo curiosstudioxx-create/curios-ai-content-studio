@@ -1,18 +1,16 @@
 {
   "id": "2026-12-06_1628-001",
-  "statut": "a_relire",
+  "statut": "valide",
   "titre": "La ronde des géants",
   "jeux": [
     "Fortnite",
     "Agar.io"
   ],
   "jeux_a_verifier": [],
-  "histoire": "Mardi, 7 heures du matin : quatre cents habitants se jettent par la fenêtre pour atterrir sur le canapé du salon communal. Il est totalement écrasé. Dans cette ville, tout le monde saute d'un bus de combat qui largue les joueurs, sauf Mathéo, qui n'a jamais pris ce bus de combat. Comme dans Fortnite, les habitants passent leur temps à construire des murs et des rampes en bois en trois secondes au milieu de la rue pour essayer d'attraper le bus de combat en l'air. C'est raté, le bus passe trop haut et tout le monde retombe lourdement sur les pavés. Comme dans Fortnite, une tempête fait rétrécir la zone sûre vers la place du marché, et les derniers survivants s'affrontent en faisant des danses de victoire au milieu des décombres. Personne n'écoute la musique, mais tout le monde se dandine bêtement. Comme dans Agar.io, tous les habitants survivants se mettent à grossir en mangeant les petites boules de goudron de la route et se divisent en deux pour attaquer les plus petits, avant d'exploser en morceaux en touchant le virus vert sur la place. Des morceaux de voisins volent partout et collent aux façades des maisons. Mathéo gagne la Victoire Royale en restant minuscule et en se cachant derrière le virus vert pendant que tous les autres habitants trop gros et trop lents s'entre-dévorent. Il est tout seul et personne ne peut l'attraper. Mathéo s'assoit enfin sur le canapé.",
-  "mots": 240,
-  "duree_estimee_sec": 85,
-  "problemes": [
-    "2 phrase(s) de plus de 30 mots, à couper (ex. « Comme dans Fortnite, les habitants passent leur temps à construire des… »)"
-  ],
+  "histoire": "Mardi, sept heures du matin, quatre cents habitants se jettent par la fenêtre pour atterrir sur le canapé du salon communal, qui est totalement écrasé. Dans cette ville, tout le monde saute d'un bus volant de combat qui largue les joueurs, sauf Mathéo, qui n'a jamais pris ce véhicule. Comme dans le jeu de tir aérien, les habitants passent leur temps à construire des murs et des rampes en bois en trois secondes au milieu de la rue. Ils tentent désespérément d'attraper l'engin en l'air. C'est raté, le bus passe trop haut et tout le monde retombe lourdement sur les pavés. Comme dans le jeu de survie en tempête, une bourrasque fait rétrécir la zone sûre vers la place du marché. Les derniers survivants s'affrontent en faisant des danses de victoire au milieu des décombres. Personne n'écoute la musique, mais tout le monde se dandine bêtement. Comme dans le jeu de cellules voraces, tous les habitants survivants se mettent à grossir en mangeant les petites boules de goudron de la route. Ils se divisent en deux pour attaquer les plus petits, avant d'exploser en morceaux en touchant le virus vert sur la place. Des morceaux de voisins volent partout et collent aux façades des maisons. Mathéo gagne la partie en restant minuscule et en se cachant derrière le virus vert pendant que tous les autres habitants trop gros et trop lents s'entre-dévorent. Il est tout seul et personne ne peut l'attraper. Mathéo s'assoit enfin par terre, car le canapé était complètement écrasé.",
+  "mots": 252,
+  "duree_estimee_sec": 89,
+  "problemes": [],
   "plan": {
     "titre": "La ronde des géants",
     "accroche": "Mardi, 7 heures du matin : quatre cents habitants se jettent par la fenêtre pour atterrir sur le canapé du salon communal. Il est totalement écrasé.",
@@ -24,5 +22,10 @@
     ],
     "chute": "Mathéo gagne la Victoire Royale en restant minuscule et en se cachant derrière le virus vert pendant que tous les autres habitants trop gros et trop lents s'entre-dévorent.",
     "phrase_finale": "Mathéo s'assoit enfin sur le canapé."
+  },
+  "histoire_originale": "Mardi, 7 heures du matin : quatre cents habitants se jettent par la fenêtre pour atterrir sur le canapé du salon communal. Il est totalement écrasé. Dans cette ville, tout le monde saute d'un bus de combat qui largue les joueurs, sauf Mathéo, qui n'a jamais pris ce bus de combat. Comme dans Fortnite, les habitants passent leur temps à construire des murs et des rampes en bois en trois secondes au milieu de la rue pour essayer d'attraper le bus de combat en l'air. C'est raté, le bus passe trop haut et tout le monde retombe lourdement sur les pavés. Comme dans Fortnite, une tempête fait rétrécir la zone sûre vers la place du marché, et les derniers survivants s'affrontent en faisant des danses de victoire au milieu des décombres. Personne n'écoute la musique, mais tout le monde se dandine bêtement. Comme dans Agar.io, tous les habitants survivants se mettent à grossir en mangeant les petites boules de goudron de la route et se divisent en deux pour attaquer les plus petits, avant d'exploser en morceaux en touchant le virus vert sur la place. Des morceaux de voisins volent partout et collent aux façades des maisons. Mathéo gagne la Victoire Royale en restant minuscule et en se cachant derrière le virus vert pendant que tous les autres habitants trop gros et trop lents s'entre-dévorent. Il est tout seul et personne ne peut l'attraper. Mathéo s'assoit enfin sur le canapé.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
   }
 }

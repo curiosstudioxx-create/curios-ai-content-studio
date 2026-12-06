@@ -1,6 +1,6 @@
 {
   "id": "2026-12-04_1205-001",
-  "statut": "a_relire",
+  "statut": "valide",
   "titre": "Le Grand Match de la Ville",
   "jeux": [
     "Rocket League",
@@ -10,12 +10,10 @@
     "Rocket League",
     "Just Dance"
   ],
-  "histoire": "Mardi midi : toute la ville déjeune dans sa voiture sur le toit du supermarché. La terrasse est pourtant très agréable. Dans cette ville, tout le monde conduit en sautant et en activant des réacteurs pour marquer des buts, sauf Mathéo, qui n'a jamais piloté une telle voiture. Les habitants se déplacent uniquement en conduisant des véhicules aérodynamiques propulsés par des réacteurs et en frappant un ballon géant pour le faire avancer au milieu de la route. C’est exactement comme dans Rocket League. Pour éviter un embouteillage, les citoyens font des sauts et des vols planés aériens en récupérant des boosts de vitesse sur le bitume. Vingt voitures finissent dans le décor en dix secondes. Une panne générale de courant déclenche un mode multijoueur géant où chacun doit reproduire des chorégraphies affichées sur les écrans géants de la ville, suivies par smartphone avec une notation de la précision des gestes en temps réel sur des musiques pop. C’est totalement comme dans Just Dance. Mathéo s'en sort car il traverse simplement la rue à pied sans voiture et sans danser, ce qui lui évite d'être disqualifié par le système de notation des gestes. Mathéo se gare enfin sur le toit du supermarché. La terrasse est toujours très agréable.",
-  "mots": 207,
-  "duree_estimee_sec": 73,
-  "problemes": [
-    "1 phrase(s) de plus de 30 mots, à couper (ex. « Une panne générale de courant déclenche un mode multijoueur géant où c… »)"
-  ],
+  "histoire": "Mardi midi, toute la ville déjeune dans sa voiture sur le toit du supermarché alors que la terrasse est pourtant très agréable. Dans cette ville, tout le monde conduit en sautant et en activant des réacteurs pour marquer des buts, sauf Mathéo, qui n'a jamais piloté une telle voiture. Les habitants se déplacent uniquement en conduisant des véhicules aérodynamiques propulsés par des réacteurs et en frappant un ballon géant pour le faire avancer au milieu de la route. C'est exactement comme dans Rocket League. Pour éviter un embouteillage, les citoyens font des sauts et des vols planés aériens en récupérant des boosts de vitesse sur le bitume. Vingt voitures finissent dans le décor en dix secondes. Une panne générale de courant déclenche un mode multijoueur géant où chacun doit reproduire des chorégraphies affichées sur les écrans géants de la ville. Ces chorégraphies sont suivies par smartphone avec une notation de la précision des gestes en temps réel sur des musiques pop. C'est totalement comme dans Just Dance. Mathéo s'en sort car il traverse simplement la rue à pied sans voiture et sans danser, ce qui lui évite d'être disqualifié par le système de notation des gestes. Mathéo arrive à pied sur le toit du supermarché. La terrasse est toujours aussi agréable.",
+  "mots": 211,
+  "duree_estimee_sec": 74,
+  "problemes": [],
   "plan": {
     "titre": "Le Grand Match de la Ville",
     "accroche": "Mardi midi : toute la ville déjeune dans sa voiture sur le toit du supermarché. La terrasse est pourtant très agréable.",
@@ -27,5 +25,10 @@
     ],
     "chute": "Mathéo s'en sort car il traverse simplement la rue à pied sans voiture et sans danser, ce qui lui évite d'être disqualifié par le système de notation des gestes.",
     "phrase_finale": "Mathéo se gare enfin sur le toit du supermarché. La terrasse est toujours très agréable."
+  },
+  "histoire_originale": "Mardi midi : toute la ville déjeune dans sa voiture sur le toit du supermarché. La terrasse est pourtant très agréable. Dans cette ville, tout le monde conduit en sautant et en activant des réacteurs pour marquer des buts, sauf Mathéo, qui n'a jamais piloté une telle voiture. Les habitants se déplacent uniquement en conduisant des véhicules aérodynamiques propulsés par des réacteurs et en frappant un ballon géant pour le faire avancer au milieu de la route. C’est exactement comme dans Rocket League. Pour éviter un embouteillage, les citoyens font des sauts et des vols planés aériens en récupérant des boosts de vitesse sur le bitume. Vingt voitures finissent dans le décor en dix secondes. Une panne générale de courant déclenche un mode multijoueur géant où chacun doit reproduire des chorégraphies affichées sur les écrans géants de la ville, suivies par smartphone avec une notation de la précision des gestes en temps réel sur des musiques pop. C’est totalement comme dans Just Dance. Mathéo s'en sort car il traverse simplement la rue à pied sans voiture et sans danser, ce qui lui évite d'être disqualifié par le système de notation des gestes. Mathéo se gare enfin sur le toit du supermarché. La terrasse est toujours très agréable.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
   }
 }

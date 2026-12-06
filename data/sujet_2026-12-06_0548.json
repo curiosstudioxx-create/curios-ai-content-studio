@@ -1,18 +1,17 @@
 {
   "id": "2026-12-06_0548-001",
-  "statut": "a_relire",
+  "statut": "rejete",
   "titre": "Le Grand Prix d'Agar Kart",
   "jeux": [
     "Mario Kart",
     "Agar.io"
   ],
   "jeux_a_verifier": [],
-  "histoire": "Mardi, 8 heures du matin : toute la rue principale jette des peaux de banane sur le même canapé. Personne ne s'assoit dessus. Dans cette ville, tout le monde conduit en jetant des bananes et en essayant de grossir, sauf Mathéo, qui n'a jamais jeté de peau de banane ni avalé de petite boule. Sur le bitume, les habitants lancent sans cesse des peaux de banane et avalent des petites boules sur le bitume pour grossir au maximum. Comme dans Mario Kart et Agar.io, un habitant utilise un champignon turbo, double de volume, puis se fait toucher par un virus vert qui l'éclate en dizaines de petits morceaux minuscules partout sur la route. Un autre joueur en tête de course se prend une carapace bleue explosive tandis que le dernier reçoit d'excellents objets et devient une énorme masse lente qui essaie de se diviser pour tout écraser. Mathéo s'en sort et gagne la course car, étant tout petit et n'ayant jamais grossi ni reçu de malus de lenteur, il se cache facilement derrière les gros virus verts pendant que tout le monde s'élimine. Mathéo s'assoit enfin sur le canapé sans glisser.",
-  "mots": 191,
-  "duree_estimee_sec": 67,
+  "histoire": "Mardi, à huit heures du matin, toute la rue principale jette des peaux de banane sur le même canapé moelleux sans jamais s'asseoir dessus. Dans cette ville, tout le monde conduit en jetant des fruits et en essayant de grossir, sauf Mathéo, qui n'a jamais jeté de peau de banane ni avalé de petite boule. Sur le bitume, les conducteurs lancent sans cesse des projectiles et avalent des pastilles pour grandir au maximum. Un habitant utilise un champignon turbo et double immédiatement de volume. Ce même conducteur se fait soudain toucher par un virus vert qui l'éclate en dizaines de petits morceaux minuscules partout sur la route. Un autre participant placé en tête de course se prend une énorme carapace explosive en pleine figure. Pendant ce temps, le dernier concurrent reçoit de superbes bonus et devient une masse lente qui essaie de tout écraser. Mathéo s'en sort brillamment et gagne la course grâce à une stratégie imparable. Étant tout petit et n'ayant jamais grossi ni reçu de malus de lenteur, il se cache facilement derrière les gros virus verts. Il observe patiemment pendant que tous ses rivaux s'éliminent les uns après les autres dans un chaos total. Mathéo s'assoit enfin sur le fameux canapé sans jamais glisser sur une seule peau de banane.",
+  "mots": 213,
+  "duree_estimee_sec": 75,
   "problemes": [
-    "longueur : 191 mots, il en faut entre 200 et 250",
-    "4 phrase(s) de plus de 30 mots, à couper (ex. « Dans cette ville, tout le monde conduit en jetant des bananes et en es… »)"
+    "1 phrase(s) de plus de 30 mots, a couper"
   ],
   "plan": {
     "titre": "Le Grand Prix d'Agar Kart",
@@ -25,5 +24,10 @@
     ],
     "chute": "Mathéo s'en sort et gagne la course car, étant tout petit et n'ayant jamais grossi ni reçu de malus de lenteur, il se cache facilement derrière les gros virus verts pendant que tout le monde s'élimine.",
     "phrase_finale": "Mathéo s'assoit enfin sur le canapé sans glisser."
+  },
+  "histoire_originale": "Mardi, 8 heures du matin : toute la rue principale jette des peaux de banane sur le même canapé. Personne ne s'assoit dessus. Dans cette ville, tout le monde conduit en jetant des bananes et en essayant de grossir, sauf Mathéo, qui n'a jamais jeté de peau de banane ni avalé de petite boule. Sur le bitume, les habitants lancent sans cesse des peaux de banane et avalent des petites boules sur le bitume pour grossir au maximum. Comme dans Mario Kart et Agar.io, un habitant utilise un champignon turbo, double de volume, puis se fait toucher par un virus vert qui l'éclate en dizaines de petits morceaux minuscules partout sur la route. Un autre joueur en tête de course se prend une carapace bleue explosive tandis que le dernier reçoit d'excellents objets et devient une énorme masse lente qui essaie de se diviser pour tout écraser. Mathéo s'en sort et gagne la course car, étant tout petit et n'ayant jamais grossi ni reçu de malus de lenteur, il se cache facilement derrière les gros virus verts pendant que tout le monde s'élimine. Mathéo s'assoit enfin sur le canapé sans glisser.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": []
   }
 }

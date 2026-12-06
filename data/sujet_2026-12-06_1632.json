@@ -1,6 +1,6 @@
 {
   "id": "2026-12-06_1632-001",
-  "statut": "a_relire",
+  "statut": "rejete",
   "titre": "La course au sommet",
   "jeux": [
     "The Legend of Zelda: Breath of the Wild",
@@ -10,11 +10,11 @@
     "The Legend of Zelda: Breath of the Wild",
     "Fall Guys"
   ],
-  "histoire": "Mardi, 7 heures du matin : 450 habitants traversent le salon du maire en slip de bain fluo en essayant de se pousser dans le vide. Le canapé est en miettes. Dans cette ville, tout le monde escalade les murs en s'épuisant et participe à des courses d'obstacles éliminatoires, sauf Mathéo, qui n'a jamais grimpé un mur ni enfilé de costume ridicule de sa vie. Comme dans The Legend of Zelda : Breath of the Wild, dans chaque rue, les habitants gèrent mal leur jauge d'endurance en escaladant la tour de l'horloge et s'effondrent au sol après 3 minutes d'effort. Résultat, les 450 sportifs du dimanche font une sieste géante sur les pavés. Sur la grande place, comme dans The Legend of Zelda : Breath of the Wild, les habitants résolvent des énigmes dans des sanctuaires construits à la hâte en cuisineant des plats douteux à base de pommes pourries pour obtenir des bonus de santé. Ils recrachent tout immédiatement avec des grimaces incroyables. Sur le boulevard principal, comme dans Fall Guys, les 450 habitants participent à une course d'obstacles en multijoueur éliminatoire où les éliminations se succèdent manche après manche jusqu'à ce qu'il ne reste personne. Ils glissent sur des bananes géantes et tombent dans des fosses en hurlant. Mathéo gagne la manche finale et remporte le trophée ultime parce qu'il est tranquillement resté au rez-de-chaussée sans bouger de tout le parcours. Il soulève la coupe en pyjama devant le vide intersidéral. Mathéo s'assoit enfin sur le canapé du maire, tout neuf et tout propre.",
-  "mots": 256,
-  "duree_estimee_sec": 90,
+  "histoire": "Mardi, sept heures du matin : quatre cent cinquante habitants traversent le salon du maire en slip de bain fluo. Ils tentent de se pousser dans le vide et le canapé est en miettes. Dans cette ville, tout le monde escalade les murs en s'épuisant et participe à des courses d'obstacles éliminatoires, sauf Mathéo, qui n'a jamais grimpé un mur ni enfilé de costume ridicule de sa vie. Comme dans le jeu d'aventure en monde ouvert, dans chaque rue, les habitants gèrent mal leur jauge d'endurance en escaladant la tour de l'horloge. Ils s'effondrent au sol après trois minutes d'effort et les quatre cent cinquante sportifs du dimanche font une sieste géante sur les pavés. Sur la grande place, comme dans le célèbre jeu d'exploration, les habitants résolvent des énigmes dans des sanctuaires construits à la hâte. Ils cuisinent des plats douteux à base de pommes pourries pour obtenir des bonus de santé et recrachent tout immédiatement avec des grimaces incroyables. Sur le boulevard principal, comme dans le jeu de bataille royale loufoque, les quatre cent cinquante habitants participent à une course d'obstacles multijoueur éliminatoire. Les éliminations se succèdent manche après manche jusqu'à ce qu'il ne reste personne pendant qu'ils glissent sur des bananes géantes en tombant dans des fosses. Mathéo gagne la manche finale et remporte le trophée ultime parce qu'il est tranquillement resté au rez-de-chaussée sans bouger de tout le parcours. Il soulève la coupe en pyjama devant le vide intersidéral. Mathéo s'assoit enfin sur le nouveau canapé du maire, acheté pour remplacer le précédent réduit en miettes.",
+  "mots": 260,
+  "duree_estimee_sec": 92,
   "problemes": [
-    "4 phrase(s) de plus de 30 mots, à couper (ex. « Dans cette ville, tout le monde escalade les murs en s'épuisant et par… »)"
+    "1 phrase(s) de plus de 30 mots, a couper"
   ],
   "plan": {
     "titre": "La course au sommet",
@@ -27,5 +27,10 @@
     ],
     "chute": "Mathéo gagne la manche finale et remporte le trophée ultime parce qu'il est tranquillement resté au rez-de-chaussée sans bouger de tout le parcours.",
     "phrase_finale": "Mathéo s'assoit enfin sur le canapé du maire, tout neuf et tout propre."
+  },
+  "histoire_originale": "Mardi, 7 heures du matin : 450 habitants traversent le salon du maire en slip de bain fluo en essayant de se pousser dans le vide. Le canapé est en miettes. Dans cette ville, tout le monde escalade les murs en s'épuisant et participe à des courses d'obstacles éliminatoires, sauf Mathéo, qui n'a jamais grimpé un mur ni enfilé de costume ridicule de sa vie. Comme dans The Legend of Zelda : Breath of the Wild, dans chaque rue, les habitants gèrent mal leur jauge d'endurance en escaladant la tour de l'horloge et s'effondrent au sol après 3 minutes d'effort. Résultat, les 450 sportifs du dimanche font une sieste géante sur les pavés. Sur la grande place, comme dans The Legend of Zelda : Breath of the Wild, les habitants résolvent des énigmes dans des sanctuaires construits à la hâte en cuisineant des plats douteux à base de pommes pourries pour obtenir des bonus de santé. Ils recrachent tout immédiatement avec des grimaces incroyables. Sur le boulevard principal, comme dans Fall Guys, les 450 habitants participent à une course d'obstacles en multijoueur éliminatoire où les éliminations se succèdent manche après manche jusqu'à ce qu'il ne reste personne. Ils glissent sur des bananes géantes et tombent dans des fosses en hurlant. Mathéo gagne la manche finale et remporte le trophée ultime parce qu'il est tranquillement resté au rez-de-chaussée sans bouger de tout le parcours. Il soulève la coupe en pyjama devant le vide intersidéral. Mathéo s'assoit enfin sur le canapé du maire, tout neuf et tout propre.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": []
   }
 }

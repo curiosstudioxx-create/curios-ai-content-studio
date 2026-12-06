@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-06_1649-001",
+  "statut": "valide",
+  "titre": "La vie en cubes et en navets",
+  "jeux": [
+    "Minecraft",
+    "Animal Crossing: New Horizons"
+  ],
+  "jeux_a_verifier": [
+    "Animal Crossing: New Horizons"
+  ],
+  "histoire": "Mardi midi, le maire décore le carrefour principal avec un canapé en velours rose et une armoire Louis XV pendant sa pause. Dans cette ville, tout le monde empile des blocs et achète des navets, sauf Mathéo, qui n'a jamais cassé le moindre bloc ni possédé de navet. Sur la place, 350 habitants passent leurs journées à casser frénétiquement le bitume pour le remplacer par de la terre et créer des tours de 40 mètres de haut. C'est le chaos absolu avec des cubes partout dans les rues. La nuit tombe et, comme dans les jeux de survie, des hordes de zombies attaquent la ville sans prévenir. Pour survivre, les habitants essaient de dormir dans leurs lits posés en plein air, mais les monstres détruisent tout et les forcent à fuir en creusant des portails magiques. Le lendemain matin, pour rembourser leurs dettes de voyage, les 350 habitants se ruent sur le marché pour revendre des tonnes de navets achetés la veille. Malheureusement, le marché ferme et les navets pourrissent instantanément, inondant les rues d'une boue extrêmement puante. Mathéo s'en sort haut la main parce qu'il n'a jamais touché à un navet de sa vie, évitant ainsi la faillite totale et l'invasion de légumes pourris. Mathéo s'installe tranquillement sur le canapé en velours rose du carrefour pour bouquiner.",
+  "mots": 218,
+  "duree_estimee_sec": 77,
+  "problemes": [],
+  "plan": {
+    "titre": "La vie en cubes et en navets",
+    "accroche": "Mardi midi, le maire décore le milieu du carrefour principal avec un canapé en velours rose et une armoire Louis XV. C'est l'heure de la pause.",
+    "regle": "Dans cette ville, tout le monde empile des blocs et achète des navets, sauf Mathéo, qui n'a jamais cassé le moindre bloc ni possédé de navet.",
+    "evenements": [
+      "Sur la place du village, 350 habitants passent leurs journées à casser frénétiquement le bitume pour le remplacer par de la terre et à poser des blocs partout, créant des tours de 40 mètres de haut.",
+      "La nuit tombe et, comme dans Minecraft, des hordes de zombies attaquent la ville ; pour survivre, les habitants essaient de dormir dans leurs lits posés en extérieur, mais les monstres détruisent tout et les forcent à fuir dans le Nether en creusant des portails.",
+      "Le lendemain matin, pour rembourser leurs dettes de voyage, les 350 habitants se ruent sur le marché pour revendre des tonnes de navets achetés la veille, mais c'est dimanche et les navets pourrissent instantanément, inondant les rues d'une boue puante."
+    ],
+    "chute": "Mathéo s'en sort haut la main parce qu'il n'a jamais touché à un navet de sa vie, évitant ainsi la faillite totale et l'invasion de légumes pourris.",
+    "phrase_finale": "Mathéo s'installe tranquillement sur le canapé du carrefour pour bouquiner."
+  },
+  "histoire_originale": "Mardi midi, le maire décore le milieu du carrefour principal avec un canapé en velours rose et une armoire Louis XV. C'est l'heure de la pause. Dans cette ville, tout le monde empile des blocs et achète des navets, sauf Mathéo, qui n'a jamais cassé le moindre bloc ni possédé de navet. Sur la place du village, 350 habitants passent leurs journées à casser frénétiquement le bitume. Ils le remplacent par de la terre pour poser des blocs partout et créer des tours de 40 mètres de haut. C'est le chaos total avec des cubes partout. La nuit tombe et, comme dans Minecraft, des hordes de zombies attaquent la ville. Pour survivre, les habitants essaient de dormir dans leurs lits posés en extérieur. Les monstres détruisent tout et les forcent à fuir dans le Nether en creusant des portails. Le lendemain matin, pour rembourser leurs dettes de voyage, les 350 habitants se ruent sur le marché. Ils veulent revendre des tonnes de navets achetés la veille. Mais c'est dimanche et les navets pourrissent instantanément, inondant les rues d'une boue puante. Mathéo s'en sort haut la main parce qu'il n'a jamais touché à un navet de sa vie. Il évite ainsi la faillite totale et l'invasion de légumes pourris. Mathéo s'installe tranquillement sur le canapé du carrefour pour bouquiner.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": []
+  }
+}

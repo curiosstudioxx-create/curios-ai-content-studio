@@ -1,6 +1,6 @@
 {
   "id": "2026-12-06_1526-001",
-  "statut": "a_relire",
+  "statut": "valide",
   "titre": "Le maître des lunes de crédit",
   "jeux": [
     "Super Mario Odyssey",
@@ -10,12 +10,10 @@
     "Super Mario Odyssey",
     "Animal Crossing: New Horizons"
   ],
-  "histoire": "Lundi, 8 heures du matin : quatre mille habitants lancent leur chapeau sur des boîtes aux lettres au milieu de la route. La boulangerie est fermée depuis trois ans. Dans cette ville, tout le monde lance sa casquette pour posséder le moindre objet du quotidien, sauf Mathéo, qui n'a jamais lancé sa casquette de toute sa vie. Sur la place centrale, 214 habitants lancent leur casquette sur des bancs publics et se retrouvent coincés dans le corps du mobilier urbain. C'est gênant pour s'asseoir. Comme dans Super Mario Odyssey, les habitants utilisent des mouvements acrobatiques et des lancers de casquette pour explorer la ville, récoltants 850 lunes de puissance afin d'alimenter une fusée plantée sur le toit du supermarché. Ils font des sauts périlleux sur les voitures. Comme dans Animal Crossing: New Horizons, pour financer leur épopée, chaque habitant doit rembourser un prêt immobilier colossal à Tom Nook et s'épuise à pêcher 94 insectes et poissons par heure. Le banquier ronge son frein dans son bureau. Mathéo s'enrichit sans effort et remporte tout le pactole. Il n'a jamais gaspillé son temps à posséder des objets ni à rembourser les prêts immobiliers de Tom Nook. Le voilà désormais millionnaire. Mathéo file vers la boulangerie. Elle est toujours fermée.",
-  "mots": 207,
-  "duree_estimee_sec": 73,
-  "problemes": [
-    "2 phrase(s) de plus de 30 mots, à couper (ex. « Comme dans Super Mario Odyssey, les habitants utilisent des mouvements… »)"
-  ],
+  "histoire": "Lundi, huit heures du matin : quatre mille habitants lancent leur chapeau sur des boîtes aux lettres au milieu de la route. La boulangerie est fermée depuis trois ans. Dans cette ville, tout le monde lance sa casquette pour posséder le moindre objet du quotidien, sauf Mathéo, qui n'a jamais lancé sa casquette de toute sa vie. Sur la place centrale, deux cent quatorze habitants lancent leur casquette sur des bancs publics et se retrouvent coincés dans le corps du mobilier urbain. C'est vraiment très gênant pour s'asseoir. Comme dans Super Mario Odyssey, ces habitants utilisent des mouvements acrobatiques et des lancers de casquette pour explorer la ville entière. Ils récoltent ainsi huit cent cinquante lunes de puissance afin d'alimenter une fusée plantée sur le toit du supermarché. Ils font des sauts périlleux sur les voitures en stationnement. Comme dans Animal Crossing: New Horizons, pour financer leur épopée, chaque habitant doit rembourser un prêt immobilier colossal à un banquier raton. Chacun s'épuise alors à pêcher quatre-vingt-quatorze insectes et poissons par heure. Le créancier ronge son frein dans son bureau. Mathéo s'enrichit sans effort et remporte tout le pactole. Il n'a jamais gaspillé son temps à posséder des objets ni à rembourser les prêts immobiliers du banquier raton. Le voilà désormais millionnaire. Mathéo file donc vers la boulangerie du quartier. Elle est encore fermée.",
+  "mots": 223,
+  "duree_estimee_sec": 79,
+  "problemes": [],
   "plan": {
     "titre": "Le maître des lunes de crédit",
     "accroche": "Lundi, 8 heures du matin : quatre mille habitants lancent leur chapeau sur des boîtes aux lettres au milieu de la route. La boulangerie est fermée depuis trois ans.",
@@ -27,5 +25,12 @@
     ],
     "chute": "Mathéo s'enrichit sans effort et remporte tout le pactole car, n'ayant jamais lancé sa casquette, il n'a jamais gaspillé son temps à posséder des objets ni à rembourser les prêts immobiliers de Tom Nook.",
     "phrase_finale": "Mathéo file vers la boulangerie. Elle est toujours fermée."
+  },
+  "histoire_originale": "Lundi, 8 heures du matin : quatre mille habitants lancent leur chapeau sur des boîtes aux lettres au milieu de la route. La boulangerie est fermée depuis trois ans. Dans cette ville, tout le monde lance sa casquette pour posséder le moindre objet du quotidien, sauf Mathéo, qui n'a jamais lancé sa casquette de toute sa vie. Sur la place centrale, 214 habitants lancent leur casquette sur des bancs publics et se retrouvent coincés dans le corps du mobilier urbain. C'est gênant pour s'asseoir. Comme dans Super Mario Odyssey, les habitants utilisent des mouvements acrobatiques et des lancers de casquette pour explorer la ville, récoltants 850 lunes de puissance afin d'alimenter une fusée plantée sur le toit du supermarché. Ils font des sauts périlleux sur les voitures. Comme dans Animal Crossing: New Horizons, pour financer leur épopée, chaque habitant doit rembourser un prêt immobilier colossal à Tom Nook et s'épuise à pêcher 94 insectes et poissons par heure. Le banquier ronge son frein dans son bureau. Mathéo s'enrichit sans effort et remporte tout le pactole. Il n'a jamais gaspillé son temps à posséder des objets ni à rembourser les prêts immobiliers de Tom Nook. Le voilà désormais millionnaire. Mathéo file vers la boulangerie. Elle est toujours fermée.",
+  "relecture": {
+    "fautes_corrigees": 8,
+    "remplaces": [
+      "Mario"
+    ]
   }
 }

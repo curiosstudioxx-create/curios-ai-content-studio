@@ -1,17 +1,16 @@
 {
   "id": "2026-12-04-001",
-  "statut": "a_relire",
+  "statut": "rejete",
   "titre": "La ville au lance-pierre",
   "jeux": [
     "God of War Ragnarök",
     "Angry Birds"
   ],
-  "histoire": "Mardi midi, le maire tente de casser un mur en bois avec une hache Léviathan, persuadé qu'il cache un coffre légendaire. Un pigeon vert vole au-dessus de sa tête. Dans cette ville, tout le monde utilise une hache Léviathan pour résoudre des énigmes environnementales en combat rapproché, sauf Mathéo, qui n'a jamais manié cette arme. Les habitants parcourent la ville en permanence avec la hache Léviathan pour briser les murs des appartements et résoudre de fausses énigmes, ce qui inonde les salons de gravats inutiles. Comme dans God of War Ragnarök, les citoyens font appel à des personnages compagnons pour les assister au corps à corps et activer des mécanismes complexes qui bloquent la circulation, pendant que les voitures patientent sagement derrière trois types qui soulèvent des leviers géants. Comme dans Angry Birds, les habitants construisent de gigantesques structures en bois, en glace et en pierre avec un lance-pierre géant pour éliminer les cochons verts qui envahissent les rues, et tout s'écroule bruyamment sur les passants. Mathéo s'en sort indemne et remporte le gros lot de la ville parce qu'il n'a jamais utilisé la hache Léviathan pour détruire les structures, récoltant ainsi deux millions de pièces d'or intactes sous les applaudissements clairsemés des survivants. Mathéo rentre chez lui sans hache, pendant que le maire essaie encore de casser son mur en bois.",
-  "mots": 222,
-  "duree_estimee_sec": 78,
+  "histoire": "Mardi midi, le maire tente de casser un mur en bois avec une lourde hache, persuadé qu'il cache un coffre, tandis qu'un pigeon vert vole au-dessus de sa tête. Dans cette ville, tout le monde utilise cette hache pour résoudre des énigmes en combat rapproché, sauf Mathéo, qui n'a jamais manié cette arme. Les habitants parcourent la ville en permanence avec la hache pour briser les murs des appartements, ce qui inonde les salons de gravats. Comme dans un jeu vidéo de rôle, les citoyens font appel à des compagnons barbus pour activer des mécanismes complexes qui bloquent la circulation, pendant que les voitures patientent sagement derrière trois types qui soulèvent des leviers. Comme dans un jeu mobile de catapulte, les habitants construisent de gigantesques structures en bois et en pierre avec un lance-pierre géant pour éliminer des cochons verts qui envahissent les rues, et tout s'écroule bruyamment. Mathéo s'en sort indemne et remporte le gros lot de la ville parce qu'il n'a jamais utilisé la hache pour détruire les structures. Il récolte ainsi deux millions de pièces d'or intactes sous les applaudissements des survivants. Mathéo rentre chez lui sans hache, pendant que le maire essaie encore de casser son mur en bois.",
+  "mots": 203,
+  "duree_estimee_sec": 72,
   "problemes": [
-    "Dans le plan, l'événement 1 mentionne que les habitants parcourent la ville avec des 'Lames du Chaos et la hache Léviathan', mais dans l'histoire, la mention des Lames du Chaos a totalement disparu, créant une incohérence par rapport au plan.",
-    "L'élément sur les Lames du Chaos dans le texte de l'événement 1 du plan introduit un équipement God of War qui n'est pas cohérent avec la règle de base (qui ne parle que de la hache Léviathan)."
+    "2 phrase(s) de plus de 30 mots, a couper"
   ],
   "plan": {
     "titre": "La ville au lance-pierre",
@@ -24,5 +23,10 @@
     ],
     "chute": "Mathéo s'en sort indemne et remporte le gros lot de la ville parce qu'il n'a jamais utilisé la hache Léviathan pour détruire les structures.",
     "phrase_finale": "Mathéo rentre chez lui sans hache, pendant que le maire essaie encore de casser son mur en bois."
+  },
+  "histoire_originale": "Mardi midi, le maire tente de casser un mur en bois avec une hache Léviathan, persuadé qu'il cache un coffre légendaire. Un pigeon vert vole au-dessus de sa tête. Dans cette ville, tout le monde utilise une hache Léviathan pour résoudre des énigmes environnementales en combat rapproché, sauf Mathéo, qui n'a jamais manié cette arme. Les habitants parcourent la ville en permanence avec la hache Léviathan pour briser les murs des appartements et résoudre de fausses énigmes, ce qui inonde les salons de gravats inutiles. Comme dans God of War Ragnarök, les citoyens font appel à des personnages compagnons pour les assister au corps à corps et activer des mécanismes complexes qui bloquent la circulation, pendant que les voitures patientent sagement derrière trois types qui soulèvent des leviers géants. Comme dans Angry Birds, les habitants construisent de gigantesques structures en bois, en glace et en pierre avec un lance-pierre géant pour éliminer les cochons verts qui envahissent les rues, et tout s'écroule bruyamment sur les passants. Mathéo s'en sort indemne et remporte le gros lot de la ville parce qu'il n'a jamais utilisé la hache Léviathan pour détruire les structures, récoltant ainsi deux millions de pièces d'or intactes sous les applaudissements clairsemés des survivants. Mathéo rentre chez lui sans hache, pendant que le maire essaie encore de casser son mur en bois.",
+  "relecture": {
+    "fautes_corrigees": 1,
+    "remplaces": []
   }
 }

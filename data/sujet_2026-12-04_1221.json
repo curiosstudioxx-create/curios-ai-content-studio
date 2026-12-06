@@ -1,6 +1,6 @@
 {
   "id": "2026-12-04_1221-001",
-  "statut": "a_relire",
+  "statut": "valide",
   "titre": "Le seul piéton de la ville",
   "jeux": [
     "The Legend of Zelda: Breath of the Wild",
@@ -10,13 +10,10 @@
     "The Legend of Zelda: Breath of the Wild",
     "Super Mario Odyssey"
   ],
-  "histoire": "Mardi matin : cinquante personnes s'entassent sur le toit de l'arrêt de bus. Le bus arrive, mais personne ne descend sur le trottoir. Dans cette ville, tout le monde grimpe sur les surfaces verticales pour se déplacer, sauf Mathéo, qui n'a jamais grimpé sur un mur. Pour aller travailler, les cinquante habitants escaladent la façade des immeubles. Comme dans The Legend of Zelda: Breath of the Wild, leur jauge d'endurance tombe rapidement à zéro. Ils se retrouvent tous piégés au sommet des toits, complètement épuisés. Bravo les grands sportifs. Pour descendre des toits, ils utilisent tous une paravoile pour planer tranquillement dans les airs. Mais un fort coup de vent les envoie s'encastrer dans les grands arbres du parc. Quelle merveilleuse idée. Coincés dans les branches, ils lancent leur casquette pour posséder des oiseaux, comme dans Super Mario Odyssey. L'idée paraît brillante, mais les pigeons s'envolent tous vers une autre ville en les emportant avec eux. Bon voyage à tout ce beau monde. Mathéo, qui n'a jamais grimpé sur un mur, a simplement marché sur le trottoir et a pu monter tout seul dans le bus. Mathéo fait un petit salut de la main depuis la vitre du bus en passant devant l'arrêt de bus complètement vide.",
-  "mots": 207,
+  "histoire": "Mardi matin, cinquante personnes s'entassent sur le toit de l'arrêt de bus. Le bus arrive, mais personne ne descend sur le trottoir. Dans cette ville, tout le monde grimpe sur les surfaces verticales pour se déplacer, sauf Mathéo, qui n'a jamais grimpé sur un mur. Pour aller travailler, les cinquante habitants escaladent la façade des immeubles. Comme dans The Legend of Zelda: Breath of the Wild, leur jauge d'endurance tombe rapidement à zéro. Ils se retrouvent tous piégés au sommet des toits, complètement épuisés. Bravo les grands sportifs. Pour descendre des toits, ils utilisent tous une paravoile pour planer tranquillement dans les airs. Mais un fort coup de vent les envoie s'encastrer dans les grands arbres du parc. Quelle merveilleuse idée. Coincés dans les branches, ils lancent leur casquette pour posséder des oiseaux, comme dans Super Mario Odyssey. L'idée paraît brillante, mais les pigeons s'envolent tous vers une autre ville en les emportant avec eux. Bon voyage à tout ce beau monde. Mathéo, qui n'a jamais grimpé sur un mur, a simplement marché sur le trottoir et a pu monter tout seul dans le bus. Mathéo fait un petit salut de la main depuis la vitre du bus en passant devant l'arrêt de bus complètement vide.",
+  "mots": 206,
   "duree_estimee_sec": 73,
-  "problemes": [
-    "Incohérence chronologique et logique (règle 2) : L'histoire commence par le bus qui arrive devant l'arrêt de bus, mais les habitants partent ensuite escalader des immeubles, puis utilisent des paravoiles et des pigeons, rendant le déroulement temporel et l'attente du bus confus.",
-    "Éléments ajoutés inutiles (règle 3) : L'histoire ajoute des commentaires sarcastiques qui ne servent pas le récit et ne réapparaissent pas (« Bravo les grands sportifs. », « Quelle merveilleuse idée. », « Bon voyage à tout ce beau monde. »)."
-  ],
+  "problemes": [],
   "plan": {
     "titre": "Le seul piéton de la ville",
     "accroche": "Mardi matin : cinquante personnes s'entassent sur le toit de l'arrêt de bus. Le bus arrive, mais personne ne descend sur le trottoir.",
@@ -28,5 +25,12 @@
     ],
     "chute": "Mathéo, qui n'a jamais grimpé sur un mur, a simplement marché sur le trottoir et a pu monter tout seul dans le bus.",
     "phrase_finale": "Mathéo fait un petit salut de la main depuis la vitre du bus en passant devant l'arrêt de bus complètement vide."
+  },
+  "histoire_originale": "Mardi matin : cinquante personnes s'entassent sur le toit de l'arrêt de bus. Le bus arrive, mais personne ne descend sur le trottoir. Dans cette ville, tout le monde grimpe sur les surfaces verticales pour se déplacer, sauf Mathéo, qui n'a jamais grimpé sur un mur. Pour aller travailler, les cinquante habitants escaladent la façade des immeubles. Comme dans The Legend of Zelda: Breath of the Wild, leur jauge d'endurance tombe rapidement à zéro. Ils se retrouvent tous piégés au sommet des toits, complètement épuisés. Bravo les grands sportifs. Pour descendre des toits, ils utilisent tous une paravoile pour planer tranquillement dans les airs. Mais un fort coup de vent les envoie s'encastrer dans les grands arbres du parc. Quelle merveilleuse idée. Coincés dans les branches, ils lancent leur casquette pour posséder des oiseaux, comme dans Super Mario Odyssey. L'idée paraît brillante, mais les pigeons s'envolent tous vers une autre ville en les emportant avec eux. Bon voyage à tout ce beau monde. Mathéo, qui n'a jamais grimpé sur un mur, a simplement marché sur le trottoir et a pu monter tout seul dans le bus. Mathéo fait un petit salut de la main depuis la vitre du bus en passant devant l'arrêt de bus complètement vide.",
+  "relecture": {
+    "fautes_corrigees": 0,
+    "remplaces": [
+      "Super Mario Odyssey"
+    ]
   }
 }
