@@ -156,7 +156,8 @@ valides = [
 ]
 gemini = sorted([n for n in valides if n.startswith("gemini")], reverse=True)
 autres = sorted([n for n in valides if not n.startswith("gemini")], reverse=True)
-candidats = (gemini + autres)[:10]
+_pref = os.environ.get("GEMINI_MODEL", "").strip()   # le modele choisi dans le workflow passe en premier (quota plus large)
+candidats = ([_pref] if _pref else []) + [m for m in (gemini + autres)[:10] if m != _pref]
 print("Modèles à essayer :", candidats)
 
 
@@ -248,7 +249,7 @@ for essai in range(1, ESSAIS + 1):
     longues = [x for x in re.split(r"(?<=[.!?])\s+", histoire) if len(x.split()) > MAX_PHRASE]
     if longues:
         problemes.append(f"{len(longues)} phrase(s) de plus de {MAX_PHRASE} mots, à couper (ex. « {longues[0][:70]}… »)")
-    if not problemes:
+    if not problemes and os.environ.get("CONTROLE_IA", "oui") != "non":
         try:
             verdict = extraire_json(generer(remplir(PROMPT_CONTROLE, PLAN=plan_txt, HISTOIRE=histoire, JEUX=jeux_txt), 0.2))
             if verdict.get("ok") is not True:
@@ -279,4 +280,5 @@ chemin = f"data/sujet_{date}.json"
 with open(chemin, "w", encoding="utf-8") as f:
     json.dump(sujet, f, ensure_ascii=False, indent=2)
 print("Sujet écrit :", chemin, "| statut :", sujet["statut"])
-                  
+
+    
