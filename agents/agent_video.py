@@ -442,4 +442,13 @@ def main():
         return
     if res == "bloque":
         rapport(s, n, "ECHEC (un clip a echoue 3 fois)")
-        print("::error::Un clip a echoue 3 fois : 
+        print("::error::Un clip a echoue 3 fois : la video n'est pas terminee. Relance le workflow pour reessayer.")
+        sys.exit(1)
+    d = assembler([chemin(j) for j in s["jobs"]])
+    s.update(fini=True, jour=jour)
+    sauver(s)
+    print(f"VIDEO FINALE : {d:.1f}s -> output/curios.mp4")
+
+
+if __name__ == "__main__":
+    main()
