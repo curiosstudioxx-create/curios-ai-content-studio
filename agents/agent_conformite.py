@@ -1,6 +1,7 @@
-# Agent Conformite : regarde la video et signale les risques (plagiat, droits, contenu interdit).
+# Agent Conformite : (1) `python3 agents/agent_conformite.py scenario` relit, corrige et VALIDE les histoires avant la video ;
+# (2) sans argument, regarde la video finie et signale les risques (plagiat, droits, contenu interdit).
 # Il REDUIT le risque, il ne garantit PAS la legalite. La decision finale est celle de l'humain.
-import base64, glob, json, os, subprocess, sys, urllib.request
+import base64, glob, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
 
 CLE = os.environ.get("GEMINI_API_KEY", "")
 MODELES = [os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), "gemini-2.0-flash"]
@@ -79,5 +80,145 @@ def main(appel=appeler):
     return rep
 
 
+# ---------- partie 1 : scenario (avant la video) ----------
+MODELES_S = [m for m in (os.environ.get("GEMINI_MODEL", ""), "gemini-2.5-flash", "gemini-2.0-flash") if m]
+MIN_MOTS, MAX_MOTS, MAX_PHRASE, TOURS = 200, 280, 30, 3
+# Noms de personnages proteges sans ambiguite (les titres de jeux, eux, restent autorises).
+PROTEGES = ["pikachu", "dracaufeu", "salamèche", "carapuce", "bulbizarre", "luigi", "bowser", "yoshi", "kirby",
+            "tom nook", "isabelle", "donkey kong", "mickey", "shrek", "naruto", "goku", "spider-man", "batman",
+            "peach", "toad", "ganondorf", "samus", "mewtwo", "ronflex"]
+
+PROMPT_S = """Tu es le verificateur de conformite (legale ET editoriale) d'une chaine TikTok francaise d'histoires loufoques (jeux video, heros Mathéo).
+Voici une histoire racontee a voix haute. Corrige-la en gardant son sens, son humour, ses chiffres et sa structure.
+
+HISTOIRE :
+{histoire}
+{retours}
+Travail :
+1. Corrige TOUTES les fautes : orthographe, grammaire, accords, participes (ex. « récoltants » -> « récoltant »), mots inventes, phrases bancales.
+2. Corrige les incoherences : un objet, un lieu ou un personnage ne change pas en cours de route ; ce qui est detruit reste detruit ; la chute doit decouler de ce que Mathéo n'a jamais fait ; chaque evenement est clair et facile a imaginer.
+3. Protection des droits : les TITRES de jeux (« comme dans Fortnite ») sont autorises, mais remplace tout NOM de personnage, mascotte, marque ou personne reelle (ex. Tom Nook, Mario, Pikachu) par un equivalent generique invente (« le banquier raton », « un plombier moustachu »). N'imite aucune oeuvre, replique ou blague connue.
+4. Conformite aux attentes : Mathéo est un heros sympathique, jamais ridiculise mechamment ; aucun contenu haineux, violent, sexuel ni dangereux ; structure respectee : accroche, regle « Dans cette ville, tout le monde ... sauf Mathéo, qui n'a jamais ... », 3 evenements de plus en plus absurdes, chute qui decoule de la regle, phrase finale qui boucle sur l'accroche ; uniquement de vraies mecaniques de jeux.
+5. Phrases de {maxp} mots maximum, entre {minm} et {maxm} mots au total, un seul paragraphe, guillemets « » pour les dialogues (jamais de guillemets droits).
+Reponds UNIQUEMENT en JSON :
+{{"histoire": "texte corrige", "fautes_corrigees": 0, "elements_proteges_remplaces": ["..."], "incoherences_restantes": ["..."]}}"""
+
+
+def appeler_texte(prompt):
+    for tour in range(2):
+        for m in MODELES_S:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+            req = urllib.request.Request(
+                url, data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                                      "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}}).encode(),
+                headers={"Content-Type": "application/json", "x-goog-api-key": CLE})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.load(r)["candidates"][0]["content"]["parts"][0]["text"]
+            except urllib.error.HTTPError as e:
+                print(f"Conformite : Gemini {m} -> HTTP {e.code}")
+                if e.code not in (404, 429, 500, 503):
+                    raise RuntimeError(f"Gemini HTTP {e.code}")
+            except Exception as e:
+                print(f"Conformite : Gemini {m} -> {str(e)[:100]}")
+            time.sleep(5)
+        time.sleep(20)
+    raise RuntimeError("Gemini indisponible")
+
+
+def mots(t):
+    return re.findall(r"[\wàâçéèêëîïôûùüÿœ'-]+", t.lower().replace("’", "'"))
+
+
+def sans_regle(t):
+    """Retire la phrase modele « Dans cette ville, tout le monde ... » (commune a toutes les histoires)."""
+    return " ".join(p for p in re.split(r"(?<=[.!?])\s+", t) if not p.startswith("Dans cette ville, tout le monde"))
+
+
+def morceaux(t, k=6):
+    m = mots(sans_regle(t))
+    return {" ".join(m[i:i + k]) for i in range(len(m) - k + 1)}
+
+
+def controles(h, autres):
+    """Liste des problemes trouves par le script (vide = ok). `autres` : textes deja connus (autres histoires, exemple)."""
+    pb, n = [], len(h.split())
+    if not MIN_MOTS <= n <= MAX_MOTS:
+        pb.append(f"longueur : {n} mots, il en faut entre {MIN_MOTS} et {MAX_MOTS}")
+    if '"' in h:
+        pb.append("guillemets droits interdits, utilise « »")
+    longues = [x for x in re.split(r"(?<=[.!?])\s+", h) if len(x.split()) > MAX_PHRASE]
+    if longues:
+        pb.append(f"{len(longues)} phrase(s) de plus de {MAX_PHRASE} mots, a couper")
+    bas = " " + " ".join(mots(h)) + " "
+    trouves = [p for p in PROTEGES if f" {p} " in bas]
+    if trouves:
+        pb.append("personnage protege a remplacer : " + ", ".join(trouves))
+    mien = morceaux(h)
+    for nom, t in autres:
+        commun = mien & morceaux(t)
+        if len(commun) >= (3 if nom == "exemple" else 8):   # les titres de jeux communs font 4-5 passages
+            pb.append(f"recopie de « {nom} » ({len(commun)} passages identiques, ex. « {sorted(commun)[0]} »)")
+    return pb
+
+
+def relire(histoire, autres, appel=None):
+    """Renvoie (statut, histoire_finale, problemes, details)."""
+    appel, retours, details = appel or appeler, "", {}
+    h, pb = histoire, controles(histoire, autres)
+    for tour in range(TOURS):
+        if tour == 0 or pb:
+            rep = json.loads(appel(PROMPT_S.format(histoire=h, retours=retours, maxp=MAX_PHRASE, minm=MIN_MOTS,
+                                                 maxm=MAX_MOTS)), strict=False)
+            h = " ".join(str(rep["histoire"]).split())
+            details = {"fautes_corrigees": rep.get("fautes_corrigees", 0),
+                       "remplaces": rep.get("elements_proteges_remplaces", [])}
+            pb = controles(h, autres) + [str(x) for x in rep.get("incoherences_restantes") or []]
+        if not pb:
+            return "valide", h, [], details
+        retours = "\nProblemes de ta version precedente, a corriger absolument :\n- " + "\n- ".join(pb) + "\n"
+    return "rejete", h, pb, details
+
+
+def exemple():
+    t = pathlib.Path(__file__).with_name("agent_sujets.py")
+    if t.exists():
+        m = re.search(r'EXEMPLE_HISTOIRE = """(.*?)"""', t.read_text(encoding="utf-8"), re.S)
+        if m:
+            return m.group(1)
+    return ""
+
+
+
+def main_scenario():
+    if not CLE:
+        sys.exit("GEMINI_API_KEY absente.")
+    fichiers = sorted(glob.glob("data/sujet_*.json"))
+    donnees = {f: json.loads(pathlib.Path(f).read_text(encoding="utf-8")) for f in fichiers}
+    ex, valides = exemple(), 0
+    for f, d in donnees.items():
+        if d.get("statut") in ("valide", "rejete") or not d.get("histoire"):
+            continue
+        autres = [("exemple", ex)] + [(g[-21:-5], e["histoire"]) for g, e in donnees.items() if g != f and e.get("histoire")]
+        try:
+            statut, h, pb, det = relire(d["histoire"], autres)
+        except Exception as e:  # Gemini en panne : on ne decide rien, le fichier sera relu au prochain lancement
+            print(f"{f} : verification impossible ({str(e)[:100]}), on garde l'etat.")
+            continue
+        d.setdefault("histoire_originale", d["histoire"])
+        d.update(statut=statut, histoire=h, mots=len(h.split()), duree_estimee_sec=round(len(h.split()) / 170 * 60),
+                 problemes=pb, relecture=det)
+        pathlib.Path(f).write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"{f} : {statut.upper()} | {len(h.split())} mots | corrections {det.get('fautes_corrigees', 0)} | "
+              f"remplaces {det.get('remplaces') or '-'} | problemes {pb or 'aucun'}")
+        valides += statut == "valide"
+    print(f"Conformite scenario : {valides} histoire(s) validee(s).")
+    sys.exit(0 if valides else 1)
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "scenario":
+        main_scenario()
+    else:
+        main()
+        
