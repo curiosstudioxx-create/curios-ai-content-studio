@@ -245,8 +245,8 @@ for tentative in range(ESSAIS):
         if nom_format == "ville_regle":
             if not regle.startswith("Dans cette ville, tout le monde ") or ", sauf Mathéo, qui n'a jamais " not in regle:
                 raise ValueError("la règle n'a pas la bonne forme : " + regle[:120])
-        elif "Mathéo" not in regle or len(regle.split()) < 8:
-            raise ValueError("la règle doit annoncer la situation de Mathéo : " + regle[:120])
+        elif len(regle.split()) < 8:    # une loi ou une mission : pas forcément le mot « Mathéo » (c'est l'histoire qui le met en scène)
+            raise ValueError("la règle est trop courte : " + regle[:120])
         if len(p["evenements"]) != 3:
             raise ValueError("il faut exactement 3 événements")
         for cle in ("titre", "accroche", "chute", "phrase_finale"):
@@ -283,35 +283,4 @@ for essai in range(1, ESSAIS + 1):
     if not problemes and os.environ.get("CONTROLE_IA", "oui") != "non":
         try:
             verdict = extraire_json(generer(remplir(PROMPT_CONTROLE, PLAN=plan_txt, HISTOIRE=histoire, JEUX=jeux_txt), 0.2))
-            if verdict.get("ok") is not True:
-                problemes = [str(x) for x in verdict.get("problemes") or ["défaut non précisé"]]
-        except SystemExit:
-            raise
-        except Exception as e:
-            print("CONTROLE IA ignoré :", repr(e)[:200])
-    print(f"Essai {essai} : {mots} mots, problèmes : {problemes or 'aucun'}")
-    if not problemes:
-        break
-    corrections = "\nProblèmes de ta version précédente, à corriger absolument :\n- " + "\n- ".join(problemes) + "\n"
-
-date = datetime.datetime.now().strftime("%Y-%m-%d_%H%M")  # un fichier par lancement (heure UTC)
-sujet = {
-    "id": date + "-001",
-    "statut": "propose" if not problemes else "a_relire",
-    "titre": plan["titre"],
-    "jeux": jeux,
-    "jeux_a_verifier": [j for j in jeux if j in DECOUVERTS],  # mécaniques proposées par l'IA, jamais relues par un humain
-    "histoire": histoire,
-    "mots": mots,
-    "duree_estimee_sec": round(mots / 170 * 60),
-    "problemes": problemes,
-    "plan": plan,
-    "format": nom_format,
-}
-chemin = f"data/sujet_{date}.json"
-with open(chemin, "w", encoding="utf-8") as f:
-    json.dump(sujet, f, ensure_ascii=False, indent=2)
-print("Sujet écrit :", chemin, "| statut :", sujet["statut"])
-
-
-            
+            if verdict.get("ok") is not T
