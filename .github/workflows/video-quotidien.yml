@@ -5,12 +5,16 @@ on:
   workflow_dispatch:
     inputs:
       scenario_file:
-        description: "JSON dans data/ (vide = sujet le plus récent non utilisé)"
+        description: "JSON dans data/ (vide = sujet en cours ou le plus récent non utilisé)"
         required: false
         default: ""
+      secours_texte:
+        description: "oui = si Agnes refuse les images, faire le clip sans images (continuité perdue). non = arrêter"
+        required: false
+        default: "non"
 
 permissions:
-  contents: read
+  contents: write   # uniquement pour publier les images de référence sur des branches curios-frames-clipNN
 
 concurrency:
   group: curios-video
@@ -31,13 +35,15 @@ jobs:
             curios-work-
       - name: FFmpeg
         run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-      - name: Générer la vidéo
+      - name: Générer la vidéo (clips dans l'ordre)
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           SCENARIO_FILE: ${{ inputs.scenario_file }}
+          SECOURS_TEXTE: ${{ inputs.secours_texte }}
         run: python3 agents/agent_video.py
       - name: Montage (voix et sous-titres)
         if: hashFiles('output/curios.mp4') != ''
@@ -73,4 +79,5 @@ jobs:
           path: |
             output/*.mp4
             output/rapport-conformite.json
+            output/rapport-file.txt
           retention-days: 30
