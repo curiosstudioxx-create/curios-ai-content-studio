@@ -46,9 +46,13 @@ jobs:
           SCENARIO_FILE: ${{ inputs.scenario_file }}
           SECOURS_TEXTE: ${{ inputs.secours_texte }}
         run: python3 agents/agent_video.py
-      - name: Montage (voix et sous-titres)
+      - name: Montage (voix, sous-titres, effets, contrôle qualité)
         if: hashFiles('output/curios.mp4') != ''
         continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
         run: |
           pip install piper-tts
           python3 agents/agent_montage.py
@@ -80,6 +84,7 @@ jobs:
           path: |
             output/*.mp4
             output/rapport-conformite.json
+            output/rapport-montage.json
             output/rapport-file.txt
           retention-days: 30
       - name: Enchaîner (autre histoire validée, sinon en demander une)
@@ -112,4 +117,5 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/$(cat next.txt)/dispatches \
             -d '{"ref":"main"}'
+
             
