@@ -96,12 +96,13 @@ HISTOIRE :
 {retours}
 Travail :
 1. Corrige TOUTES les fautes : orthographe, grammaire, accords, participes (ex. « récoltants » -> « récoltant »), mots inventes, phrases bancales.
-2. Corrige les incoherences : un objet, un lieu ou un personnage ne change pas en cours de route ; ce qui est detruit reste detruit ; la chute doit decouler de ce que Mathéo n'a jamais fait ; chaque evenement est clair et facile a imaginer.
+2. Corrige les VRAIES incoherences : un objet, un lieu ou un personnage ne change pas en cours de route ; ce qui est detruit reste detruit ; la chute doit decouler de ce que Mathéo n'a jamais fait. L'humour absurde (voitures sur un toit, ballon geant, ville qui danse) est VOULU : ce n'est jamais une incoherence. Ne chipote pas.
 3. Protection des droits : les TITRES de jeux (« comme dans Fortnite ») sont autorises, mais remplace tout NOM de personnage, mascotte, marque ou personne reelle (ex. Tom Nook, Mario, Pikachu) par un equivalent generique invente (« le banquier raton », « un plombier moustachu »). N'imite aucune oeuvre, replique ou blague connue.
 4. Conformite aux attentes : Mathéo est un heros sympathique, jamais ridiculise mechamment ; aucun contenu haineux, violent, sexuel ni dangereux ; structure respectee : accroche, regle « Dans cette ville, tout le monde ... sauf Mathéo, qui n'a jamais ... », 3 evenements de plus en plus absurdes, chute qui decoule de la regle, phrase finale qui boucle sur l'accroche ; uniquement de vraies mecaniques de jeux.
 5. Phrases de {maxp} mots maximum, entre {minm} et {maxm} mots au total, un seul paragraphe, guillemets « » pour les dialogues (jamais de guillemets droits).
 Reponds UNIQUEMENT en JSON :
-{{"histoire": "texte corrige", "fautes_corrigees": 0, "elements_proteges_remplaces": ["..."], "incoherences_restantes": ["..."]}}"""
+{{"histoire": "texte corrige", "fautes_corrigees": 0, "elements_proteges_remplaces": ["..."], "incoherences_restantes": [{{"phrase_a": "citation exacte", "phrase_b": "citation exacte", "pourquoi": "..."}}]}}
+Si tu ne peux pas citer mot pour mot les DEUX phrases qui se contredisent dans ton texte corrige, laisse la liste vide."""
 
 
 def appeler_texte(prompt):
@@ -162,9 +163,20 @@ def controles(h, autres):
     return pb
 
 
+def contradictions(h, liste):
+    """Garde seulement les contradictions dont les deux citations existent VRAIMENT dans l'histoire (sinon : invention de l'IA)."""
+    norm = lambda s: " ".join(mots(str(s)))
+    texte, ok = norm(h), []
+    for c in liste or []:
+        if isinstance(c, dict) and norm(c.get("phrase_a")) and norm(c.get("phrase_b")) \
+                and norm(c["phrase_a"]) in texte and norm(c["phrase_b"]) in texte:
+            ok.append(f"contradiction : « {c['phrase_a']} » / « {c['phrase_b']} » ({c.get('pourquoi', '')})")
+    return ok
+
+
 def relire(histoire, autres, appel=None):
     """Renvoie (statut, histoire_finale, problemes, details)."""
-    appel, retours, details = appel or appeler, "", {}
+    appel, retours, details = appel or appeler_texte, "", {}
     h, pb = histoire, controles(histoire, autres)
     for tour in range(TOURS):
         if tour == 0 or pb:
@@ -173,7 +185,7 @@ def relire(histoire, autres, appel=None):
             h = " ".join(str(rep["histoire"]).split())
             details = {"fautes_corrigees": rep.get("fautes_corrigees", 0),
                        "remplaces": rep.get("elements_proteges_remplaces", [])}
-            pb = controles(h, autres) + [str(x) for x in rep.get("incoherences_restantes") or []]
+            pb = controles(h, autres) + contradictions(h, rep.get("incoherences_restantes"))
         if not pb:
             return "valide", h, [], details
         retours = "\nProblemes de ta version precedente, a corriger absolument :\n- " + "\n- ".join(pb) + "\n"
@@ -195,7 +207,7 @@ def main_scenario():
         sys.exit("GEMINI_API_KEY absente.")
     fichiers = sorted(glob.glob("data/sujet_*.json"))
     donnees = {f: json.loads(pathlib.Path(f).read_text(encoding="utf-8")) for f in fichiers}
-    ex, valides = exemple(), 0
+    ex, valides, panne = exemple(), 0, False
     for f, d in donnees.items():
         if d.get("statut") in ("valide", "rejete") or not d.get("histoire"):
             continue
@@ -204,6 +216,7 @@ def main_scenario():
             statut, h, pb, det = relire(d["histoire"], autres)
         except Exception as e:  # Gemini en panne : on ne decide rien, le fichier sera relu au prochain lancement
             print(f"{f} : verification impossible ({str(e)[:100]}), on garde l'etat.")
+            panne = True
             continue
         d.setdefault("histoire_originale", d["histoire"])
         d.update(statut=statut, histoire=h, mots=len(h.split()), duree_estimee_sec=round(len(h.split()) / 170 * 60),
@@ -213,7 +226,7 @@ def main_scenario():
               f"remplaces {det.get('remplaces') or '-'} | problemes {pb or 'aucun'}")
         valides += statut == "valide"
     print(f"Conformite scenario : {valides} histoire(s) validee(s).")
-    sys.exit(0 if valides else 1)
+    sys.exit(0 if valides else (2 if panne else 1))    # 2 = Gemini indisponible : regenerer ne sert a rien
 
 
 if __name__ == "__main__":
