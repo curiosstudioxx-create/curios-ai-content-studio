@@ -430,9 +430,6 @@ def main():
     s = charger()
     jour = datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d")
     manuel = os.environ.get("SCENARIO_FILE", "").strip()
-    if s["fini"] and s["jour"] == jour and not manuel:
-        print("Video du jour deja faite.")
-        return
     if s["fini"] or not s["scenario"] or manuel:
         f = manuel or choisir_scenario(s)
         if not f:
