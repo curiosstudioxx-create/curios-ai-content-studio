@@ -6,18 +6,27 @@ import json, os, pathlib, re, time, urllib.error, urllib.request
 CLE = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELES = [m for m in (os.environ.get("GEMINI_MODEL", ""), "gemini-2.5-flash", "gemini-2.0-flash") if m]
 
-PROMPT = """Tu es le Director d'une chaine de videos courtes humoristiques (univers 3D bloc style Roblox, colore, absurde).
-Histoire "{titre}" decoupee en {n} scenes de 8 secondes. Pour chaque scene tu recois la narration.
+# Apparence FIXE de Matheo (d'apres assets/matheo_ref) : reprise telle quelle dans chaque clip.
+MATHEO = ("Matheo: a young Minecraft-style blocky hero with messy spiky brown hair and brown eyes, "
+          "a black zip-up hoodie with red trim and a red hood lining over a white t-shirt with a red-and-black "
+          "lightning bolt, black cargo pants with red details and pockets, black-red-white sneakers.")
+STYLE = "Minecraft-like voxel 3D world, warm saturated colors, soft cinematic light, funny and absurd tone."
 
-Ecris en ANGLAIS :
-- "bible" : 40 a 70 mots decrivant l'apparence FIXE du heros Matheo (jeune aventurier bloc, tenue precise avec couleurs), le style visuel et la palette, pour que tous les clips se ressemblent.
-- "visuels" : une liste de {n} descriptions, une par scene, de 25 a 60 mots : ce qu'on VOIT (action, decor, mouvement de camera, ambiance). Chaque scene continue la precedente.
-Regles : pas de texte a l'ecran, pas de dialogue, pas de sous-titres. Ne montre JAMAIS de personnage, creature, logo ou marque protege : remplace-les par des equivalents generiques inventes (ex. des boules de capture generiques, des membres d'equipage en combinaison spatiale sans visage connu).
+PROMPT = """Tu es le Director d'une chaine de videos courtes humoristiques (monde 3D en blocs style Minecraft, colore, absurde).
+Histoire "{titre}" decoupee en {n} scenes de 8 secondes. Pour chaque scene tu recois la narration.
+Le heros Matheo (deja decrit, ne le redecris pas) apparait dans presque tous les plans.
+
+Ecris en ANGLAIS (sauf "etiquette") :
+- "decor" : 30 a 60 mots : les lieux recurrents de l'histoire et les personnages secondaires recurrents (objet ou lieu de l'accroche inclus), avec une apparence precise et FIXE (couleurs, formes en blocs).
+- "scenes" : une liste de {n} objets, un par scene :
+  - "plans" : EXACTEMENT 3 plans tres courts (8 a 30 mots chacun) qui illustrent la narration de la scene. Ca doit etre un montage rapide : changer d'angle a chaque plan (gros plan, plan large, contre-plongee, vue de dessus...). Chaque plan montre une ACTION qui bouge des la premiere image (jamais une pose figee).
+  - "etiquette" : en FRANCAIS, 1 a 3 mots ou un compteur a afficher en gros a l'ecran, repris de la narration (ex. "SOIR 1", "173 / 200", "MAIRIE", "-120 EUR"). Mets-en dans 3 a 5 scenes seulement, "" pour les autres.
+Regles : pas de texte ecrit dans les plans, pas de dialogue, pas de sous-titres. Ne montre JAMAIS de personnage, creature, logo ou marque protege : remplace-les par des equivalents generiques inventes. Garde les memes lieux et personnages d'une scene a l'autre.
 
 Scenes :
 {scenes}
 
-Reponds UNIQUEMENT en JSON : {{"bible": "...", "visuels": ["...", ...]}}"""
+Reponds UNIQUEMENT en JSON : {{"decor": "...", "scenes": [{{"plans": ["...", "...", "..."], "etiquette": ""}}]}}"""
 
 
 def decouper(histoire, n):
@@ -41,43 +50,60 @@ def decouper(histoire, n):
 
 
 def appeler(prompt):
-    for m in MODELES:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
-        req = urllib.request.Request(
-            url, data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                                  "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}}).encode(),
-            headers={"Content-Type": "application/json", "x-goog-api-key": CLE})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)["candidates"][0]["content"]["parts"][0]["text"]
-        except urllib.error.HTTPError as e:
-            if e.code not in (404, 429, 500, 503):
-                raise RuntimeError(f"Gemini HTTP {e.code}")
-        time.sleep(5)
+    for tour in range(2):
+        for m in MODELES:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+            req = urllib.request.Request(
+                url, data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                                      "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}}).encode(),
+                headers={"Content-Type": "application/json", "x-goog-api-key": CLE})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.load(r)["candidates"][0]["content"]["parts"][0]["text"]
+            except urllib.error.HTTPError as e:
+                print(f"Director : Gemini {m} -> HTTP {e.code}")
+                if e.code not in (404, 429, 500, 503):
+                    raise RuntimeError(f"Gemini HTTP {e.code}")
+            except Exception as e:  # reseau coupe, reponse vide...
+                print(f"Director : Gemini {m} -> {str(e)[:100]}")
+            time.sleep(5)
+        time.sleep(20)
     raise RuntimeError("Gemini indisponible")
 
 
 def valider(rep, n):
     try:
         d = json.loads(rep, strict=False)
-        bible, vis = d["bible"].strip(), [v.strip() for v in d["visuels"]]
+        decor, sc = d["decor"].strip(), d["scenes"]
+        sc = [{"plans": [str(x).strip() for x in s["plans"]], "etiquette": str(s.get("etiquette") or "").strip().upper()}
+              for s in sc]
     except (ValueError, KeyError, AttributeError, TypeError):
         return None
-    if len(vis) != n or not 15 <= len(bible.split()) <= 120:
+    if len(sc) != n or not 10 <= len(decor.split()) <= 120:
         return None
-    if any(not 12 <= len(v.split()) <= 90 for v in vis):
-        return None
-    return bible, vis
+    for s in sc:
+        if not 2 <= len(s["plans"]) <= 4 or any(not 5 <= len(x.split()) <= 45 for x in s["plans"]):
+            return None
+        if len(s["etiquette"]) > 22:
+            s["etiquette"] = ""
+    return decor, sc
+
+
+def formater(plans):
+    """Texte envoye a la video : montage rapide, plans courts, mouvement des la 1re image."""
+    duree = 8 / len(plans)
+    liste = " Hard cut. ".join(f"Shot {k} (about {duree:.1f} s): {p.rstrip('.')}." for k, p in enumerate(plans, 1))
+    return f"Fast-paced edit with {len(plans)} quick shots, motion from the very first frame. {liste}"
 
 
 def storyboard(scenario, histoire, titre, n, cache, appel=None):
-    """Renvoie {"scenario","n","bible","scenes":[{"narration","visuel"}]} ou None. Le resultat est garde
-    dans `cache` pour qu'une reprise de production reutilise exactement le meme storyboard."""
+    """Renvoie {"v","scenario","n","bible","scenes":[{"narration","visuel","etiquette"}]} ou None. Le resultat est
+    garde dans `cache` pour qu'une reprise de production reutilise exactement le meme storyboard."""
     appel = appel or appeler
     cache = pathlib.Path(cache)
     if cache.exists():
         c = json.loads(cache.read_text(encoding="utf-8"))
-        if c.get("scenario") == scenario and c.get("n") == n:
+        if c.get("v") == 2 and c.get("scenario") == scenario and c.get("n") == n:
             return c
     if not CLE and appel is appeler:
         print("Director : GEMINI_API_KEY absente, decoupage simple.")
@@ -89,10 +115,12 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
     for essai in range(3):
         res = valider(appel(PROMPT.format(titre=titre, n=n, scenes=liste)), n)
         if res:
-            sb = {"scenario": scenario, "n": n, "bible": res[0],
-                  "scenes": [{"narration": t, "visuel": v} for t, v in zip(narr, res[1])]}
+            sb = {"v": 2, "scenario": scenario, "n": n, "bible": f"{MATHEO} Setting: {res[0]} {STYLE}",
+                  "scenes": [{"narration": t, "visuel": formater(s["plans"]), "etiquette": s["etiquette"]}
+                             for t, s in zip(narr, res[1])]}
             cache.parent.mkdir(exist_ok=True)
             cache.write_text(json.dumps(sb, ensure_ascii=False, indent=1), encoding="utf-8")
             return sb
         print(f"Director : reponse invalide, nouvel essai ({essai + 1}/3).")
     return None
+    
