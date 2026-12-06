@@ -14,7 +14,8 @@ on:
         default: "non"
 
 permissions:
-  contents: write   # uniquement pour publier les images de référence sur des branches curios-frames-clipNN
+  contents: write # uniquement pour publier les images de référence sur des branches curios-frames-clipNN
+  actions: write
 
 concurrency:
   group: curios-video
@@ -81,3 +82,33 @@ jobs:
             output/rapport-conformite.json
             output/rapport-file.txt
           retention-days: 30
+      - name: Relancer si un nouveau scénario existe
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          state = json.loads(pathlib.Path("work/state.json").read_text())
+          used = state.get("used", [])
+          available = False
+          for f in sorted(pathlib.Path("data").glob("sujet_*.json"), reverse=True):
+              if str(f) in used:
+                  continue
+              try:
+                  if json.loads(f.read_text()).get("histoire"):
+                      available = True
+                      break
+              except Exception:
+                  pass
+          print("Nouveau scénario disponible :", available)
+          pathlib.Path("next.txt").write_text("yes" if available else "no")
+          PY
+
+          if [ "$(cat next.txt)" = "yes" ]; then
+            curl -L -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/video-quotidien.yml/dispatches \
+              -d '{"ref":"main"}'
+          fi
