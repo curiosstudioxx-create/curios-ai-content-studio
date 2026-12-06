@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-06_2149-001",
+  "statut": "valide",
+  "titre": "La couronne de la bibliothèque",
+  "jeux": [
+    "Fall Guys",
+    "Mario Kart"
+  ],
+  "jeux_a_verifier": [
+    "Fall Guys"
+  ],
+  "histoire": "Dans la grande bibliothèque municipale, deux cent quarante-cinq habitants slaloment entre les rayonnages en portant des costumes gélatineux absurdes. Un panneau lumineux au plafond affiche le compte à rebours de la manche. Dans cette ville, tout le monde tente d'attraper et de voler une couronne pour remporter la victoire. Sauf Mathéo, qui n'a jamais attrapé et volé une couronne pour remporter la victoire. Comme dans Fall Guys, dans la travée centrale, cent vingt lecteurs en costumes gélatineux courent et chutent. Ils essayent de survivre à des mini-jeux d'élimination en évitant des pièges comme des balanciers géants. C'est le chaos total entre les étagères de romans. Ensuite, comme dans un jeu de course automobile, au milieu des dictionnaires, soixante-dix-huit participants qualifiés de manche en manche agissent. Ils lancent des peaux de banane et tirent des carapaces rouges pour éliminer le joueur devant eux. Les dictionnaires volent en éclats sous les roues invisibles. Enfin, près du rayon histoire, les douze finalistes restants s'entrechoquent à coups de champignon turbo. Ils subissent un éclair qui rétrécit tout le monde avant le sprint final. Tout ce petit monde minuscule court maintenant entre les livres de poche. Puisque Mathéo n'a jamais cherché à attraper la couronne, il est resté tranquillement assis sur le dernier fauteuil. Il profite du fait que le dernier de la course reçoit les meilleurs objets pour ramasser la couronne tombée au sol par hasard. Le panneau lumineux de la bibliothèque s'éteint enfin, laissant Mathéo seul avec son livre de poche.",
+  "mots": 248,
+  "duree_estimee_sec": 88,
+  "problemes": [],
+  "plan": {
+    "titre": "La couronne de la bibliothèque",
+    "accroche": "Dans la grande bibliothèque municipale, 245 habitants slaloment entre les rayonnages en portant des costumes gélatineux absurdes. Un panneau lumineux au plafond affiche le compte à rebours de la manche.",
+    "regle": "Dans cette ville, tout le monde tente d'attraper et de voler une couronne pour remporter la victoire, sauf Mathéo, qui n'a jamais attrapé et volé une couronne pour remporter la victoire.",
+    "evenements": [
+      "Dans la travée centrale, 120 lecteurs en costumes gélatineux courent et chutent en essayant de survivre à des mini-jeux d'élimination en évitant des pièges comme des balanciers géants.",
+      "Au milieu des dictionnaires, 78 participants qualifiés de manche en manche lancent des peaux de banane et tirent des carapaces rouges pour éliminer le joueur devant eux.",
+      "Près du rayon histoire, les 12 finalistes restants s'entrechoquent à coups de champignon turbo et subissent un éclair qui rétrécit tout le monde avant le sprint final."
+    ],
+    "chute": "Puisque Mathéo n'a jamais cherché à attraper la couronne et qu'il est resté tranquillement assis sur le dernier fauteuil, il profite du fait que le dernier de la course reçoit les meilleurs objets pour ramasser la couronne tombée au sol par hasard.",
+    "phrase_finale": "Le panneau lumineux de la bibliothèque s'éteint enfin, laissant Mathéo seul avec son livre de poche."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans la grande bibliothèque municipale, 245 habitants slaloment entre les rayonnages en portant des costumes gélatineux absurdes. Un panneau lumineux au plafond affiche le compte à rebours de la manche. Dans cette ville, tout le monde tente d'attraper et de voler une couronne pour remporter la victoire, sauf Mathéo, qui n'a jamais attrapé et volé une couronne pour remporter la victoire. Comme dans Fall Guys, dans la travée centrale, 120 lecteurs en costumes gélatineux courent et chutent en essayant de survivre à des mini-jeux d'élimination en évitant des pièges comme des balanciers géants. C'est le chaos total entre les étagères de romans. Ensuite, comme dans Mario Kart, au milieu des dictionnaires, 78 participants qualifiés de manche en manche lancent des peaux de banane et tirent des carapaces rouges pour éliminer le joueur devant eux. Les dictionnaires volent en éclats sous les roues invisibles. Enfin, près du rayon histoire, les 12 finalistes restants s'entrechoquent à coups de champignon turbo et subissent un éclair qui rétrécit tout le monde avant le sprint final. Tout ce petit monde minuscule court maintenant entre les livres de poche. Puisque Mathéo n'a jamais cherché à attraper la couronne et qu'il est resté tranquillement assis sur le dernier fauteuil, il profite du fait que le dernier de la course reçoit les meilleurs objets pour ramasser la couronne tombée au sol par hasard. Le panneau lumineux de la bibliothèque s'éteint enfin, laissant Mathéo seul avec son livre de poche.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": [
+      "Fall Guys"
+    ]
+  }
+}
