@@ -9,6 +9,8 @@ import urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from agent_director import MATHEO, STYLE   # apparence fixe de Matheo (meme dossier agents/)
+
 API = "https://apihub.agnes-ai.com"
 MODEL = "agnes-video-2.5-flash"
 KEY = os.environ.get("AGNES_API_KEY", "").strip()
@@ -26,6 +28,8 @@ PAUSE_SUIVI = 15     # secondes entre 2 verifications d'un meme clip
 DERNIER = [0.0]      # heure de la derniere requete
 FROID = [0.0]        # pas de requete avant cette heure (apres un "trop de requetes")
 LIMITES = [0]        # nombre de "trop de requetes" d'affilee
+REFDIR = pathlib.Path("assets/matheo_ref")   # images de reference de Matheo (depot)
+REF = []             # [JPEG de Matheo] une fois charge ; [] s'il n'y a pas d'image
 IMGS = {}            # images deja extraites : numero de clip -> 4 JPEG (en memoire)
 
 
@@ -129,16 +133,26 @@ def decouper(histoire, n):
 
 # ---------- clips ----------
 def prompt(i, n, titre, scene, mode):
-    base = ("Vertical 9:16 cinematic 3D blocky game-world animation, colorful and funny. "
-            "Main character Matheo, always the same young adventurer with the same outfit. "
-            "Visual storytelling only: no talking avatar, no lip sync, no dialogue, "
-            "no captions, no subtitles, no watermark. Expressive camera and environment. ")
+    base = (f"Vertical 9:16 animation in a Minecraft-like voxel 3D world, colorful and funny. {STYLE} "
+            f"Main character {MATHEO} He must look EXACTLY the same in every shot. "
+            "Visual storytelling only: no talking avatar, no lip sync, no dialogue, no readable text, "
+            "no captions, no subtitles, no watermark. Dynamic camera, lively environment. "
+            "Never hold a still image: everything moves from the first frame to the last. ")
     if mode == "reference":
-        base = ("Continue the exact visual story from the previous clip. "
-                "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> are consecutive "
-                "frames from the end of the previous clip; <Picture 4> is the latest. "
-                "Keep the same character, outfit, environment, lighting and style. "
-                "Do not restart the scene or redesign the character. ") + base
+        if REF and i > 1:
+            tete = ("<Picture 1> is the character reference of Matheo: keep his exact look. "
+                    "<Picture 2>, <Picture 3> and <Picture 4> are consecutive frames from the end of the previous "
+                    "clip; <Picture 4> is the latest. ")
+        elif REF:
+            tete = "<Picture 1> is the character reference of Matheo: keep his exact look. "
+        else:
+            tete = ("<Picture 1>, <Picture 2> and <Picture 3> are consecutive frames from the end of the previous "
+                    "clip; <Picture 3> is the latest. ")
+        if i > 1:
+            tete += ("Continue the story from there: the first shot starts where the previous clip ended, "
+                     "but the action and the camera are already moving, never a still frame. "
+                     "Keep the same environment, lighting and style. ")
+        base = tete + base
     return base + f"Story: {titre}. Scene {i}/{n}: {scene}"
 
 
@@ -158,17 +172,17 @@ def chemin(j):
 
 def voies(p):
     if not p:
-        return ["texte"]
+        return ["data", "texte"] if REF else ["texte"]
     return ["data", "url"] + (["texte"] if SECOURS_TEXTE else [])
 
 
 def extraire_images(clip):
-    """Les 4 dernieres images reelles du clip, en JPEG leger (la derniere = la plus recente)."""
+    """Les 3 dernieres images reelles du clip, en JPEG leger (la derniere = la plus recente)."""
     d = float(subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1",
          str(clip)], capture_output=True, text=True, check=True).stdout.strip())
     out = []
-    for off in (0.90, 0.65, 0.40, 0.15):
+    for off in (0.80, 0.45, 0.15):
         b = subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-ss", str(max(0.02, d - off)), "-i", str(clip), "-frames:v", "1",
              "-vf", "scale=288:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "5", "pipe:1"],
@@ -179,13 +193,28 @@ def extraire_images(clip):
     return out
 
 
+def charger_ref():
+    """Image de reference de Matheo (JPEG 512 px). Vide si le dossier assets/matheo_ref n'a pas d'image."""
+    fichiers = sorted(REFDIR.glob("*.png")) + sorted(REFDIR.glob("*.jpg"))
+    if not fichiers:
+        print("Pas d'image de Matheo dans assets/matheo_ref : clips sans reference de personnage.")
+        return
+    f = min(fichiers, key=lambda x: x.stat().st_size)    # la planche de reference (fond blanc) est la plus legere
+    b = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-vf", "scale=512:-2", "-frames:v", "1",
+                        "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "4", "pipe:1"],
+                       capture_output=True).stdout
+    if b:
+        REF.append(b)
+        print(f"Image de Matheo : {f.name} ({len(b) // 1024} Ko).")
+
+
 def publier_images(i, imgs):
     """Met les images sur une branche du depot public (curios-frames-clipNN) : URL publique raw.githubusercontent."""
     repo, tok = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
     if not repo or not tok:
         raise RuntimeError("GITHUB_REPOSITORY ou GITHUB_TOKEN absent")
     branche = f"curios-frames-clip{i:02d}"
-    noms = [f"clip{i:02d}_{int(time.time())}_{k}.jpg" for k in range(4)]
+    noms = [f"clip{i:02d}_{int(time.time())}_{k}.jpg" for k in range(len(imgs))]
     d = tempfile.mkdtemp()
     for nom, b in zip(noms, imgs):
         (pathlib.Path(d) / nom).write_bytes(b)
@@ -228,9 +257,9 @@ def envoyer(s, j, n, titre, scene):
     images = None
     if voie != "texte":
         try:
-            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], extraire_images(chemin(p)))
+            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], REF + (extraire_images(chemin(p)) if p else []))
         except Exception as e:
-            raise Fatal(f"Impossible d'extraire les images du clip {p['i']} : {str(e)[:150]}")
+            raise Fatal(f"Impossible de preparer les images du clip {j['i']} : {str(e)[:150]}")
         if voie == "data":
             images = ["data:image/jpeg;base64," + base64.b64encode(b).decode("ascii") for b in imgs]
         else:
@@ -363,10 +392,21 @@ def rapport(s, n, verdict):
     (OUT / "rapport-file.txt").write_text("\n".join(lignes), encoding="utf-8")
 
 
+def duree_fichier(f):
+    return float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1",
+         str(f)], capture_output=True, text=True, check=True).stdout.strip())
+
+
 def assembler(clips):
+    """Colle les clips. Le clip N recommence sur la derniere image du clip N-1 : on coupe 0,2 s au debut des
+    clips 2.. (plus de micro-pause), seulement si la video reste d'au moins 61,5 s."""
     OUT.mkdir(exist_ok=True)
+    total = sum(duree_fichier(c) for c in clips)
+    coupe = 0.2 if total - 0.2 * (len(clips) - 1) >= 61.5 else 0.0
     liste = OUT / "concat.txt"
-    liste.write_text("".join(f"file '{pathlib.Path(c).resolve()}'\n" for c in clips), encoding="utf-8")
+    liste.write_text("".join(f"file '{pathlib.Path(c).resolve()}'\n" + (f"inpoint {coupe}\n" if coupe and k else "")
+                             for k, c in enumerate(clips)), encoding="utf-8")
     final = OUT / "curios.mp4"
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(liste),
@@ -386,6 +426,7 @@ def main():
     if not KEY:
         sys.exit("Secret AGNES_API_KEY absent (Settings > Secrets and variables > Actions).")
     (WORK / "clips").mkdir(parents=True, exist_ok=True)
+    charger_ref()
     s = charger()
     jour = datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d")
     manuel = os.environ.get("SCENARIO_FILE", "").strip()
@@ -393,62 +434,4 @@ def main():
         print("Video du jour deja faite.")
         return
     if s["fini"] or not s["scenario"] or manuel:
-        f = manuel or choisir_scenario(s)
-        if not f:
-            print("Aucun nouveau sujet disponible : j'attends le prochain.")
-            return
-        if not f.startswith("data/") or not pathlib.Path(f).is_file():
-            sys.exit("Fichier scenario invalide.")
-        for p in (WORK / "clips").glob("*.mp4"):          # nouveau sujet seulement : anciens clips inutiles
-            p.unlink()
-        s.update(scenario=f, fini=False, jobs=[], en_cours={})
-        s["used"].append(f)
-        sauver(s)
-    s["t0"] = time.time()
-    sc = json.loads(pathlib.Path(s["scenario"]).read_text(encoding="utf-8"))
-    histoire, titre = sc["histoire"].strip(), sc.get("titre", "Histoire CURIOS")
-    est = int(sc.get("duree_estimee_sec") or round(len(histoire.split()) * 0.38))
-    n = max(MIN_CLIPS, min(MAX_CLIPS, math.ceil(est / CLIP_S)))
-    scenes = decouper(histoire, n)
-    n = len(scenes)
-    titre_clip = titre
-    try:  # Director : storyboard visuel ; si indisponible, on garde le decoupage simple
-        import agent_director
-        sb = agent_director.storyboard(s["scenario"], histoire, titre, n, WORK / "storyboard.json")
-        if sb:
-            scenes, n = [x["visuel"] for x in sb["scenes"]], len(sb["scenes"])
-            titre_clip = f"{titre}. Character and style: {sb['bible']}"
-    except Exception as e:
-        print("Director indisponible, decoupage simple :", str(e)[:150])
-    ancien = {j["i"]: j for j in s.get("jobs", [])}
-    # on garde tout ce qui existe deja (clips, identifiants Agnes en cours)
-    s["jobs"] = [{**{"i": i, "vid": "", "ok": False, "mode": "", "next": 0}, **ancien.get(i, {})}
-                 for i in range(1, n + 1)]
-    sauver(s)
-    print(f"Scenario : {s['scenario']} | {titre} | {n} clips de {CLIP_S}s dans l'ordre"
-          + (" | secours texte ACTIF" if SECOURS_TEXTE else ""))
-    try:
-        res = moteur(s, n, titre_clip, scenes)
-    except Fatal as e:
-        sauver(s)
-        rapport(s, n, "ARRET")
-        print(f"::error::{e}")
-        sys.exit(1)
-    sauver(s)
-    if res == "temps":
-        faits = sum(j["ok"] for j in s["jobs"])
-        rapport(s, n, f"NON TERMINEE ({faits}/{n})")
-        print(f"::warning::Video NON terminee : {faits}/{n} clips prets, reprise au prochain lancement.")
-        return
-    if res == "bloque":
-        rapport(s, n, "ECHEC (un clip a echoue 3 fois)")
-        print("::error::Un clip a echoue 3 fois : la video n'est pas terminee. Relance le workflow pour reessayer.")
-        sys.exit(1)
-    d = assembler([chemin(j) for j in s["jobs"]])
-    s.update(fini=True, jour=jour)
-    sauver(s)
-    print(f"VIDEO FINALE : {d:.1f}s -> output/curios.mp4")
-
-
-if __name__ == "__main__":
-    main()
+        f = 
