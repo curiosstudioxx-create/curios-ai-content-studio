@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-06_0548-001",
+  "statut": "a_relire",
+  "titre": "Le Grand Prix d'Agar Kart",
+  "jeux": [
+    "Mario Kart",
+    "Agar.io"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Mardi, 8 heures du matin : toute la rue principale jette des peaux de banane sur le même canapé. Personne ne s'assoit dessus. Dans cette ville, tout le monde conduit en jetant des bananes et en essayant de grossir, sauf Mathéo, qui n'a jamais jeté de peau de banane ni avalé de petite boule. Sur le bitume, les habitants lancent sans cesse des peaux de banane et avalent des petites boules sur le bitume pour grossir au maximum. Comme dans Mario Kart et Agar.io, un habitant utilise un champignon turbo, double de volume, puis se fait toucher par un virus vert qui l'éclate en dizaines de petits morceaux minuscules partout sur la route. Un autre joueur en tête de course se prend une carapace bleue explosive tandis que le dernier reçoit d'excellents objets et devient une énorme masse lente qui essaie de se diviser pour tout écraser. Mathéo s'en sort et gagne la course car, étant tout petit et n'ayant jamais grossi ni reçu de malus de lenteur, il se cache facilement derrière les gros virus verts pendant que tout le monde s'élimine. Mathéo s'assoit enfin sur le canapé sans glisser.",
+  "mots": 191,
+  "duree_estimee_sec": 67,
+  "problemes": [
+    "longueur : 191 mots, il en faut entre 200 et 250",
+    "4 phrase(s) de plus de 30 mots, à couper (ex. « Dans cette ville, tout le monde conduit en jetant des bananes et en es… »)"
+  ],
+  "plan": {
+    "titre": "Le Grand Prix d'Agar Kart",
+    "accroche": "Mardi, 8 heures du matin : toute la rue principale jette des peaux de banane sur le même canapé. Personne ne s'assoit dessus.",
+    "regle": "Dans cette ville, tout le monde conduit en jetant des bananes et en essayant de grossir, sauf Mathéo, qui n'a jamais jeté de peau de banane ni avalé de petite boule.",
+    "evenements": [
+      "Les habitants lancent sans cesse des peaux de banane et avalent des petites boules sur le bitume pour grossir au maximum.",
+      "Un habitant utilise un champignon turbo, double de volume, puis se fait toucher par un virus vert qui l'éclate en dizaines de petits morceaux minuscules partout sur la route.",
+      "Un autre joueur en tête de course se prend une carapace bleue explosive tandis que le dernier reçoit d'excellents objets et devient une énorme masse lente qui essaie de se diviser pour tout écraser."
+    ],
+    "chute": "Mathéo s'en sort et gagne la course car, étant tout petit et n'ayant jamais grossi ni reçu de malus de lenteur, il se cache facilement derrière les gros virus verts pendant que tout le monde s'élimine.",
+    "phrase_finale": "Mathéo s'assoit enfin sur le canapé sans glisser."
+  }
+}
