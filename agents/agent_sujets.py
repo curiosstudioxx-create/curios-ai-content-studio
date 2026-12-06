@@ -19,30 +19,45 @@ JEUX = {
     "Tetris": "des blocs de formes différentes tombent du haut ; on les empile ; une ligne complète disparaît ; quand la pile touche le haut, c'est perdu ; la longue barre peut faire disparaître jusqu'à quatre lignes d'un coup",
 }
 
-EXEMPLE_PLAN = """{"titre": "Le seul qui ne danse pas", "accroche": "Lundi, 8 heures du matin : quatre mille habitants dansent devant la boulangerie. Elle est fermée depuis trois ans.", "regle": "Dans cette ville, tout le monde fait une danse de victoire au moindre succès, sauf Mathéo, qui n'a jamais dansé de sa vie.", "evenements": ["Les habitants dansent pour tout et n'importe quoi ; le maire danse douze minutes après avoir ouvert une boîte aux lettres.", "Comme dans Fortnite, une tempête fait rétrécir la zone sûre vers la mairie ; les habitants s'arrêtent pour danser à chaque étape et sont éliminés.", "Comme dans Subway Surfers, le contrôleur et son chien poursuivent tout le monde sur les rails ; ceux qui esquivent un train dansent et se font rattraper."], "chute": "Mathéo gagne la Victoire Royale parce qu'il ne s'est jamais arrêté pour danser.", "phrase_finale": "Mathéo file vers la boulangerie. Elle est toujours fermée."}"""
+EXEMPLE_PLAN = """{"titre": "300 wagons avant minuit", "accroche": "Gare centrale, 6 heures du matin : un panneau géant affiche « 0 / 300 ». Personne ne sait ce qu'il compte. Le chef de gare, lui, a déjà bu sept cafés.", "regle": "Mathéo vient d'être engagé comme aiguilleur, avec une seule mission : garer 300 wagons avant minuit, sinon la gare ferme pour toujours.", "evenements": ["Comme dans Tetris, les wagons tombent du ciel par blocs de formes bizarres ; Mathéo les empile, mais chaque rangée complète disparaît avec les valises et le compteur recule.", "Comme dans Minecraft, à la tombée de la nuit, 212 zombies marchent vers les quais ; Mathéo pose des blocs de pierre pour boucher les tunnels.", "À dix minutes de minuit, Mathéo laisse volontairement un trou dans chaque rangée : plus rien ne disparaît et le compteur grimpe."], "chute": "En laissant un trou dans chaque rangée, Mathéo empêche les wagons de disparaître et atteint 300 avant minuit.", "phrase_finale": "Le panneau clignote, et le chef de gare en est à son huitième café."}"""
 
-EXEMPLE_HISTOIRE = """Lundi, 8 heures du matin : quatre mille habitants dansent devant la boulangerie. Elle est fermée depuis trois ans. Dans cette ville, tout le monde fait une danse de victoire au moindre succès, sauf Mathéo, qui n'a jamais dansé de sa vie. Les gens dansent quand ils retrouvent leurs clés. Le maire, lui, a dansé douze minutes après avoir ouvert une simple boîte aux lettres. Mathéo, pendant ce temps, fait ses courses. Personne ne comprend. Un jour, le maire annonce un grand jeu. Comme dans Fortnite, une tempête s'abat sur la ville. Toutes les cinq minutes, la zone sûre rétrécit, et tout le monde doit courir vers la mairie. Seulement, à chaque étape franchie, les habitants s'arrêtent pour danser. Résultat : la tempête les rattrape et les élimine. Mathéo, lui, avance sans jamais ralentir. À la dernière zone, un nouveau danger surgit. Comme dans Subway Surfers, le contrôleur et son chien sont lâchés sur les rails du tramway. Tous ceux qui esquivent un train célèbrent avec une danse. Le chien adore ça. Il les rattrape un par un. Il ne reste que Mathéo. Il saute par-dessus un wagon, glisse sous un autre, et franchit la porte de la mairie sans le moindre déhanchement. Victoire Royale. La foule hurle : « Danse ! Danse ! Danse ! » Mathéo les regarde, hausse les épaules, et met les mains dans ses poches. Alors, pour la première fois de l'histoire, c'est toute la ville qui danse pour lui. Mathéo file vers la boulangerie. Elle est toujours fermée."""
+EXEMPLE_HISTOIRE = """Gare centrale, 6 heures du matin : un panneau géant affiche « 0 / 300 ». Personne ne sait ce qu'il compte. Le chef de gare, lui, a déjà bu sept cafés. Mathéo vient d'être engagé comme aiguilleur, avec une seule mission : garer 300 wagons avant minuit, sinon la gare ferme pour toujours. Premier problème : les wagons tombent du ciel, comme dans Tetris, par blocs de formes bizarres. Un wagon en L, un wagon en T, un wagon qui ressemble à un point d'interrogation. Mathéo les empile comme il peut. À 9 heures, le panneau affiche « 61 / 300 ». Mais dès qu'une rangée est complète, elle disparaît avec toutes les valises dedans, et le compteur recule : « 48 / 300 ». Le chef de gare pleure dans sa tasse. Deuxième problème : à la tombée de la nuit, comme dans Minecraft, deux cent douze zombies sortent des tunnels et marchent droit vers les quais. Mathéo ne s'énerve pas. Il pose des blocs de pierre, un par un, jusqu'à boucher les tunnels. Les zombies cognent contre le mur toute la soirée. Troisième problème : il reste dix minutes. Alors Mathéo fait ce qu'aucun joueur n'ose faire : il laisse un trou dans chaque rangée. Rien ne disparaît, plus rien ne recule, et le compteur grimpe. À minuit pile, le panneau affiche « 300 / 300 ». Les zombies applaudissent sans comprendre. Le panneau clignote, et le chef de gare en est à son huitième café."""
+
+# Formats d'histoire : on en tire un au hasard à chaque fois (la structure change, jamais la recette copiée).
+FORMATS = {
+    "ville_regle": "Dans une ville, tout le monde pratique une habitude absurde inspirée d'un jeu vidéo, sauf Mathéo, qui n'a jamais fait cette chose. C'est justement parce qu'il ne l'a jamais faite qu'il s'en sort mieux que tout le monde à la fin. La chute découle logiquement de l'habitude. « regle » : une seule phrase, exactement de la forme : Dans cette ville, tout le monde [action], sauf Mathéo, qui n'a jamais [action].",
+    "mission_compteur": "Mathéo accepte une mission absurde avec un objectif chiffré (par exemple « 0 / 300 ») affiché sur un panneau ou un écran. Chaque événement est un palier plus dur, avec un nouveau chiffre précis (le compteur monte, recule ou s'emballe). Mathéo gagne en retournant une règle du jeu à son avantage. « regle » : une phrase qui annonce la mission et ce qu'on risque.",
+    "loi_absurde": "Une autorité (maire, directeur, arbitre) annonce une loi absurde du jour. Chaque événement montre une conséquence de plus en plus énorme, avec des chiffres. Mathéo applique la loi au pied de la lettre en utilisant une mécanique de jeu, et la loi se retourne contre l'autorité. « regle » : la phrase qui annonce la loi.",
+    "trois_essais": "Mathéo tente trois fois la même action du quotidien, avec un compteur par essai (essai 1, 2, 3) : chaque tentative dérape plus que la précédente en utilisant une mécanique de jeu différente. Au troisième essai, il change de méthode et réussit. « regle » : une phrase qui dit ce que Mathéo veut réussir et pourquoi.",
+}
+LIEUX = ["une gare", "une piscine municipale", "un supermarché", "une école", "un cinéma", "un aéroport", "une bibliothèque",
+         "un stade", "un hôtel", "une pizzeria", "un zoo", "une mairie", "un parc d'attractions", "un garage", "un musée", "une plage"]
+OBJETS = ["un panneau lumineux", "une horloge cassée", "un ascenseur", "une machine à café", "un mégaphone", "un chariot",
+          "une porte tournante", "un distributeur de billets", "un ballon géant", "un tapis roulant", "une sirène", "un canapé"]
 
 PROMPT_PLAN = """Tu es le scénariste de CURIOS, une chaîne TikTok française d'histoires loufoques.
 Tu prépares le PLAN d'une histoire. Tu n'écris pas l'histoire.
 
-Principe : dans une ville, tout le monde pratique une habitude absurde inspirée d'un jeu vidéo, sauf Mathéo, qui n'a jamais fait cette chose. Et c'est justement parce que Mathéo ne l'a jamais faite qu'il s'en sort mieux que tout le monde à la fin. La chute doit donc découler logiquement de l'habitude.
+Format de l'histoire du jour : {{FORMAT}}
+Imposé pour varier : le lieu principal est {{LIEU}} et un objet récurrent est {{OBJET}} (sans vérité imposée : invente le reste). Chaque histoire doit surprendre : pas de schéma déjà utilisé.
+Histoires déjà faites (n'en reprends ni le lieu, ni le gag, ni la chute) :
+{{DEJA}}
 
 Jeux imposés pour cette histoire, avec leurs vraies mécaniques (n'en invente aucune autre) :
 {{JEUX}}
 
 Règles du plan :
-- « regle » : une seule phrase, exactement de la forme : Dans cette ville, tout le monde [action], sauf Mathéo, qui n'a jamais [action]. Les deux actions sont concrètes, précises et opposées. Pas de verbe vague comme « comprendre ».
-- « accroche » : 1 ou 2 phrases courtes, drôles et précises, qui montrent la vie absurde de la ville SANS révéler la chute. Elle contient un objet ou un lieu précis (par exemple un canapé, une boulangerie) qui reviendra à la fin.
-- « evenements » : exactement 3 événements qui s'enchaînent (chacun est la conséquence du précédent), de plus en plus absurdes. Le premier montre l'habitude de la ville, le deuxième utilise une mécanique du premier jeu, le troisième une mécanique du second jeu.
-- « chute » : comment ce que Mathéo n'a jamais fait le sauve ou lui fait tout gagner.
+- « regle » : voir le format ci-dessus. Concrète et précise, sans verbe vague comme « comprendre ».
+- « accroche » : 1 ou 2 phrases courtes, drôles et précises, qui montrent la situation absurde SANS révéler la chute. Elle contient un objet ou un lieu précis (par exemple un canapé, une boulangerie) qui reviendra à la fin.
+- « evenements » : exactement 3 événements qui s'enchaînent (chacun est la conséquence du précédent), de plus en plus absurdes. Le premier installe la situation, le deuxième utilise une mécanique du premier jeu, le troisième une mécanique du second jeu.
+- « chute » : comment Mathéo s'en sort ou gagne, de façon logique et surprenante.
 - « phrase_finale » : une dernière phrase courte et drôle qui reprend le même objet ou le même lieu que l'accroche, pour boucler l'histoire.
 - Les mécaniques des jeux sont utilisées telles qu'elles sont décrites dans la liste, sans les déformer.
 - Rien d'inutile : chaque élément du plan doit servir la chute.
 - Chaque événement est UNE scène qu'on peut filmer : un lieu précis, une action visible, un chiffre exagéré (ex. « 173 habitants », « 4 minutes »). Un événement n'utilise qu'un seul jeu, jamais deux à la fois. Chaque événement va plus loin que le précédent.
 - Mathéo est un personnage inventé et sympathique : pas de moquerie méchante, pas de harcèlement ni de discrimination.
 
-Exemple de plan (ne réutilise ni ses idées ni ses blagues) :
+Exemple de plan, seulement pour la qualité attendue (précision, chiffres, logique, boucle finale) : ne réutilise ni ses idées, ni ses blagues, ni son format :
 {{EXEMPLE_PLAN}}
 
 Réponds uniquement avec un objet JSON de ce format :
@@ -85,7 +100,7 @@ Vérifie :
 1. Les 3 événements du plan sont tous racontés, dans l'ordre.
 2. Aucune contradiction (lieu, objet, temps, personnage ; ce qui est détruit reste détruit).
 3. Aucun élément ajouté qui ne sert à rien ou ne resservira pas.
-4. La chute découle logiquement de ce que Mathéo n'a jamais fait.
+4. La chute découle logiquement de la situation.
 5. Les mécaniques de jeu citées sont réelles et bien utilisées : {{JEUX}}.
 6. Le français est correct, sans mot inventé ni phrase absurde sans raison.
 Réponds uniquement avec ce JSON : {"ok": true ou false, "problemes": ["problème précis 1", "..."]}"""
@@ -209,13 +224,29 @@ jeux = random.sample(list(JEUX), 2)
 jeux_txt = "\n".join(f"- {j} : {JEUX[j]}" for j in jeux)
 print("Jeux du jour :", jeux)
 
+import glob as _glob
+deja = []
+for _f in sorted(_glob.glob("data/sujet_*.json"))[-12:]:
+    try:
+        _o = json.load(open(_f, encoding="utf-8"))
+        deja.append(f"- {_o.get('titre', '')} : {str(_o.get('plan', {}).get('accroche', ''))[:110]}")
+    except Exception:
+        pass
+nom_format = random.choice(list(FORMATS))
+lieu, objet = random.choice(LIEUX), random.choice(OBJETS)
+print("Format :", nom_format, "| lieu :", lieu, "| objet :", objet)
+
 plan = None
 for tentative in range(ESSAIS):
     try:
-        p = extraire_json(generer(remplir(PROMPT_PLAN, JEUX=jeux_txt, EXEMPLE_PLAN=EXEMPLE_PLAN), 1.0))
+        p = extraire_json(generer(remplir(PROMPT_PLAN, JEUX=jeux_txt, EXEMPLE_PLAN=EXEMPLE_PLAN, FORMAT=FORMATS[nom_format],
+                                          LIEU=lieu, OBJET=objet, DEJA="\n".join(deja) or "(aucune)"), 1.0))
         regle = norm(p["regle"])
-        if not regle.startswith("Dans cette ville, tout le monde ") or ", sauf Mathéo, qui n'a jamais " not in regle:
-            raise ValueError("la règle n'a pas la bonne forme : " + regle[:120])
+        if nom_format == "ville_regle":
+            if not regle.startswith("Dans cette ville, tout le monde ") or ", sauf Mathéo, qui n'a jamais " not in regle:
+                raise ValueError("la règle n'a pas la bonne forme : " + regle[:120])
+        elif "Mathéo" not in regle or len(regle.split()) < 8:
+            raise ValueError("la règle doit annoncer la situation de Mathéo : " + regle[:120])
         if len(p["evenements"]) != 3:
             raise ValueError("il faut exactement 3 événements")
         for cle in ("titre", "accroche", "chute", "phrase_finale"):
@@ -275,10 +306,12 @@ sujet = {
     "duree_estimee_sec": round(mots / 170 * 60),
     "problemes": problemes,
     "plan": plan,
+    "format": nom_format,
 }
 chemin = f"data/sujet_{date}.json"
 with open(chemin, "w", encoding="utf-8") as f:
     json.dump(sujet, f, ensure_ascii=False, indent=2)
 print("Sujet écrit :", chemin, "| statut :", sujet["statut"])
 
-    
+
+            
