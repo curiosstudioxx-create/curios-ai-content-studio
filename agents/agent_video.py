@@ -29,6 +29,7 @@ DERNIER = [0.0]      # heure de la derniere requete
 FROID = [0.0]        # pas de requete avant cette heure (apres un "trop de requetes")
 LIMITES = [0]        # nombre de "trop de requetes" d'affilee
 REFDIR = pathlib.Path("assets/matheo_ref")   # images de reference de Matheo (depot)
+REF_MODE = (os.environ.get("REF_MATHEO") or "non").strip().lower()   # "non" (defaut, prouve) ou "toujours"
 REF = []             # [JPEG de Matheo] une fois charge ; [] s'il n'y a pas d'image
 IMGS = {}            # images deja extraites : numero de clip -> 4 JPEG (en memoire)
 
@@ -130,7 +131,7 @@ def decouper(histoire, n):
 # ---------- clips ----------
 def prompt(i, n, titre, scene, mode):
     base = (f"Vertical 9:16 animation in a Minecraft-like voxel 3D world, colorful and funny. {STYLE} "
-            f"Main character {MATHEO} He must look EXACTLY the same in every shot. "
+            f"Main character {MATHEO} He must look EXACTLY the same in every shot and be easy to spot: all other characters wear clearly different colors, never black and red, never a teal t-shirt with blue trousers. "
             "Visual storytelling only: no talking avatar, no lip sync, no dialogue, no readable text, "
             "no captions, no subtitles, no watermark. Dynamic camera, lively environment. "
             "Never hold a still image: everything moves from the first frame to the last. ")
@@ -142,8 +143,8 @@ def prompt(i, n, titre, scene, mode):
         elif REF:
             tete = "<Picture 1> is the character reference of Matheo: keep his exact look. "
         else:
-            tete = ("<Picture 1>, <Picture 2> and <Picture 3> are consecutive frames from the end of the previous "
-                    "clip; <Picture 3> is the latest. ")
+            tete = ("<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> are consecutive frames from the end of the "
+                    "previous clip; <Picture 4> is the latest. ")
         if i > 1:
             tete += ("Continue the story from there: the first shot starts where the previous clip ended, "
                      "but the action and the camera are already moving, never a still frame. "
@@ -172,13 +173,13 @@ def voies(p):
     return ["data", "url"] + (["texte"] if SECOURS_TEXTE else [])
 
 
-def extraire_images(clip):
-    """Les 3 dernieres images reelles du clip, en JPEG leger (la derniere = la plus recente)."""
+def extraire_images(clip, n=4):
+    """Les n dernieres images reelles du clip, en JPEG leger (la derniere = la plus recente)."""
     d = float(subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1",
          str(clip)], capture_output=True, text=True, check=True).stdout.strip())
     out = []
-    for off in (0.80, 0.45, 0.15):
+    for off in ((0.90, 0.65, 0.40, 0.15) if n == 4 else (0.80, 0.45, 0.15)):
         b = subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-ss", str(max(0.02, d - off)), "-i", str(clip), "-frames:v", "1",
              "-vf", "scale=288:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "5", "pipe:1"],
@@ -191,6 +192,9 @@ def extraire_images(clip):
 
 def charger_ref():
     """Image de reference de Matheo (JPEG 512 px). Vide si le dossier assets/matheo_ref n'a pas d'image."""
+    if REF_MODE != "toujours":
+        print("Image de Matheo non utilisee (REF_MATHEO=non) : description texte + 4 dernieres images du clip.")
+        return
     fichiers = sorted(REFDIR.glob("*.png")) + sorted(REFDIR.glob("*.jpg"))
     if not fichiers:
         print("Pas d'image de Matheo dans assets/matheo_ref : clips sans reference de personnage.")
@@ -253,7 +257,7 @@ def envoyer(s, j, n, titre, scene):
     images = None
     if voie != "texte":
         try:
-            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], REF + (extraire_images(chemin(p)) if p else []))
+            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], REF + (extraire_images(chemin(p), 3 if REF else 4) if p else []))
         except Exception as e:
             raise Fatal(f"Impossible de preparer les images du clip {j['i']} : {str(e)[:150]}")
         if voie == "data":
@@ -486,4 +490,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
     
