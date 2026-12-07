@@ -9,11 +9,12 @@ import urllib.error, urllib.request, wave
 
 OUT = pathlib.Path("output")
 VOIX = pathlib.Path("voix")
-NOM = "fr_FR-siwis-medium"
-BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/"
+_V = (os.environ.get("VOIX_NOM") or "tom").strip().lower()          # voix d'homme par defaut ; "siwis" = ancienne voix de femme
+NOM = f"fr_FR-{_V}-medium"
+BASE = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/{_V}/medium/"
 RATE = 22050
 MIN_FINAL = 61.0
-GRAVE = 0.92          # voix plus grave : 1.0 = inchangee
+GRAVE = float(os.environ.get("VOIX_GRAVE") or (1.0 if _V == "tom" else 0.92))   # 1.0 = voix inchangee
 ZOOM = 0.06           # zoom lent, un clip sur deux dans chaque sens (continu aux raccords) ; 0 = pas de zoom
 PAUSES = {".": 0.40, "!": 0.32, "?": 0.45, "…": 0.55, ":": 0.22, ";": 0.20, ",": 0.12}
 CLE = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -255,6 +256,12 @@ def sfx(nom):
         n = int(RATE * 0.5)
         return [int(5500 * math.exp(-6 * i / RATE) * (math.sin(2 * math.pi * 1320 * i / RATE) +
                                                       0.5 * math.sin(2 * math.pi * 1980 * i / RATE))) for i in range(n)]
+    if nom == "boum":                                    # impact grave
+        n = int(RATE * 0.3)
+        return [int(12000 * math.exp(-14 * i / RATE) * math.sin(2 * math.pi * (95 - 40 * i / n) * i / RATE)) for i in range(n)]
+    if nom == "pop":                                     # petite bulle courte
+        n = int(RATE * 0.12)
+        return [int(9000 * math.exp(-30 * i / RATE) * math.sin(2 * math.pi * (500 + 1500 * i / n) * i / RATE)) for i in range(n)]
     n, lp, out = int(RATE * 0.35), 0.0, []              # whoosh : bruit filtre qui monte
     rnd = random.Random(7)
     for i in range(n):
@@ -513,8 +520,8 @@ def main(synthese=synth, appel=gemini):
         effets = [(bornes[s][0] + 0.2, "ding") for s, e in enumerate(etiq) if e]
         dernier = -9.0
         for c in coupes:
-            if c - dernier >= 2.5 and len([1 for _, n in effets if n == "whoosh"]) < 12:
-                effets.append((max(0.0, c - 0.08), "whoosh"))
+            if c - dernier >= 2.0 and len(effets) < 30:        # un bruitage environ toutes les 3 a 4 s, comme les videos de reference
+                effets.append((max(0.0, c - 0.08), ("whoosh", "pop", "boum")[len(effets) % 3]))
                 dernier = c
         construire(res, liste, wavs, final_dur, effets, tmp)
         ecrire_srt(res, liste, OUT / "sous-titres.srt")
@@ -545,7 +552,7 @@ def main(synthese=synth, appel=gemini):
         raise RuntimeError(f"Video finale trop courte : {d:.1f}s")
     rapport = {"version": 2, "duree_video": round(dv, 2), "duree_finale": round(d, 2), "phrases": len(liste),
                "phrases_reperees_sur_la_video": len(ancres), "changements_de_plan": len(coupes),
-               "effets": {"ding": sum(1 for _, n in effets if n == "ding"), "whoosh": sum(1 for _, n in effets if n == "whoosh"),
+               "effets": {"ding": sum(1 for _, n in effets if n == "ding"), "whoosh": sum(1 for _, n in effets if n == "whoosh"), "pop": sum(1 for _, n in effets if n == "pop"), "boum": sum(1 for _, n in effets if n == "boum"),
                           "zoom": ZOOM}, "cycles": essais, "retenu": essais.index(min(essais, key=lambda e: e["score"])),
                "problemes_restants": pb, "similitude_voix": sim_ok,
                "timeline": [{"k": r["k"], "texte": liste[r["k"]]["texte"], "debut": round(r["debut"], 2),
@@ -561,4 +568,4 @@ def main(synthese=synth, appel=gemini):
 
 if __name__ == "__main__":
     main()
-    
+
