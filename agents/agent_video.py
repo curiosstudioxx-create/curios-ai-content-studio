@@ -129,6 +129,13 @@ def decouper(histoire, n):
 
 
 # ---------- clips ----------
+def simplifier(titre, scene):
+    """Niveau 1+ : titre seul (sans la longue description du decor) et debut de la scene."""
+    t = titre.split(". Character and style:")[0]
+    sc = scene if len(scene) <= 260 else scene[:260].rsplit(" ", 1)[0] + "."
+    return t, sc
+
+
 def prompt(i, n, titre, scene, mode):
     base = (f"Vertical 9:16 animation in a Minecraft-like voxel 3D world, colorful and funny. {STYLE} "
             f"Main character {MATHEO} He must look EXACTLY the same in every shot and be easy to spot: all other characters wear clearly different colors, never black and red, never a teal t-shirt with blue trousers. "
@@ -167,7 +174,19 @@ def chemin(j):
     return WORK / "clips" / f"clip_{j['i']:02d}.mp4"
 
 
-def voies(p):
+def durcir(j, raison):
+    """Un clip bloque ? On ne s'arrete jamais : prompt plus simple (niveau 1), puis sans images (niveau 2),
+    avec une pause de plus en plus longue (10 min maximum), jusqu'a la fin du temps imparti."""
+    j["niveau"] = min(3, j.get("niveau", 0) + 1)
+    j.update(essais=0, err=0, vid="", n_voie=0, voie=None, urls=None, next=time.time() + min(600, 120 * j["niveau"]))
+    print(f"Clip {j['i']} : {raison[:200]} -> je corrige (niveau {j['niveau']} : "
+          f"{'prompt simplifie' if j['niveau'] == 1 else 'prompt simplifie sans images'}) et je relance dans "
+          f"{min(600, 120 * j['niveau']) // 60} min.")
+
+
+def voies(p, niveau=0):
+    if niveau >= 2:
+        return ["texte"]
     if not p:
         return ["data", "texte"] if REF else ["texte"]
     return ["data", "url"] + (["texte"] if SECOURS_TEXTE else [])
@@ -239,17 +258,17 @@ def envoyer(s, j, n, titre, scene):
     p = jobs[j["i"] - 2] if j["i"] > 1 else None
     if p and not p["ok"]:
         return                                            # on attend que le clip d'avant soit fini
-    ordre = voies(p)
+    ordre = voies(p, j.get("niveau", 0))
     if j.get("voie") not in ordre:                        # premiere tentative pour ce clip
         dep = s.get("voie_depart")
         j.update(voie=dep if (p and dep in ordre) else ordre[0], n_voie=0, urls=None)
     if j.pop("saut", False):                              # images refusees (erreur, pas file pleine) : voie suivante
         k = ordre.index(j["voie"]) + 1
         if k >= len(ordre):
-            raise Fatal(f"Agnes refuse les images du clip {j['i']} (voies essayees : {', '.join(ordre)}). "
-                        f"Dernier message d'Agnes : {j.get('dernier', '?')}. "
-                        f"Relance avec secours_texte = oui si tu acceptes un clip sans images. "
-                        f"Le clip {j['i'] - 1} est conserve.")
+            j["niveau"] = 1                                   # durcir() passera au niveau 2 : clip sans images
+            durcir(j, f"Agnes refuse les images (voies {', '.join(ordre)}) : {j.get('dernier', '?')}")
+            sauver(s)
+            return
         print(f"Clip {j['i']} : voie '{j['voie']}' refusee -> voie '{ordre[k]}'.")
         j.update(voie=ordre[k], n_voie=0, urls=None)
         sauver(s)
@@ -259,7 +278,10 @@ def envoyer(s, j, n, titre, scene):
         try:
             imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], REF + (extraire_images(chemin(p), 3 if REF else 4) if p else []))
         except Exception as e:
-            raise Fatal(f"Impossible de preparer les images du clip {j['i']} : {str(e)[:150]}")
+            j["niveau"] = 1
+            durcir(j, f"images impossibles a preparer ({str(e)[:100]})")
+            sauver(s)
+            return
         if voie == "data":
             images = ["data:image/jpeg;base64," + base64.b64encode(b).decode("ascii") for b in imgs]
         else:
@@ -273,7 +295,7 @@ def envoyer(s, j, n, titre, scene):
                     return
             images = j["urls"]
     mode = "reference" if images else "text"
-    payload = {"model": MODEL, "prompt": prompt(j["i"], n, titre, scene, mode), "mode": mode,
+    payload = {"model": MODEL, "prompt": prompt(j["i"], n, *(simplifier(titre, scene) if j.get("niveau") else (titre, scene)), mode), "mode": mode,
                "seconds": str(CLIP_S), "size": "720P", "aspect_ratio": "9:16", "n": 1}
     if images:
         payload["images"] = images
@@ -306,7 +328,8 @@ def envoyer(s, j, n, titre, scene):
     elif code in RETRY:
         j["err"] = j.get("err", 0) + 1
         if j["err"] > 8:
-            raise Fatal(f"Erreur Agnes repetee (HTTP {code}) sur le clip {j['i']} : {texte[:200]}")
+            durcir(j, f"erreur Agnes repetee (HTTP {code}) : {texte[:100]}")
+            return
         j["next"] = now + min(300, 30 * j["err"])
     elif code in (400, 422) and images:
         print(f"Clip {j['i']} : images refusees en voie '{voie}' (HTTP {code}) : {texte[:200]}")
@@ -314,7 +337,7 @@ def envoyer(s, j, n, titre, scene):
     elif code in (401, 403):
         raise Fatal(f"Agnes refuse la cle (HTTP {code}) : j'arrete tout. {texte[:200]}")
     else:
-        raise Fatal(f"Agnes refuse le clip {j['i']} (HTTP {code}) : {texte[:300]}")
+        durcir(j, f"Agnes refuse le clip (HTTP {code}) : {texte[:150]}")
 
 
 def suivre(s, j):
@@ -345,9 +368,9 @@ def suivre(s, j):
     elif st == "failed" or code == 404:
         j["essais"] = j.get("essais", 0) + 1
         j.update(vid="", next=now + 30, n_voie=0)
-        print(f"Clip {j['i']} echoue cote Agnes (essai {j['essais']}/3).")
+        print(f"Clip {j['i']} echoue cote Agnes (essai {j['essais']}/3) : {clean(json.dumps(r, ensure_ascii=False))[:200]}")
         if j["essais"] >= 3:
-            j["mort"] = True
+            durcir(j, "3 echecs chez Agnes")
         sauver(s)
 
 
