@@ -15,14 +15,14 @@ STYLE = ("Blocky voxel 3D world between Minecraft and Roblox: chunky toy-like bl
 
 PROMPT = """Tu es le Director d'une chaine de videos courtes humoristiques (monde 3D en blocs style Minecraft, colore, absurde).
 Histoire "{titre}" decoupee en {n} scenes de 8 secondes. Pour chaque scene tu recois la narration.
-Le heros Matheo (deja decrit, ne le redecris pas) apparait dans presque tous les plans.
+Le heros Matheo (deja decrit, ne le redecris pas) apparait dans presque tous les plans. La narration est racontee a la premiere personne : le "je" de la narration est Matheo, montre a l'ecran ; ses voisins, sa grand-mere ou son chat sont des personnages secondaires recurrents.
 
 Ecris en ANGLAIS (sauf "etiquette") :
 - "decor" : 60 a 100 mots tres concrets : le lieu principal (architecture en blocs, materiaux, couleurs), l'heure et la lumiere, 3 ou 4 accessoires recurrents (objet de l'accroche inclus) et les personnages secondaires recurrents, chacun avec une apparence precise et FIXE (couleurs, formes en blocs). Ces details servent a garder le meme univers dans tous les clips.
 - "scenes" : une liste de {n} objets, un par scene :
-  - "plans" : EXACTEMENT 3 plans tres courts (8 a 30 mots chacun) qui illustrent la narration de la scene. Ca doit etre un montage rapide : changer d'angle a chaque plan (gros plan, plan large, contre-plongee, vue de dessus...). Chaque plan montre une ACTION qui bouge des la premiere image (jamais une pose figee).
+  - "plans" : EXACTEMENT 3 plans tres courts (8 a 30 mots chacun) qui illustrent la narration de la scene. Les 3 plans sont 3 moments successifs d'UNE SEULE prise continue (la camera glisse, tourne ou suit l'action sans aucune coupure). Chaque plan montre une ACTION qui bouge des la premiere image (jamais une pose figee).
   - "etiquette" : en FRANCAIS, 1 a 3 mots ou un compteur a afficher en gros a l'ecran, repris de la narration (ex. "SOIR 1", "173 / 200", "MAIRIE", "-120 EUR"). Mets-en dans 3 a 5 scenes seulement, "" pour les autres.
-Regles : pas de texte ecrit dans les plans, pas de dialogue, pas de sous-titres. Ne montre JAMAIS de personnage, creature, logo ou marque protege : remplace-les par des equivalents generiques inventes. Garde les memes lieux et personnages d'une scene a l'autre.
+Regles : pas de texte ecrit dans les plans, pas de dialogue, pas de sous-titres. Ne montre JAMAIS de personnage, creature, logo ou marque protege : remplace-les par des equivalents generiques inventes. Garde les memes lieux et personnages d'une scene a l'autre. Les personnages secondaires ont des vetements de couleurs vives differentes de Matheo (jamais noir et rouge, jamais t-shirt turquoise avec pantalon bleu) pour qu'on le reconnaisse toujours.
 
 Scenes :
 {scenes}
@@ -92,6 +92,8 @@ def valider(rep, n):
 
 def formater(plans):
     """Texte envoye a la video : montage rapide, plans courts, mouvement des la 1re image."""
+    if os.environ.get("PLANS_RAPIDES", "non").strip().lower() != "oui":   # defaut : une seule prise continue (plus stable)
+        return "One continuous shot with a smooth moving camera, motion from the very first frame. " + " Then ".join(p.rstrip(".") + "." for p in plans)
     duree = 8 / len(plans)
     liste = " Hard cut. ".join(f"Shot {k} (about {duree:.1f} s): {p.rstrip('.')}." for k, p in enumerate(plans, 1))
     return f"Fast-paced edit with {len(plans)} quick shots, motion from the very first frame. {liste}"
@@ -104,7 +106,7 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
     cache = pathlib.Path(cache)
     if cache.exists():
         c = json.loads(cache.read_text(encoding="utf-8"))
-        if c.get("v") == 2 and c.get("scenario") == scenario and c.get("n") == n:
+        if c.get("v") == 3 and c.get("scenario") == scenario and c.get("n") == n:
             return c
     if not CLE and appel is appeler:
         print("Director : GEMINI_API_KEY absente, decoupage simple.")
@@ -116,7 +118,7 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
     for essai in range(3):
         res = valider(appel(PROMPT.format(titre=titre, n=n, scenes=liste)), n)
         if res:
-            sb = {"v": 2, "scenario": scenario, "n": n, "bible": f"{MATHEO} Setting: {res[0]} {STYLE}",
+            sb = {"v": 3, "scenario": scenario, "n": n, "bible": f"{MATHEO} Setting: {res[0]} {STYLE}",
                   "scenes": [{"narration": t, "visuel": formater(s["plans"]), "etiquette": s["etiquette"]}
                              for t, s in zip(narr, res[1])]}
             cache.parent.mkdir(exist_ok=True)
@@ -124,4 +126,5 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
             return sb
         print(f"Director : reponse invalide, nouvel essai ({essai + 1}/3).")
     return None
+
           
