@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-07_0558-001",
+  "statut": "valide",
+  "titre": "L'horloge du silence",
+  "jeux": [
+    "Candy Crush Saga",
+    "RollerCoaster Tycoon"
+  ],
+  "jeux_a_verifier": [
+    "Candy Crush Saga",
+    "RollerCoaster Tycoon"
+  ],
+  "histoire": "Au milieu de la grande bibliothèque municipale, Mathéo fixe une horloge cassée dont les aiguilles tournent à l'envers. Autour de lui, 127 lecteurs en pyjama dorment debout contre les étagères de romans policiers. Mathéo tente trois fois de remettre à l'heure l'horloge cassée de la bibliothèque pour réveiller les lecteurs avant la fermeture définitive. Comme dans un jeu de puzzle de bonbons, Mathéo aligne trois engrenages identiques de l'horloge pour créer un bonbon spécial rayé qui fait exploser toute la rangée de dictionnaires. Mais le compteur de coups tombe à zéro sans bouger les aiguilles, ce qui laisse Mathéo très perplexe devant les débris de mots. Comme dans un jeu de puzzle de bonbons, Mathéo utilise un booster de marteau en gélatine pour détruire les blocs de gelée qui coincent le balancier. Cela déclenche une invasion de 42 visiteurs furieux dont il doit gérer le bonheur et les besoins urgents avec un parc d'attractions miniature. Comme dans un jeu de gestion de parc d'attractions, Mathéo oublie les bonbons et construit case par case des montagnes russes personnalisées directement sur le cadran de l'horloge. Il espère bien faire crier les 42 visiteurs et relancer le mécanisme avant la catastrophe. En faisant passer le wagon de ses montagnes russes sur les aiguilles à toute vitesse, Mathéo les fait pivoter dans le bon sens et réveille tous les lecteurs. L'horloge cassée affiche enfin l'heure exacte et l'un des lecteurs retourne se coucher contre les étagères de romans policiers.",
+  "mots": 245,
+  "duree_estimee_sec": 86,
+  "problemes": [],
+  "plan": {
+    "titre": "L'horloge du silence",
+    "accroche": "Au milieu de la grande bibliothèque municipale, Mathéo fixe une horloge cassée dont les aiguilles tournent à l'envers. Autour de lui, 127 lecteurs en pyjama dorment debout contre les étagères de romans policiers.",
+    "regle": "Mathéo tente trois fois de remettre à l'heure l'horloge cassée de la bibliothèque pour réveiller les lecteurs avant la fermeture définitive.",
+    "evenements": [
+      "Mathéo tente un premier essai : il aligne trois engrenages identiques de l'horloge pour créer un bonbon spécial rayé qui fait exploser toute la rangée de dictionnaires, mais le compteur de coups tombe à zéro sans bouger les aiguilles.",
+      "Mathéo tente un deuxième essai : il utilise un booster de marteau en gelatine pour détruire les blocs de gelée qui coincent le balancier, ce qui déclenche une invasion de visiteurs furieux dont il doit gérer le bonheur et les besoins urgents avec un parc d'attractions miniature.",
+      "Mathéo tente un troisième essai : il oublie les bonbons et construit case par case des montagnes russes personnalisées directement sur le cadran de l'horloge pour faire crier les visiteurs et relancer le mécanisme."
+    ],
+    "chute": "En faisant passer le wagon de ses montagnes russes sur les aiguilles à toute vitesse, Mathéo les fait pivoter dans le bon sens et réveille tous les lecteurs.",
+    "phrase_finale": "L'horloge cassée affiche enfin l'heure exacte et l'un des lecteurs retourne se coucher contre les étagères de romans policiers."
+  },
+  "format": "trois_essais",
+  "histoire_originale": "Au milieu de la grande bibliothèque municipale, Mathéo fixe une horloge cassée dont les aiguilles tournent à l'envers. Autour de lui, 127 lecteurs en pyjama dorment debout contre les étagères de romans policiers. Mathéo tente trois fois de remettre à l'heure l'horloge cassée de la bibliothèque pour réveiller les lecteurs avant la fermeture définitive. Comme dans Candy Crush Saga, Mathéo aligne trois engrenages identiques de l'horloge pour créer un bonbon spécial rayé qui fait exploser toute la rangée de dictionnaires. Mais le compteur de coups tombe à zéro sans bouger les aiguilles, ce qui laisse Mathéo très perplexe devant les débris de mots. Comme dans Candy Crush Saga, Mathéo utilise un booster de marteau en gelatine pour détruire les blocs de gelée qui coincent le balancier. Cela déclenche une invasion de 42 visiteurs furieux dont il doit gérer le bonheur et les besoins urgents avec un parc d'attractions miniature. Comme dans RollerCoaster Tycoon, Mathéo oublie les bonbons et construit case par case des montagnes russes personnalisées directement sur le cadran de l'horloge. Il espère bien faire crier les 42 visiteurs et relancer le mécanisme avant la catastrophe. En faisant passer le wagon de ses montagnes russes sur les aiguilles à toute vitesse, Mathéo les fait pivoter dans le bon sens et réveille tous les lecteurs. L'horloge cassée affiche enfin l'heure exacte et l'un des lecteurs retourne se coucher contre les étagères de romans policiers.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": [
+      "Candy Crush Saga",
+      "RollerCoaster Tycoon"
+    ]
+  }
+}
