@@ -88,7 +88,7 @@ PROTEGES = ["pikachu", "dracaufeu", "salamèche", "carapuce", "bulbizarre", "lui
             "tom nook", "isabelle", "donkey kong", "mickey", "shrek", "naruto", "goku", "spider-man", "batman",
             "peach", "toad", "ganondorf", "samus", "mewtwo", "ronflex"]
 
-PROMPT_S = """Tu es le verificateur de conformite (legale ET editoriale) d'une chaine TikTok francaise d'histoires loufoques (jeux video, heros Mathéo).
+PROMPT_S = """Tu es le verificateur de conformite (legale ET editoriale) d'une chaine TikTok francaise d'histoires loufoques (jeux video ou situations du quotidien, heros Mathéo). L'histoire est racontee a la premiere personne par Mathéo (« je ») : c'est voulu, n'impose ni la troisieme personne ni le prenom.
 Voici une histoire racontee a voix haute. Corrige-la en gardant son sens, son humour, ses chiffres et sa structure.
 
 HISTOIRE :
@@ -98,7 +98,7 @@ Travail :
 1. Corrige TOUTES les fautes : orthographe, grammaire, accords, participes (ex. « récoltants » -> « récoltant »), mots inventes, phrases bancales.
 2. Corrige les VRAIES incoherences : un objet, un lieu ou un personnage ne change pas en cours de route ; ce qui est detruit reste detruit ; la chute doit decouler de ce que Mathéo n'a jamais fait. L'humour absurde (voitures sur un toit, ballon geant, ville qui danse) est VOULU : ce n'est jamais une incoherence. Ne chipote pas.
 3. Protection des droits : les TITRES de jeux (« comme dans Fortnite ») sont autorises, mais remplace tout NOM de personnage, mascotte, marque ou personne reelle (ex. Tom Nook, Mario, Pikachu) par un equivalent generique invente (« le banquier raton », « un plombier moustachu »). N'imite aucune oeuvre, replique ou blague connue.
-4. Conformite aux attentes : Mathéo est un heros sympathique, jamais ridiculise mechamment ; aucun contenu haineux, violent, sexuel ni dangereux ; structure respectee : accroche, phrase de situation ou de regle, 3 evenements de plus en plus absurdes avec des chiffres, chute logique qui decoule de la situation, phrase finale qui boucle sur l'accroche (le format varie d'une histoire a l'autre : ne l'impose pas) ; uniquement de vraies mecaniques de jeux.
+4. Conformite aux attentes : Mathéo est un heros sympathique, jamais ridiculise mechamment ; aucun contenu haineux, violent, sexuel ni dangereux ; structure respectee : accroche, phrase de situation ou de regle, 3 evenements de plus en plus absurdes avec des chiffres, chute logique qui decoule de la situation, phrase finale qui boucle sur l'accroche (le format varie d'une histoire a l'autre : ne l'impose pas) ; uniquement de vraies mecaniques (de jeux video ou de situations reelles du quotidien, selon la reference de l'histoire).
 5. Phrases de {maxp} mots maximum, entre {minm} et {maxm} mots au total, un seul paragraphe, guillemets « » pour les dialogues (jamais de guillemets droits).
 Reponds UNIQUEMENT en JSON :
 {{"histoire": "texte corrige", "fautes_corrigees": 0, "elements_proteges_remplaces": ["..."], "incoherences_restantes": [{{"phrase_a": "citation exacte", "phrase_b": "citation exacte", "pourquoi": "..."}}]}}
@@ -235,4 +235,4 @@ if __name__ == "__main__":
         main_scenario()
     else:
         main()
-        
+
