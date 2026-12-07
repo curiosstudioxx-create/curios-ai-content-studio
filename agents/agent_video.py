@@ -485,6 +485,10 @@ def main():
     # on garde tout ce qui existe deja (clips, identifiants Agnes en cours)
     s["jobs"] = [{**{"i": i, "vid": "", "ok": False, "mode": "", "next": 0}, **ancien.get(i, {})}
                  for i in range(1, n + 1)]
+    for j in s["jobs"]:                                   # clips declares "morts" par l'ancienne version : on les relance
+        if j.pop("mort", None):
+            j.update(essais=0, err=0, vid="", n_voie=0, voie=None, urls=None, next=0, niveau=max(1, j.get("niveau", 0)))
+            print(f"Clip {j['i']} : ancien echec repris, je relance avec un prompt simplifie.")
     sauver(s)
     print(f"Scenario : {s['scenario']} | {titre} | {n} clips de {CLIP_S}s dans l'ordre"
           + (" | secours texte ACTIF" if SECOURS_TEXTE else ""))
@@ -513,5 +517,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
     
