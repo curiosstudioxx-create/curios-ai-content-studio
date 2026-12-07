@@ -23,8 +23,11 @@ CLIP_S = 8
 MIN_CLIPS, MAX_CLIPS = 8, 12         # 8 x 8 s = 64 s minimum (> 1min01)
 DEADLINE = time.time() + float(os.environ.get("MAX_MINUTES", "335")) * 60
 RETRY = (408, 429, 500, 502, 503, 504, 520, 522, 524, 599)
+VOIE_IMAGES = (os.environ.get("VOIE_IMAGES") or "data").strip().lower()   # "data" (prouve) ou "url" en premier
 SECOURS_TEXTE = (os.environ.get("SECOURS_TEXTE") or "non").strip().lower() in ("oui", "1", "true")
 ECART = 3.35         # secondes entre 2 requetes = 18/min maximum (limite gratuite Agnes : 20/min)
+ECART_PLEINE = 6.0   # 10/min tant que la file Agnes est pleine : une place libre se prend aussi bien, et on evite les "trop de requetes"
+PLEINE_JUSQUA = [0.0]
 ECART_LENT = 4.0     # 15/min : rythme apres un rappel a l'ordre d'Agnes
 LENT_JUSQUA = [0.0]  # on reste lent jusqu'a cette heure
 PAUSE_SUIVI = 15     # secondes entre 2 verifications d'un meme clip
@@ -32,7 +35,7 @@ DERNIER = [0.0]      # heure de la derniere requete
 FROID = [0.0]        # pas de requete avant cette heure (apres un "trop de requetes")
 LIMITES = [0]        # nombre de "trop de requetes" d'affilee
 REFDIR = pathlib.Path("assets/matheo_ref")   # images de reference de Matheo (depot)
-REF_MODE = (os.environ.get("REF_MATHEO") or "non").strip().lower()   # "non" (defaut, prouve) ou "toujours"
+REF_MODE = (os.environ.get("REF_MATHEO") or "toujours").strip().lower()   # "toujours" (defaut : image de Matheo dans chaque clip) ou "non"
 REF = []             # [JPEG de Matheo] une fois charge ; [] s'il n'y a pas d'image
 IMGS = {}            # images deja extraites : numero de clip -> 4 JPEG (en memoire)
 
@@ -75,6 +78,8 @@ def appel_agnes(url, payload=None):
 
 def ecart_pour():
     """18/min en temps normal ; 15/min seulement apres un rappel a l'ordre d'Agnes."""
+    if time.time() < PLEINE_JUSQUA[0]:
+        return ECART_PLEINE
     return ECART_LENT if time.time() < LENT_JUSQUA[0] else ECART
 
 
@@ -147,11 +152,11 @@ def prompt(i, n, titre, scene, mode, k_images=4):
             "Never hold a still image: everything moves from the first frame to the last. ")
     if mode == "reference":
         if REF and i > 1:
-            tete = ("<Picture 1> is the character reference of Matheo: keep his exact look. "
+            tete = ("<Picture 1> is the character reference sheet of Matheo, the MAIN character only: use it solely to keep his face, hair and clothes identical. Ignore its white background, its T-pose and its layout, and never give his look to any other character. "
                     "<Picture 2>, <Picture 3> and <Picture 4> are consecutive frames from the end of the previous "
                     "clip; <Picture 4> is the latest. ")
         elif REF:
-            tete = "<Picture 1> is the character reference of Matheo: keep his exact look. "
+            tete = "<Picture 1> is the character reference sheet of Matheo, the MAIN character only: use it solely to keep his face, hair and clothes identical. Ignore its white background, its T-pose and its layout, and never give his look to any other character. "
         else:
             k = max(1, min(4, k_images))
             noms = ", ".join(f"<Picture {x}>" for x in range(1, k + 1))
@@ -198,7 +203,8 @@ def durcir(j, raison):
 def voies(p, niveau=0):
     if not p:
         return ["data", "texte"] if REF else ["texte"]
-    return ["data", "url"] + (["texte"] if SECOURS_TEXTE else [])
+    ordre = ["url", "data"] if VOIE_IMAGES == "url" else ["data", "url"]
+    return ordre + (["texte"] if SECOURS_TEXTE else [])
 
 
 def extraire_images(clip, n=4):
@@ -321,8 +327,9 @@ def envoyer(s, j, n, titre, scene):
         if voie != "texte":
             s["voie_depart"] = voie                       # les clips suivants commencent par la voie qui marche
         sauver(s)                                         # on retient tout de suite : pas de doublon possible
-        print(f"Clip {j['i']}/{n} tache creee chez Agnes (voie {voie}, {len(images or []) - len(REF) if images else 0} images, niveau {j.get('niveau', 0)}) "
-              f"a +{int(now - s['t0'])}s : pas encore generee, je verifie son statut.")
+        print(f"Clip {j['i']}/{n} : Agnes a pris la tache a +{int(now - s['t0']) // 60} min "
+              f"({len(images or [])} images par '{voie}'" + (f", niveau {j['niveau']}" if j.get("niveau") else "")
+              + ") ; la video n'est pas encore faite, je surveille.")
         return
     texte = clean(json.dumps(r, ensure_ascii=False))
     bas = texte.lower()
@@ -330,11 +337,12 @@ def envoyer(s, j, n, titre, scene):
     j["dernier"] = f"HTTP {code} {texte[:200]}"
     if j["n_voie"] == 1 or j["n_voie"] % 100 == 0:
         if "queue" in bas:
-            print(f"Clip {j['i']} : la file d'Agnes est pleine, je re-essaie (essai {j['n_voie']}).")
+            print(f"Clip {j['i']} : la file d'Agnes est pleine, le clip attend une place (essai {j['n_voie']}).")
         else:
             print(f"Clip {j['i']} refuse (voie {voie}, essai {j['n_voie']}) : HTTP {code} {texte[:300]}")
     if "queue" in bas or "feedplane" in bas or "capacity" in bas:
         compter(j, "pleine")
+        PLEINE_JUSQUA[0] = now + 90
         LIMITES[0] = 0                                    # Agnes sature : normal, on re-essaie
     elif code == 429:
         compter(j, "limite")
@@ -421,7 +429,10 @@ def suivre(s, j):
         return
     j["n404"] = 0
     if st != j.get("st"):                                 # on ecrit chaque changement de statut, avec la reponse brute
-        print(f"Clip {j['i']} : statut '{st or 'inconnu'}' (HTTP {code}) | reponse : {brut}")
+        avance = r.get("progress") if isinstance(r.get("progress"), (int, float)) else None
+        txt = {"pending": "en attente chez Agnes", "in_progress": "generation en cours"}.get(st, f"statut '{st or 'inconnu'}'")
+        print(f"Clip {j['i']} : {txt}" + (f" ({avance:.0f} %)" if avance is not None else "")
+              + ("" if st in ("pending", "in_progress", "completed") else f" | reponse brute : {brut}"))
         j.update(st=st, st_t=now)
     if (st in STATUTS_OK or (u and st not in STATUTS_KO and st not in STATUTS_ATTENTE)) and u:
         try:
@@ -439,7 +450,7 @@ def suivre(s, j):
             return
         j.update(ok=True, vid="", t_fini=int(now - s["t0"]), dl=0)
         sauver(s)
-        print(f"Clip {j['i']} PRET (telecharge et verifie : {detail}) a +{j['t_fini']}s.")
+        print(f"Clip {j['i']} PRET (telecharge et verifie : {detail}) a +{j['t_fini'] // 60} min.")
     elif st in STATUTS_OK:                                # "termine" mais sans lien video : anormal
         j["inconnus"] = j.get("inconnus", 0) + 1
         print(f"Clip {j['i']} : termine sans lien video ({j['inconnus']}/5) : {brut[:200]}")
@@ -484,13 +495,12 @@ def moteur(s, n, titre, scenes):
         sauver(s)
         if time.time() - dernier_log > 300:
             dernier_log = time.time()
-            print(f"[+{int(dernier_log - s['t0'])}s] prets {sum(j['ok'] for j in jobs)}/{n} | "
-                  + " | ".join(f"clip {j['i']}: statut '{j.get('st') or '-'}' (niveau {j.get('niveau', 0)})"
-                               for j in jobs if j["vid"])
-                  + f" | file pleine {sum(j.get('pleine', 0) for j in jobs)}, "
-                    f"erreurs temporaires {sum(j.get('temporaires', 0) for j in jobs)}, "
-                    f"echecs Agnes {sum(j.get('echecs_agnes', 0) for j in jobs)}, "
-                    f"images refusees {sum(j.get('img_refusees', 0) for j in jobs)}")
+            att = [j["i"] for j in jobs if not j["ok"] and not j["vid"]][:1]
+            etat = [f"clip {j['i']} {j.get('st') or 'envoye'}" for j in jobs if j["vid"]]
+            print(f"[+{int(dernier_log - s['t0']) // 60} min] {sum(j['ok'] for j in jobs)}/{n} clips prets | "
+                  + (" ; ".join(etat) if etat else (f"clip {att[0]} attend une place dans la file d'Agnes" if att else "rien en cours"))
+                  + f" | refus 'file pleine' {sum(j.get('pleine', 0) for j in jobs)} (normal), vraies erreurs : "
+                    f"{sum(j.get('temporaires', 0) + j.get('echecs_agnes', 0) + j.get('img_refusees', 0) for j in jobs)}")
         time.sleep(1)
     return "temps"
 
@@ -610,4 +620,3 @@ if __name__ == "__main__":
 
 
 
-    
