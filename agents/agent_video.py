@@ -1,5 +1,8 @@
 """Agent video CURIOS : genere les clips Agnes (9:16) DANS L'ORDRE, patient et reprenable.
 Le clip N n'est demande que quand le clip N-1 est fini ET telecharge ; il recoit ses 4 dernieres images.
+Les images de reference ne sont JAMAIS abandonnees (un clip sans images n'existe que pour le clip 1, ou avec SECOURS_TEXTE=oui).
+Un clip n'est "PRET" qu'une fois telecharge ET verifie (ffprobe). Aucun clip n'est jamais declare mort : on relance sans fin
+(prompt simplifie, moins d'images, autre voie, pauses croissantes) jusqu'a la fin du temps imparti, puis le workflow reprend.
 Pour un clip avec images, 2 voies : "data" (images integrees dans la demande) puis "url" (images publiees sur
 une branche du depot public) si Agnes refuse les images. Un clip sans images n'existe que pour le clip 1
 (ou avec SECOURS_TEXTE=oui). "File pleine" n'arrete JAMAIS le script : il insiste, jusqu'a 18 requetes/minute.
@@ -136,7 +139,7 @@ def simplifier(titre, scene):
     return t, sc
 
 
-def prompt(i, n, titre, scene, mode):
+def prompt(i, n, titre, scene, mode, k_images=4):
     base = (f"Vertical 9:16 animation in a Minecraft-like voxel 3D world, colorful and funny. {STYLE} "
             f"Main character {MATHEO} He must look EXACTLY the same in every shot and be easy to spot: all other characters wear clearly different colors, never black and red, never a teal t-shirt with blue trousers. "
             "Visual storytelling only: no talking avatar, no lip sync, no dialogue, no readable text, "
@@ -150,8 +153,10 @@ def prompt(i, n, titre, scene, mode):
         elif REF:
             tete = "<Picture 1> is the character reference of Matheo: keep his exact look. "
         else:
-            tete = ("<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> are consecutive frames from the end of the "
-                    "previous clip; <Picture 4> is the latest. ")
+            k = max(1, min(4, k_images))
+            noms = ", ".join(f"<Picture {x}>" for x in range(1, k + 1))
+            tete = (f"{noms} {'are consecutive frames' if k > 1 else 'is the last frame'} from the end of the "
+                    f"previous clip; <Picture {k}> is the latest. ")
         if i > 1:
             tete += ("Continue the story from there: the first shot starts where the previous clip ended, "
                      "but the action and the camera are already moving, never a still frame. "
@@ -174,19 +179,23 @@ def chemin(j):
     return WORK / "clips" / f"clip_{j['i']:02d}.mp4"
 
 
+NIVEAUX = {0: "prompt complet, 4 images", 1: "prompt simplifie, 4 images", 2: "prompt simplifie, 2 images",
+           3: "prompt simplifie, 1 image (la derniere)"}
+NB_IMAGES = {0: 4, 1: 4, 2: 2, 3: 1}
+
+
 def durcir(j, raison):
-    """Un clip bloque ? On ne s'arrete jamais : prompt plus simple (niveau 1), puis sans images (niveau 2),
-    avec une pause de plus en plus longue (10 min maximum), jusqu'a la fin du temps imparti."""
-    j["niveau"] = min(3, j.get("niveau", 0) + 1)
-    j.update(essais=0, err=0, vid="", n_voie=0, voie=None, urls=None, next=time.time() + min(600, 120 * j["niveau"]))
-    print(f"Clip {j['i']} : {raison[:200]} -> je corrige (niveau {j['niveau']} : "
-          f"{'prompt simplifie' if j['niveau'] == 1 else 'prompt simplifie sans images'}) et je relance dans "
-          f"{min(600, 120 * j['niveau']) // 60} min.")
+    """Un clip bloque ? On ne s'arrete JAMAIS et on garde TOUJOURS les images du clip d'avant : on change de strategie
+    (prompt simplifie, moins d'images), en alternant les voies, avec une pause croissante (10 min au plus), en boucle."""
+    j["cycles"] = j.get("cycles", 0) + 1
+    j["niveau"] = (j.get("niveau", 0) + 1) % 4
+    pause = min(600, 60 * j["cycles"])
+    j.update(essais=0, err=0, vid="", n_voie=0, voie=None, urls=None, next=time.time() + pause, st="", inconnus=0)
+    print(f"Clip {j['i']} : {raison[:200]} -> nouvelle strategie : {NIVEAUX[j['niveau']]}, relance dans {pause // 60} min "
+          f"(tentative {j['cycles']}).")
 
 
 def voies(p, niveau=0):
-    if niveau >= 2:
-        return ["texte"]
     if not p:
         return ["data", "texte"] if REF else ["texte"]
     return ["data", "url"] + (["texte"] if SECOURS_TEXTE else [])
@@ -201,7 +210,7 @@ def extraire_images(clip, n=4):
     for off in ((0.90, 0.65, 0.40, 0.15) if n == 4 else (0.80, 0.45, 0.15)):
         b = subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-ss", str(max(0.02, d - off)), "-i", str(clip), "-frames:v", "1",
-             "-vf", "scale=288:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "5", "pipe:1"],
+             "-vf", "scale=512:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "3", "pipe:1"],
             capture_output=True, check=True).stdout
         if not b:
             raise RuntimeError("Image de reference introuvable.")
@@ -253,6 +262,10 @@ def publier_images(i, imgs):
     return [f"https://raw.githubusercontent.com/{repo}/{branche}/{nom}" for nom in noms]
 
 
+def compter(j, cle):
+    j[cle] = j.get(cle, 0) + 1
+
+
 def envoyer(s, j, n, titre, scene):
     jobs, now = s["jobs"], time.time()
     p = jobs[j["i"] - 2] if j["i"] > 1 else None
@@ -265,7 +278,6 @@ def envoyer(s, j, n, titre, scene):
     if j.pop("saut", False):                              # images refusees (erreur, pas file pleine) : voie suivante
         k = ordre.index(j["voie"]) + 1
         if k >= len(ordre):
-            j["niveau"] = 1                                   # durcir() passera au niveau 2 : clip sans images
             durcir(j, f"Agnes refuse les images (voies {', '.join(ordre)}) : {j.get('dernier', '?')}")
             sauver(s)
             return
@@ -276,9 +288,9 @@ def envoyer(s, j, n, titre, scene):
     images = None
     if voie != "texte":
         try:
-            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], REF + (extraire_images(chemin(p), 3 if REF else 4) if p else []))
+            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], extraire_images(chemin(p), 3 if REF else 4) if p else [])
+            imgs = REF + imgs[-NB_IMAGES[j.get("niveau", 0)]:] if p else REF + imgs
         except Exception as e:
-            j["niveau"] = 1
             durcir(j, f"images impossibles a preparer ({str(e)[:100]})")
             sauver(s)
             return
@@ -295,7 +307,7 @@ def envoyer(s, j, n, titre, scene):
                     return
             images = j["urls"]
     mode = "reference" if images else "text"
-    payload = {"model": MODEL, "prompt": prompt(j["i"], n, *(simplifier(titre, scene) if j.get("niveau") else (titre, scene)), mode), "mode": mode,
+    payload = {"model": MODEL, "prompt": prompt(j["i"], n, *(simplifier(titre, scene) if j.get("niveau") else (titre, scene)), mode, len(images or []) - len(REF)), "mode": mode,
                "seconds": str(CLIP_S), "size": "720P", "aspect_ratio": "9:16", "n": 1}
     if images:
         payload["images"] = images
@@ -304,16 +316,16 @@ def envoyer(s, j, n, titre, scene):
     now = time.time()
     if code < 300 and vid:
         LIMITES[0] = 0
-        j.update(vid=str(vid), mode=mode, poll=now, err=0, voie_ok=voie)
+        j.update(vid=str(vid), mode=mode, poll=now, err=0, voie_ok=voie, st="", st_t=now, t_acc=now, inconnus=0, dl=0, n404=0)
         j.setdefault("t_envoi", int(now - s["t0"]))
         if voie != "texte":
             s["voie_depart"] = voie                       # les clips suivants commencent par la voie qui marche
         sauver(s)                                         # on retient tout de suite : pas de doublon possible
-        print(f"Clip {j['i']}/{n} ACCEPTE par Agnes (voie {voie}) a +{int(now - s['t0'])}s.")
+        print(f"Clip {j['i']}/{n} tache creee chez Agnes (voie {voie}, {len(images or []) - len(REF) if images else 0} images, niveau {j.get('niveau', 0)}) "
+              f"a +{int(now - s['t0'])}s : pas encore generee, je verifie son statut.")
         return
     texte = clean(json.dumps(r, ensure_ascii=False))
     bas = texte.lower()
-    j["pleine"] = j.get("pleine", 0) + 1
     j["n_voie"] = j.get("n_voie", 0) + 1
     j["dernier"] = f"HTTP {code} {texte[:200]}"
     if j["n_voie"] == 1 or j["n_voie"] % 100 == 0:
@@ -322,22 +334,67 @@ def envoyer(s, j, n, titre, scene):
         else:
             print(f"Clip {j['i']} refuse (voie {voie}, essai {j['n_voie']}) : HTTP {code} {texte[:300]}")
     if "queue" in bas or "feedplane" in bas or "capacity" in bas:
+        compter(j, "pleine")
         LIMITES[0] = 0                                    # Agnes sature : normal, on re-essaie
     elif code == 429:
+        compter(j, "limite")
         trop_de_requetes("envoi")
-    elif code in RETRY:
+    elif code in RETRY or code < 300:                     # 5xx, reseau coupe, ou HTTP 200 sans identifiant : temporaire
+        compter(j, "temporaires")
         j["err"] = j.get("err", 0) + 1
         if j["err"] > 8:
             durcir(j, f"erreur Agnes repetee (HTTP {code}) : {texte[:100]}")
             return
         j["next"] = now + min(300, 30 * j["err"])
     elif code in (400, 422) and images:
+        compter(j, "img_refusees")
         print(f"Clip {j['i']} : images refusees en voie '{voie}' (HTTP {code}) : {texte[:200]}")
         j["saut"] = True                                  # inutile d'insister : voie suivante
     elif code in (401, 403):
         raise Fatal(f"Agnes refuse la cle (HTTP {code}) : j'arrete tout. {texte[:200]}")
     else:
+        compter(j, "refus")
         durcir(j, f"Agnes refuse le clip (HTTP {code}) : {texte[:150]}")
+
+
+STATUTS_OK = ("completed", "complete", "succeeded", "success", "successful", "done", "finished")
+STATUTS_KO = ("failed", "failure", "error", "errored", "cancelled", "canceled", "rejected", "expired", "timeout", "timed_out")
+STATUTS_ATTENTE = ("queued", "queue", "pending", "waiting", "submitted", "created", "processing", "running",
+                   "in_progress", "in-progress", "generating", "started", "starting")
+STALL_MIN = 40       # minutes sans AUCUN changement de statut : la tache est consideree perdue et on la relance
+
+
+def lire_statut(r):
+    """(statut en minuscules, url ou None, raison d'echec) a partir de la reponse brute d'Agnes."""
+    d = r.get("data") if isinstance(r.get("data"), dict) else r
+    st = str(d.get("status") or d.get("state") or d.get("task_status") or r.get("status") or "").strip().lower()
+    url = d.get("url") or d.get("video_url") or r.get("url") or r.get("video_url")
+    if not url and isinstance(d.get("output"), dict):
+        url = d["output"].get("url") or d["output"].get("video_url")
+    raison = d.get("error") or d.get("message") or d.get("fail_reason") or d.get("failure_reason") or r.get("error") or ""
+    return st, (url.strip() if isinstance(url, str) and url.strip() else None), str(raison)[:200]
+
+
+def verifier_clip(chemin_clip):
+    """Un clip n'est PRET que s'il se lit : flux video, au moins 3 s."""
+    try:
+        d = duree_fichier(chemin_clip)
+        v = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name",
+                            "-of", "csv=p=0", str(chemin_clip)], capture_output=True, text=True).stdout.strip()
+    except Exception as e:
+        return False, f"illisible ({str(e)[:60]})"
+    if not v:
+        return False, "pas de flux video"
+    if d < 3:
+        return False, f"trop court ({d:.1f}s)"
+    return True, f"{d:.1f}s"
+
+
+def abandonner(j, raison, relancer_meme=True):
+    """La tache Agnes en cours est perdue : on oublie son identifiant et on renvoie le clip (meme strategie)."""
+    print(f"Clip {j['i']} : tache Agnes {j.get('vid', '')[:12]} perdue ({raison}) -> j'envoie une nouvelle tache.")
+    compter(j, "perdues")
+    j.update(vid="", n_voie=0, st="", inconnus=0, dl=0, next=time.time() + 30)
 
 
 def suivre(s, j):
@@ -352,25 +409,59 @@ def suivre(s, j):
     if code in RETRY:
         return
     LIMITES[0] = 0                                        # reponse normale : on remet le compteur a zero
-    st = str(r.get("status", "")).lower()
-    if st == "completed":
-        u = r.get("url") or r.get("video_url")
+    brut = clean(json.dumps(r, ensure_ascii=False))[:400]
+    st, u, raison = lire_statut(r)
+    if code == 404:                                       # tache pas (encore) connue : on tolere ~1 min puis on la renvoie
+        j["n404"] = j.get("n404", 0) + 1
+        print(f"Clip {j['i']} : Agnes ne connait pas la tache (404, {j['n404']}/5) : {brut[:160]}")
+        if j["n404"] >= 5:
+            j["n404"] = 0
+            abandonner(j, "404 repete")
+            sauver(s)
+        return
+    j["n404"] = 0
+    if st != j.get("st"):                                 # on ecrit chaque changement de statut, avec la reponse brute
+        print(f"Clip {j['i']} : statut '{st or 'inconnu'}' (HTTP {code}) | reponse : {brut}")
+        j.update(st=st, st_t=now)
+    if (st in STATUTS_OK or (u and st not in STATUTS_KO and st not in STATUTS_ATTENTE)) and u:
         try:
-            if not u:
-                raise RuntimeError("pas d'url")
             telecharger(u, chemin(j))
+            bon, detail = verifier_clip(chemin(j))
         except Exception as e:
-            print(f"Clip {j['i']} : telechargement rate ({str(e)[:80]}), je reessaie.")
+            bon, detail = False, f"telechargement rate ({str(e)[:80]})"
+        if not bon:
+            chemin(j).unlink(missing_ok=True)
+            j["dl"] = j.get("dl", 0) + 1
+            print(f"Clip {j['i']} : fichier refuse ({detail}), essai {j['dl']}/3.")
+            if j["dl"] >= 3:
+                abandonner(j, "fichier invalide 3 fois")
+                sauver(s)
             return
-        j.update(ok=True, vid="", t_fini=int(now - s["t0"]))
+        j.update(ok=True, vid="", t_fini=int(now - s["t0"]), dl=0)
         sauver(s)
-        print(f"Clip {j['i']} PRET a +{j['t_fini']}s.")
-    elif st == "failed" or code == 404:
+        print(f"Clip {j['i']} PRET (telecharge et verifie : {detail}) a +{j['t_fini']}s.")
+    elif st in STATUTS_OK:                                # "termine" mais sans lien video : anormal
+        j["inconnus"] = j.get("inconnus", 0) + 1
+        print(f"Clip {j['i']} : termine sans lien video ({j['inconnus']}/5) : {brut[:200]}")
+        if j["inconnus"] >= 5:
+            abandonner(j, "termine sans url")
+            sauver(s)
+    elif st in STATUTS_KO:
         j["essais"] = j.get("essais", 0) + 1
-        j.update(vid="", next=now + 30, n_voie=0)
-        print(f"Clip {j['i']} echoue cote Agnes (essai {j['essais']}/3) : {clean(json.dumps(r, ensure_ascii=False))[:200]}")
+        j.update(vid="", next=now + 30, n_voie=0, st="")
+        compter(j, "echecs_agnes")
+        print(f"Clip {j['i']} echoue cote Agnes (essai {j['essais']}/3) : {raison or brut[:200]}")
         if j["essais"] >= 3:
             durcir(j, "3 echecs chez Agnes")
+        sauver(s)
+    elif st in STATUTS_ATTENTE:
+        j["inconnus"] = 0
+    else:                                                 # statut inconnu ou vide : on le dit, sans jamais l'ignorer
+        j["inconnus"] = j.get("inconnus", 0) + 1
+        if j["inconnus"] in (1, 5, 20):
+            print(f"Clip {j['i']} : statut non reconnu '{st}' ({j['inconnus']} fois) : {brut}")
+    if j.get("vid") and now - j.get("st_t", j.get("t_acc", now)) > STALL_MIN * 60:
+        abandonner(j, f"aucun changement depuis {STALL_MIN} min")
         sauver(s)
 
 
@@ -379,16 +470,12 @@ def moteur(s, n, titre, scenes):
     dernier_log = 0
     while time.time() < DEADLINE:
         for j in jobs:
-            if not j["ok"] and chemin(j).exists():
+            if not j["ok"] and chemin(j).exists() and verifier_clip(chemin(j))[0]:
                 j["ok"] = True
-            if j["i"] > 1 and jobs[j["i"] - 2].get("mort") and not j["ok"]:
-                j["mort"] = True                          # sans le clip d'avant, impossible de continuer
         if all(j["ok"] for j in jobs):
             return "ok"
-        if all(j["ok"] or j.get("mort") for j in jobs):
-            return "bloque"
         for j in jobs:
-            if j["ok"] or j.get("mort"):
+            if j["ok"]:
                 continue
             if j["vid"]:
                 suivre(s, j)
@@ -397,19 +484,24 @@ def moteur(s, n, titre, scenes):
         sauver(s)
         if time.time() - dernier_log > 300:
             dernier_log = time.time()
-            print(f"[+{int(dernier_log - s['t0'])}s] prets {sum(j['ok'] for j in jobs)}/{n}, "
-                  f"en cours chez Agnes {sum(bool(j['vid']) for j in jobs)}, "
-                  f"refus 'file pleine' (total) {sum(j.get('pleine', 0) for j in jobs)}")
+            print(f"[+{int(dernier_log - s['t0'])}s] prets {sum(j['ok'] for j in jobs)}/{n} | "
+                  + " | ".join(f"clip {j['i']}: statut '{j.get('st') or '-'}' (niveau {j.get('niveau', 0)})"
+                               for j in jobs if j["vid"])
+                  + f" | file pleine {sum(j.get('pleine', 0) for j in jobs)}, "
+                    f"erreurs temporaires {sum(j.get('temporaires', 0) for j in jobs)}, "
+                    f"echecs Agnes {sum(j.get('echecs_agnes', 0) for j in jobs)}, "
+                    f"images refusees {sum(j.get('img_refusees', 0) for j in jobs)}")
         time.sleep(1)
     return "temps"
 
 
 def rapport(s, n, verdict):
     lignes = [f"RAPPORT : {verdict} | {n} clips (temps en s depuis le lancement)",
-              "clip voie   accepte  fini refus(total)"]
+              "clip voie   accepte  fini  file_pleine temporaires img_refusees echecs_agnes perdues niveau"]
     for j in s["jobs"]:
         lignes.append(f"{j['i']:>4} {j.get('voie_ok', '-'):>6} {j.get('t_envoi', '-'):>7} {j.get('t_fini', '-'):>5} "
-                      f"{j.get('pleine', 0):>6}")
+                      f"{j.get('pleine', 0):>10} {j.get('temporaires', 0):>11} {j.get('img_refusees', 0):>12} "
+                      f"{j.get('echecs_agnes', 0):>12} {j.get('perdues', 0):>7} {j.get('niveau', 0):>6}")
     print("\n".join(lignes))
     OUT.mkdir(exist_ok=True)
     (OUT / "rapport-file.txt").write_text("\n".join(lignes), encoding="utf-8")
@@ -485,10 +577,12 @@ def main():
     # on garde tout ce qui existe deja (clips, identifiants Agnes en cours)
     s["jobs"] = [{**{"i": i, "vid": "", "ok": False, "mode": "", "next": 0}, **ancien.get(i, {})}
                  for i in range(1, n + 1)]
-    for j in s["jobs"]:                                   # clips declares "morts" par l'ancienne version : on les relance
+    for j in s["jobs"]:                                   # anciens etats : plus aucun clip "mort", on repart proprement
         if j.pop("mort", None):
-            j.update(essais=0, err=0, vid="", n_voie=0, voie=None, urls=None, next=0, niveau=max(1, j.get("niveau", 0)))
-            print(f"Clip {j['i']} : ancien echec repris, je relance avec un prompt simplifie.")
+            j.update(essais=0, err=0, vid="", n_voie=0, voie=None, urls=None, next=0)
+            print(f"Clip {j['i']} : ancien echec repris.")
+        if j.get("vid") and "t_acc" not in j:             # tache d'une ancienne version : le delai de blocage repart de maintenant
+            j.update(t_acc=time.time(), st_t=time.time())
     sauver(s)
     print(f"Scenario : {s['scenario']} | {titre} | {n} clips de {CLIP_S}s dans l'ordre"
           + (" | secours texte ACTIF" if SECOURS_TEXTE else ""))
@@ -505,10 +599,6 @@ def main():
         rapport(s, n, f"NON TERMINEE ({faits}/{n})")
         print(f"::warning::Video NON terminee : {faits}/{n} clips prets, reprise au prochain lancement.")
         return
-    if res == "bloque":
-        rapport(s, n, "ECHEC (un clip a echoue 3 fois)")
-        print("::error::Un clip a echoue 3 fois : la video n'est pas terminee. Relance le workflow pour reessayer.")
-        sys.exit(1)
     d = assembler([chemin(j) for j in s["jobs"]])
     s.update(fini=True, jour=jour)
     sauver(s)
@@ -517,6 +607,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
     
