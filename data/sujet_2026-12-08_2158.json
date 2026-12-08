@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-08_2158-001",
+  "statut": "valide",
+  "titre": "La pizza qui vole de rangée",
+  "jeux": [
+    "un vrai vol en avion",
+    "un vrai match de foot de quartier"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Pizzeria « Chez Gino », 19 heures : 85 clients mangent leur calzone en tenant une carte d'embarquement. La machine à café posée sur le comptoir émet des bruits de réacteur d'avion à chaque commande. Dans cette ville, tout le monde embarque par rangées dans la pizzeria pour manger, sauf moi, qui n'ai jamais attaché ma ceinture de sécurité sur une chaise. Dans la salle bondée, 140 clients crient de panique. La machine à café vibre à cause de turbulences simulées par le serveur. Ils balancent leurs plateaux-repas sur les voisins des rangées arrière, comme dans un vol. Le serveur distribue des cartons jaunes à 12 clients. Leurs bagages en cabine refusent de rentrer sous la table en bois. Le patron siffle dans un sifflet d'arbitre. Il désigne le point de penalty au milieu de la pizzeria. Cela oblige tout le monde à tirer dans le dernier morceau de pizza par-dessus le mur, comme dans un match de foot. Comme je n'ai jamais attaché ma ceinture ni participé aux rangées, je reste tranquillement assis. Pendant ce temps, tous les autres envoient la pizza par-dessus le mur avec le penalty, comme dans un match de foot de quartier. La machine à café de la pizzeria s'arrête enfin de siffler, juste à côté de mon assiette vide. Elle prouve que mon refus d'attacher ma ceinture m'a sauvé de toutes ces turbulences.",
+  "mots": 229,
+  "duree_estimee_sec": 81,
+  "problemes": [],
+  "plan": {
+    "titre": "La pizza qui vole de rangée",
+    "accroche": "Pizzeria « Luigi », 19 heures : 85 clients mangent leur calzone en tenant une carte d'embarquement. La machine à café posée sur le comptoir émet des bruits de réacteur d'avion à chaque commande.",
+    "regle": "Dans cette ville, tout le monde embarque par rangées dans la pizzeria pour manger, sauf moi, qui n'ai jamais attaché ma ceinture de sécurité sur une chaise.",
+    "evenements": [
+      "Dans la salle bondée, 140 clients crient de panique lorsque la machine à café vibre à cause de turbulences simulées par le serveur, et balancent leurs plateaux-repas sur les voisins des rangées arrière.",
+      "Le serveur distribue des cartons jaunes à 12 clients dont les bagages en cabine refusent de rentrer sous la table en bois.",
+      "Le patron siffle dans un sifflet d'arbitre et désigne le point de penalty au milieu de la pizzeria, obligeant tout le monde à tirer dans le dernier morceau de pizza par-dessus le mur."
+    ],
+    "chute": "Comme je n'ai jamais attaché ma ceinture ni participé aux rangées, je reste tranquillement assis pendant que tous les autres envoient la pizza par-dessus le mur avec le penalty.",
+    "phrase_finale": "La machine à café de la pizzeria s'arrête enfin de siffler, juste à côté de mon assiette vide."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Pizzeria « Luigi », 19 heures : 85 clients mangent leur calzone en tenant une carte d'embarquement. La machine à café posée sur le comptoir émet des bruits de réacteur d'avion à chaque commande. Dans cette ville, tout le monde embarque par rangées dans la pizzeria pour manger, sauf moi, qui n'ai jamais attaché ma ceinture de sécurité sur une chaise. Dans la salle bondée, 140 clients crient de panique. La machine à café vibre à cause de turbulences simulées par le serveur. Ils balancent leurs plateaux-repas sur les voisins des rangées arrière, comme dans un vrai vol en avion. Le serveur distribue des cartons jaunes à 12 clients. Leurs bagages en cabine refusent de rentrer sous la table en bois, comme dans un vrai vol en avion. Le patron siffle dans un sifflet d'arbitre. Il désigne le point de penalty au milieu de la pizzeria. Cela oblige tout le monde à tirer dans le dernier morceau de pizza par-dessus le mur, comme dans un vrai match de foot de quartier. Comme je n'ai jamais attaché ma ceinture ni participé aux rangées, je reste tranquillement assis. Pendant ce temps, tous les autres envoient la pizza par-dessus le mur avec le penalty, comme dans un vrai match de foot de quartier. La machine à café de la pizzeria s'arrête enfin de siffler, juste à côté de mon assiette vide.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": [
+      "Luigi"
+    ]
+  }
+}
