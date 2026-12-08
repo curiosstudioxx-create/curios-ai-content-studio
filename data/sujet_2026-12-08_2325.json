@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-08_2325-001",
+  "statut": "valide",
+  "titre": "La grande kermesse du gardien",
+  "jeux": [
+    "un vrai match de foot de quartier",
+    "une vraie semaine de rentrée scolaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Allée centrale du zoo, neuf heures du matin : trois cent quarante-deux flamants roses portent un bonnet d'âne sur le canapé en skaï vert posé au milieu des guichets. Mon voisin Jean-Marc agite un drapeau à damiers en hurlant à la cantonade. Dans cette ville, tout le monde marque un penalty avec une orange de cantine, sauf moi, qui n'ai jamais joué au foot. Près de l'enclos des pandas, cinq cent quatre-vingts visiteurs tirent à vue sur les soigneurs. C'est comme dans un vrai match avec un penalty pour chaque faux pas. Un arbitre en pyjama brandit un carton jaune toutes les quatre minutes. Dans la volière principale, à la mi-temps, mille deux cents spectateurs se gavent d'oranges amères. C'est comme à la cantine en écoutant l'emploi du temps affiché sur les grilles par le directeur. Près des otaries, le ballon passe par-dessus le mur et atterrit dans la cage aux lions. Comme lors d'une interrogation surprise, trois mille cinq cents touristes doivent réciter la liste de fournitures. Comme je n'ai jamais joué au foot, je n'ai pas tiré le penalty. Je n'ai pas mangé d'orange à la mi-temps et je n'ai pas cherché le ballon par-dessus le mur. Les lions m'ont élu délégué de classe et m'ont offert le trophée. Les trois cent quarante-deux flamants roses m'applaudissent depuis le canapé en skaï vert.",
+  "mots": 224,
+  "duree_estimee_sec": 79,
+  "problemes": [],
+  "plan": {
+    "titre": "La grande kermesse du gardien",
+    "accroche": "Allée centrale du zoo, 9 heures du matin : 342 flamants roses portent un bonnet d'âne sur le canapé en skaï vert posé au milieu des guichets. Mon voisin Jean-Marc agite un drapeau à damiers en hurlant à la cantonade.",
+    "regle": "Dans cette ville, tout le monde marque un penalty avec une orange de cantine, sauf moi, qui n'ai jamais joué au foot.",
+    "evenements": [
+      "Près de l'enclos des pandas, 580 visiteurs tirent à vue sur les soigneurs avec un penalty pour chaque faux pas, tandis qu'un arbitre en pyjama brandit un carton jaune toutes les 4 minutes.",
+      "Dans la volière principale, à la mi-temps, 1 200 spectateurs se gavent d'oranges amères en écoutant l'emploi du temps affiché sur les grilles par le directeur.",
+      "Près des otaries, le ballon passe par-dessus le mur et atterrit dans la cage aux lions, déclenchant une interrogation surprise où 3 500 touristes doivent réciter la liste de fournitures."
+    ],
+    "chute": "Comme je n'ai jamais joué au foot, je n'ai pas tiré le penalty, je n'ai pas mangé d'orange à la mi-temps et je n'ai pas cherché le ballon par-dessus le mur : les lions m'ont élu délégué de classe et m'ont offert le trophée.",
+    "phrase_finale": "Les 342 flamants roses me applaudissent depuis le canapé en skaï vert."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Allée centrale du zoo, 9 heures du matin : 342 flamants roses portent un bonnet d'âne sur le canapé en skaï vert posé au milieu des guichets. Mon voisin Jean-Marc agite un drapeau à damiers en hurlant à la cantonade. Dans cette ville, tout le monde marque un penalty avec une orange de cantine, sauf moi, qui n'ai jamais joué au foot. Près de l'enclos des pandas, 580 visiteurs tirent à vue sur les soigneurs. C'est comme dans un vrai match avec un penalty pour chaque faux pas. Un arbitre en pyjama brandit un carton jaune toutes les 4 minutes. Dans la volière principale, à la mi-temps, 1 200 spectateurs se gavent d'oranges amères. C'est comme à la cantine en écoutant l'emploi du temps affiché sur les grilles par le directeur. Près des otaries, le ballon passe par-dessus le mur et atterrit dans la cage aux lions. Comme lors d'une interrogation surprise, 3 500 touristes doivent réciter la liste de fournitures. Comme je n'ai jamais joué au foot, je n'ai pas tiré le penalty. Je n'ai pas mangé d'orange à la mi-temps et je n'ai pas cherché le ballon par-dessus le mur. Les lions m'ont élu délégué de classe et m'ont offert le trophée. Les 342 flamants roses me applaudissent depuis le canapé en skaï vert.",
+  "relecture": {
+    "fautes_corrigees": 8,
+    "remplaces": []
+  }
+}
