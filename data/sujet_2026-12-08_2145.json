@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-08_2145-001",
+  "statut": "valide",
+  "titre": "Bagages en zone de tempête",
+  "jeux": [
+    "Fortnite",
+    "Pac-Man"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Terminal 2, sept heures du matin. Quatre cent cinquante voyageurs courent sur les tapis roulants de l'aéroport en slip de bain à pois, poursuivis par un distributeur de sandwichs en colère. Un ascenseur central clignote au milieu du hall. On m'a engagé comme préposé aux valises avec une seule mission : trier cent quatre-vingts bagages en moins de trois secondes par chariot, sinon l'aéroport est détruit. Dans le hall, comme dans Fortnite, je dois gérer le largage de quatre cent cinquante passagers depuis le bus de combat volant. La tempête de sécurité rétrécit la zone autour de l'ascenseur et je construis des murs en valises rigides avec mon bruitage CLAC ! (Cadence : cent soixante-seize sur deux cents bagages traités). Sur les pistes d'atterrissage, cent vingt voyageurs dansent la danse de la victoire pour éliminer le dernier rival en vie. Je pose des rampes de carton avec mon bruitage CLAC ! (Cadence : cent quatre-vingt-cinq sur deux cents bagages traités). Au sous-sol, comme dans un jeu de labyrinthe rétro, je dois guider le trafic dans un labyrinthe de couloirs en mangeant trois cent cinquante pastilles de menthe. Je suis poursuivi par quatre fantômes en gilet jaune, avant de prendre le tunnel de l'ascenseur avec mon bruitage CLAC ! (Cadence : cent quatre-vingt-dix-huit sur deux cents bagages traités). En mangeant la super pastille de menthe dans le labyrinthe, je deviens invincible et je peux enfin gober les fantômes. Je boucle les deux cents commandes de bagages en trois secondes grâce à mon geste répétitif. Terminal 2, l'ascenseur central clignote encore, et les quatre cent cinquante voyageurs courent toujours sur les tapis roulants.",
+  "mots": 271,
+  "duree_estimee_sec": 96,
+  "problemes": [],
+  "plan": {
+    "titre": "Bagages en zone de tempête",
+    "accroche": "Terminal 2, 7 heures du matin : 450 voyageurs courent sur les tapis roulants de l'aéroport en slip de bain à pois, poursuivis par un distributeur de sandwichs en colère. Un ascenseur central clignote au milieu du hall.",
+    "regle": "On m'a engagé comme préposé aux valises avec une seule mission : trier 180 bagages en moins de 3 secondes par chariot, sinon l'aéroport est détruit.",
+    "evenements": [
+      "Dans le hall de l'aéroport, je dois gérer le largage de 450 passagers depuis le bus de combat volant, tandis que la tempête de sécurité rétrécit la zone autour de l'ascenseur et que je construis des murs en valises rigides avec mon bruitage *CLAC !* (Cadence : 176 / 200 bagages traités).",
+      "Sur les pistes d'atterrissage, 120 voyageurs dansent la danse de la victoire pour éliminer le dernier rival en vie, pendant que je pose des rampes de carton avec mon bruitage *CLAC !* (Cadence : 185 / 200 bagages traités).",
+      "Au sous-sol de l'aéroport, je dois guider le trafic dans un labyrinthe de couloirs en mangeant 350 pastilles de menthe, poursuivi par 4 fantômes en gilet jaune, avant de prendre le tunnel de l'ascenseur avec mon bruitage *CLAC !* (Cadence : 198 / 200 bagages traités)."
+    ],
+    "chute": "En mangeant la super pastille de menthe dans le labyrinthe, je deviens invincible et je peux enfin gober les fantômes tout en bouclant les 200 commandes de bagages en 3 secondes grâce à mon geste répétitif.",
+    "phrase_finale": "Terminal 2, l'ascenseur central clignote encore, et les 450 voyageurs courent toujours sur les tapis roulants."
+  },
+  "format": "metier_cadence",
+  "histoire_originale": "Terminal 2, 7 heures du matin : 450 voyageurs courent sur les tapis roulants de l'aéroport en slip de bain à pois, poursuivis par un distributeur de sandwichs en colère. Un ascenseur central clignote au milieu du hall. On m'a engagé comme préposé aux valises avec une seule mission : trier 180 bagages en moins de 3 secondes par chariot, sinon l'aéroport est détruit. Dans le hall de l'aéroport, comme dans Fortnite, je dois gérer le largage de 450 passagers depuis le bus de combat volant, tandis que la tempête de sécurité rétrécit la zone autour de l'ascenseur et que je construis des murs en valises rigides avec mon bruitage *CLAC !* (Cadence : 176 / 200 bagages traités). Sur les pistes d'atterrissage, comme dans Fortnite, 120 voyageurs dansent la danse de la victoire pour éliminer le dernier rival en vie, pendant que je pose des rampes de carton avec mon bruitage *CLAC !* (Cadence : 185 / 200 bagages traités). Au sous-sol de l'aéroport, comme dans Pac-Man, je dois guider le trafic dans un labyrinthe de couloirs en mangeant 350 pastilles de menthe, poursuivi par 4 fantômes en gilet jaune, avant de prendre le tunnel de l'ascenseur avec mon bruitage *CLAC !* (Cadence : 198 / 200 bagages traités). En mangeant la super pastille de menthe dans le labyrinthe, comme dans Pac-Man, je deviens invincible et je peux enfin gober les fantômes. Je boucle les 200 commandes de bagages en 3 secondes grâce à mon geste répétitif. Terminal 2, l'ascenseur central clignote encore, et les 450 voyageurs courent toujours sur les tapis roulants.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": [
+      "Pac-Man"
+    ]
+  }
+}
