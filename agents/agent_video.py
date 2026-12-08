@@ -1,5 +1,5 @@
 """Agent video CURIOS : genere les clips Agnes (9:16) DANS L'ORDRE, patient et reprenable.
-Le clip N n'est demande que quand le clip N-1 est fini ET telecharge ; il recoit ses 4 dernieres images.
+Le clip N recoit les 4 dernieres images du clip N-1 ; avec PARALLELE=2 le clip suivant part en avance avec l'image de Matheo seule.
 Les images de reference ne sont JAMAIS abandonnees (un clip sans images n'existe que pour le clip 1, ou avec SECOURS_TEXTE=oui).
 Un clip n'est "PRET" qu'une fois telecharge ET verifie (ffprobe). Aucun clip n'est jamais declare mort : on relance sans fin
 (prompt simplifie, moins d'images, autre voie, pauses croissantes) jusqu'a la fin du temps imparti, puis le workflow reprend.
@@ -8,6 +8,7 @@ une branche du depot public) si Agnes refuse les images. Un clip sans images n'e
 (ou avec SECOURS_TEXTE=oui). "File pleine" n'arrete JAMAIS le script : il insiste, jusqu'a 18 requetes/minute.
 La cle (AGNES_API_KEY) vient du secret GitHub et n'est jamais affichee."""
 import base64, glob, json, math, os, pathlib, re, subprocess, sys, tempfile, time
+import unicodedata
 import urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -34,6 +35,7 @@ PAUSE_SUIVI = 15     # secondes entre 2 verifications d'un meme clip
 DERNIER = [0.0]      # heure de la derniere requete
 FROID = [0.0]        # pas de requete avant cette heure (apres un "trop de requetes")
 LIMITES = [0]        # nombre de "trop de requetes" d'affilee
+PARALLELE = max(1, int(os.environ.get("PARALLELE") or 2))   # clips envoyes en meme temps : 2 = le suivant part avec l'image de Matheo sans attendre la fin du precedent ; 1 = tout en chaine
 REFDIR = pathlib.Path("assets/matheo_ref")   # images de reference de Matheo (depot)
 REF_MODE = (os.environ.get("REF_MATHEO") or "toujours").strip().lower()   # "toujours" (defaut : image de Matheo dans chaque clip) ou "non"
 REF = []             # [JPEG de Matheo] une fois charge ; [] s'il n'y a pas d'image
@@ -151,7 +153,7 @@ def prompt(i, n, titre, scene, mode, k_images=4):
             "no captions, no subtitles, no watermark. Dynamic camera, lively environment. "
             "Never hold a still image: everything moves from the first frame to the last. ")
     if mode == "reference":
-        if REF and i > 1:
+        if REF and i > 1 and k_images > 0:
             tete = ("<Picture 1> is the character reference sheet of Matheo, the MAIN character only: use it solely to keep his face, hair and clothes identical. Ignore its white background, its T-pose and its layout, and never give his look to any other character. "
                     "<Picture 2>, <Picture 3> and <Picture 4> are consecutive frames from the end of the previous "
                     "clip; <Picture 4> is the latest. ")
@@ -162,7 +164,10 @@ def prompt(i, n, titre, scene, mode, k_images=4):
             noms = ", ".join(f"<Picture {x}>" for x in range(1, k + 1))
             tete = (f"{noms} {'are consecutive frames' if k > 1 else 'is the last frame'} from the end of the "
                     f"previous clip; <Picture {k}> is the latest. ")
-        if i > 1:
+        if i > 1 and k_images <= 0:
+            tete += ("This clip follows the previous scene of the same story: same place, same time, same props. "
+                     "The action and the camera are already moving from the first frame, never a still frame. ")
+        elif i > 1:
             tete += ("Continue the story from there: the first shot starts where the previous clip ended, "
                      "but the action and the camera are already moving, never a still frame. "
                      "Keep the same environment, lighting and style. ")
@@ -200,8 +205,8 @@ def durcir(j, raison):
           f"(tentative {j['cycles']}).")
 
 
-def voies(p, niveau=0):
-    if not p:
+def voies(p, niveau=0, par=False):
+    if not p and not par:
         return ["data", "texte"] if REF else ["texte"]
     ordre = ["url", "data"] if VOIE_IMAGES == "url" else ["data", "url"]
     return ordre + (["texte"] if SECOURS_TEXTE else [])
@@ -224,14 +229,23 @@ def extraire_images(clip, n=4):
     return out
 
 
+def dossier_matheo():
+    """Images de Matheo, ou qu'elles soient rangees sous assets/ (nom de dossier sans accents ni majuscules contenant 'matheo')."""
+    norm = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    trouves = []
+    for d in [REFDIR] + [x for x in pathlib.Path("assets").rglob("*") if x.is_dir() and "matheo" in norm(x.name)]:
+        trouves += sorted(d.glob("*.png")) + sorted(d.glob("*.jpg")) + sorted(d.glob("*.jpeg"))
+    return list(dict.fromkeys(trouves))
+
+
 def charger_ref():
     """Image de reference de Matheo (JPEG 512 px). Vide si le dossier assets/matheo_ref n'a pas d'image."""
     if REF_MODE != "toujours":
         print("Image de Matheo non utilisee (REF_MATHEO=non) : description texte + 4 dernieres images du clip.")
         return
-    fichiers = sorted(REFDIR.glob("*.png")) + sorted(REFDIR.glob("*.jpg"))
+    fichiers = dossier_matheo()
     if not fichiers:
-        print("Pas d'image de Matheo dans assets/matheo_ref : clips sans reference de personnage.")
+        print("Pas d'image de Matheo (dossier assets/matheo_ref ou assets/Personnages/matheo) : clips sans reference de personnage.")
         return
     f = min(fichiers, key=lambda x: x.stat().st_size)    # la planche de reference (fond blanc) est la plus legere
     b = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-vf", "scale=512:-2", "-frames:v", "1",
@@ -275,9 +289,13 @@ def compter(j, cle):
 def envoyer(s, j, n, titre, scene):
     jobs, now = s["jobs"], time.time()
     p = jobs[j["i"] - 2] if j["i"] > 1 else None
+    par = False
     if p and not p["ok"]:
-        return                                            # on attend que le clip d'avant soit fini
-    ordre = voies(p, j.get("niveau", 0))
+        premier = next(x["i"] for x in jobs if not x["ok"])
+        if not REF or j["i"] - premier >= PARALLELE:
+            return                                        # on attend que le clip d'avant soit fini
+        par, p = True, None                               # envoi en avance : image de Matheo seule, sans images du clip precedent
+    ordre = voies(p, j.get("niveau", 0), par)
     if j.get("voie") not in ordre:                        # premiere tentative pour ce clip
         dep = s.get("voie_depart")
         j.update(voie=dep if (p and dep in ordre) else ordre[0], n_voie=0, urls=None)
@@ -290,12 +308,14 @@ def envoyer(s, j, n, titre, scene):
         print(f"Clip {j['i']} : voie '{j['voie']}' refusee -> voie '{ordre[k]}'.")
         j.update(voie=ordre[k], n_voie=0, urls=None)
         sauver(s)
+    if j.get("par") != par:
+        j.update(par=par, urls=None)                      # images differentes (avec ou sans le clip d'avant) : on republie
     voie = j["voie"]
     images = None
     if voie != "texte":
         try:
-            imgs = IMGS.get(j["i"]) or IMGS.setdefault(j["i"], extraire_images(chemin(p), 3 if REF else 4) if p else [])
-            imgs = REF + imgs[-NB_IMAGES[j.get("niveau", 0)]:] if p else REF + imgs
+            imgs = (IMGS.get(j["i"]) or IMGS.setdefault(j["i"], extraire_images(chemin(p), 3 if REF else 4))) if p else []
+            imgs = REF + imgs[-NB_IMAGES[j.get("niveau", 0)]:] if p else REF
         except Exception as e:
             durcir(j, f"images impossibles a preparer ({str(e)[:100]})")
             sauver(s)
@@ -620,3 +640,4 @@ if __name__ == "__main__":
 
 
 
+    
