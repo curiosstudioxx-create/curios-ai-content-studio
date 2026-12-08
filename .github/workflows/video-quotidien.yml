@@ -54,7 +54,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
         run: |
-          pip install piper-tts
+          pip install piper-tts edge-tts
+          pip install "earshot @ git+https://github.com/Leonxlnx/earshot" || echo "Earshot non installe (bruitages synthetises a la place)"
           python3 agents/agent_montage.py
       - name: Conformité (plagiat et légalité)
         if: ${{ hashFiles('output/*.mp4') != '' }}
@@ -117,5 +118,6 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/$(cat next.txt)/dispatches \
             -d '{"ref":"main"}'
+
 
             
