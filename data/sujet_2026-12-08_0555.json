@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-08_0555-001",
+  "statut": "valide",
+  "titre": "Le distributeur du zoo",
+  "jeux": [
+    "Agar.io",
+    "Les Sims 4"
+  ],
+  "jeux_a_verifier": [
+    "Les Sims 4"
+  ],
+  "histoire": "Allée principale du zoo, neuf heures du matin : cent quarantaine de visiteurs entourent le distributeur automatique recouvert de pâte à tartiner. Mon voisin Gérard essaie d'y insérer sa carte bancaire avec une canne à pêche. Je dois absolument retirer vingt euros à cet automate pour payer un sac de graines d'urgence à ma grand-mère. Je tente d'abord une approche directe vers la machine. Mais mon rival Enzo envoie quarante-cinq lémuriens en colère qui me volent ma carte pour la coincer en haut du rocher des singes. Pour récupérer mon bien, j'utilise la mécanique d'un jeu de survie en avalant deux cents pop-corns pour grossir. Devenu géant et extrêmement lent, je frôle un cactus vert qui m'éclate en seize petits Mathéo miniatures. Mes seize miniatures changent de méthode grâce à un jeu de simulation de vie. Nous activons le mode construction pour bâtir un abri en bois. Puis nous comblons la barre de besoin social de trois cents babouins en leur faisant la conversation. En comblant tous leurs besoins sociaux, les animaux apprivoisés me rendent ma carte. Ils tapent d'eux-mêmes mon code secret pour faire sortir mes vingt euros. Allée principale du zoo, l'automate est libéré, mais quatre cents babouins font maintenant la queue pour discuter avec mon voisin Gérard.",
+  "mots": 210,
+  "duree_estimee_sec": 74,
+  "problemes": [],
+  "plan": {
+    "titre": "Le distributeur du zoo",
+    "accroche": "Allée principale du zoo, 9 heures du matin : 140 visiteurs entourent le distributeur de billets recouvert de beurre d'arachide. Mon voisin Gérard essaie d'y insérer sa carte bleue avec une canne à pêche.",
+    "regle": "Je dois absolument retirer 20 euros à ce distributeur de billets pour payer un sac de graines d'urgence à ma grand-mère.",
+    "evenements": [
+      "Essai 1 : Je tente une approche directe vers le distributeur de billets, mais mon rival Enzo envoie 45 lémuriens en colère qui me volent ma carte bancaire pour la coincer en haut du rocher des babouins.",
+      "Essai 2 : Pour récupérer ma carte, j'utilise la mécanique d'Agar.io en avalant 200 pop-corns pour grossir, mais devenu géant et extrêmement lent, je frôle un cactus vert qui m'éclate en 16 petits Mathéo miniatures.",
+      "Essai 3 : Mes 16 miniatures changent de méthode grâce aux Sims 4 : nous activons le mode construction pour bâtir un abri en bois et comblons la barre de besoin social de 300 babouins en leur faisant la conversation."
+    ],
+    "chute": "En comblant tous leurs besoins sociaux, les babouins apprivoisés me rendent ma carte et tapent d'eux-mêmes mon code secret pour faire sortir mes 20 euros.",
+    "phrase_finale": "Allée principale du zoo, le distributeur de billets est libéré, mais 400 babouins font maintenant la queue pour discuter avec mon voisin Gérard."
+  },
+  "format": "trois_essais",
+  "histoire_originale": "Allée principale du zoo, 9 heures du matin : 140 visiteurs entourent le distributeur de billets recouvert de beurre d'arachide. Mon voisin Gérard essaie d'y insérer sa carte bleue avec une canne à pêche. Je dois absolument retirer 20 euros à ce distributeur de billets pour payer un sac de graines d'urgence à ma grand-mère. Je tente d'abord une approche directe vers le distributeur de billets. Mais mon rival Enzo envoie 45 lémuriens en colère qui me volent ma carte bancaire pour la coincer en haut du rocher des babouins. Pour récupérer ma carte, j'utilise la mécanique du jeu Agar.io en avalant 200 pop-corns pour grossir. Devenu géant et extrêmement lent, je frôle un cactus vert qui m'éclate en 16 petits Mathéo miniatures. Mes 16 miniatures changent de méthode grâce au jeu Les Sims 4. Nous activons le mode construction pour bâtir un abri en bois. Puis nous comblons la barre de besoin social de 300 babouins en leur faisant la conversation. En comblant tous leurs besoins sociaux, les babouins apprivoisés me rendent ma carte. Ils tapent d'eux-mêmes mon code secret pour faire sortir mes 20 euros. Allée principale du zoo, le distributeur de billets est libéré, mais 400 babouins font maintenant la queue pour discuter avec mon voisin Gérard.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": [
+      "beurre d'arachide",
+      "carte bleue",
+      "Agar.io",
+      "Les Sims 4"
+    ]
+  }
+}
