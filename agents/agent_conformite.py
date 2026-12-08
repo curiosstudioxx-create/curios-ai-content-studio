@@ -68,7 +68,7 @@ def main(appel=appeler):
         rep["verdict"] = "a_verifier"
     rep["checklist"] = [
         "Activer l'etiquette 'Contenu genere par IA' sur TikTok (obligatoire, contenu realiste).",
-        "Mettre dans la description : Voix : Piper TTS (SIWIS, CC BY 4.0).",
+        "Mettre dans la description : Voix : synthese vocale Microsoft Edge TTS (voix neuronale fr-FR) ; si repli, Piper TTS (voir rapport-montage.json, champ voix).",
         "Aucune musique utilisee (pas de risque de droits musicaux).",
         "Ne pas montrer de mineur realiste ni de vraie personne.",
     ]
