@@ -7,11 +7,13 @@ CLE = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELES = [m for m in (os.environ.get("GEMINI_MODEL", ""), "gemini-2.5-flash", "gemini-2.0-flash") if m]
 
 # Apparence FIXE de Matheo (d'apres assets/matheo_ref) : reprise telle quelle dans chaque clip.
-MATHEO = ("Matheo: a young Minecraft-style blocky hero with messy spiky brown hair and brown eyes, "
+MATHEO = ("Matheo: a young Minecraft-style blocky hero (cube head, box limbs, pixel textures) with messy spiky brown hair and brown eyes, "
           "a black zip-up hoodie with red trim and a red hood lining over a white t-shirt with a red-and-black "
           "lightning bolt, black cargo pants with red details and pockets, black-red-white sneakers.")
-STYLE = ("Blocky voxel 3D world between Minecraft and Roblox: chunky toy-like blocks with slightly smoother shading, "
-         "original environment designs, warm saturated colors, soft cinematic light, funny and absurd tone.")
+STYLE = ("Pure Minecraft look, exactly like the main character's reference: every character (hero, neighbors, animals, crowd) "
+         "is a Minecraft-style blocky figure with a cube head, rectangular box arms and legs, pixelated textures, "
+         "and the world is made of cubic voxel blocks with crisp pixel textures and a polished 3D render. "
+         "Never smooth toy-like figures, never realistic humans. Warm saturated colors, soft cinematic light, funny and absurd tone.")
 
 PROMPT = """Tu es le Director d'une chaine de videos courtes humoristiques (monde 3D en blocs style Minecraft, colore, absurde).
 Histoire "{titre}" decoupee en {n} scenes de 8 secondes. Pour chaque scene tu recois la narration.
@@ -106,7 +108,7 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
     cache = pathlib.Path(cache)
     if cache.exists():
         c = json.loads(cache.read_text(encoding="utf-8"))
-        if c.get("v") == 3 and c.get("scenario") == scenario and c.get("n") == n:
+        if c.get("v") == 4 and c.get("scenario") == scenario and c.get("n") == n:
             return c
     if not CLE and appel is appeler:
         print("Director : GEMINI_API_KEY absente, decoupage simple.")
@@ -118,7 +120,7 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
     for essai in range(3):
         res = valider(appel(PROMPT.format(titre=titre, n=n, scenes=liste)), n)
         if res:
-            sb = {"v": 3, "scenario": scenario, "n": n, "bible": f"{MATHEO} Setting: {res[0]} {STYLE}",
+            sb = {"v": 4, "scenario": scenario, "n": n, "bible": f"{MATHEO} Setting: {res[0]} {STYLE}",
                   "scenes": [{"narration": t, "visuel": formater(s["plans"]), "etiquette": s["etiquette"]}
                              for t, s in zip(narr, res[1])]}
             cache.parent.mkdir(exist_ok=True)
@@ -127,4 +129,4 @@ def storyboard(scenario, histoire, titre, n, cache, appel=None):
         print(f"Director : reponse invalide, nouvel essai ({essai + 1}/3).")
     return None
 
-          
+
