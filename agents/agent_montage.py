@@ -7,12 +7,27 @@ datees de la video, jamais d'invention : sinon repartition proportionnelle) ; 3)
 import array, base64, difflib, hashlib, json, math, os, pathlib, random, re, subprocess, sys, time
 import urllib.error, urllib.request, wave
 
+try:
+    import curios_voice_narrator as NARR      # voix Edge TTS (agents/curios_voice_narrator.py) ; absente = Piper seul
+except Exception:
+    NARR = None
+import shutil
+
 OUT = pathlib.Path("output")
 VOIX = pathlib.Path("voix")
 _V = (os.environ.get("VOIX_NOM") or "tom").strip().lower()          # voix d'homme par defaut ; "siwis" = ancienne voix de femme
 NOM = f"fr_FR-{_V}-medium"
 BASE = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/{_V}/medium/"
 RATE = 22050
+MOTEUR = (os.environ.get("CURIOS_TTS") or "edge").strip().lower()    # "edge" (defaut) ou "piper"
+STATS_VOIX = {"edge": 0, "piper": 0, "voix": set(), "secours": []}
+CTX = [0, 1]                                                          # (numero de la phrase, nombre de phrases)
+_MODELE_PIPER = []
+EARSHOT = (os.environ.get("EARSHOT") or "oui").strip().lower() != "non"
+SFX_DIR = pathlib.Path("work/sfx_earshot")
+SFX_REQUETES = {"ding": "a bright short notification chime", "whoosh": "a quick whoosh of air",
+                "boum": "a deep soft thud impact", "pop": "a short bubble pop"}
+G_VOIX, G_LIBRE = 0.22, 0.55                  # bruitages : ~ -13 dB sous la voix quand elle parle, ~ -5 dB sinon
 MIN_FINAL = 61.0
 GRAVE = float(os.environ.get("VOIX_GRAVE") or (1.0 if _V == "tom" else 0.92))   # 1.0 = voix inchangee
 ZOOM = 0.06           # zoom lent, un clip sur deux dans chaque sens (continu aux raccords) ; 0 = pas de zoom
@@ -63,6 +78,40 @@ def synth(texte, wav, modele, opts=None):
             return
         erreur = (p.stderr or p.stdout)[-300:]
     raise RuntimeError("Piper a echoue : " + erreur)
+
+
+def modele_piper():
+    if not _MODELE_PIPER:
+        _MODELE_PIPER.append(telecharger_voix())
+    return _MODELE_PIPER[0]
+
+
+def synth_edge(texte, wav, modele, opts=None):
+    """Edge TTS (voix d'homme naturelle) ; si ca echoue pour CETTE phrase, Piper la dit (la production ne s'arrete jamais)."""
+    ls = (opts or (1.0, 0.75))[0]
+    extra = round((1 / ls - 1) * 100)                       # reglage de vitesse du monteur -> % Edge
+    try:
+        v = NARR.phrase_vers_wav(texte, pathlib.Path(wav), CTX[0], CTX[1], extra)
+        STATS_VOIX["edge"] += 1
+        STATS_VOIX["voix"].add(v)
+    except Exception as e:
+        print(f"Voix : Edge TTS echoue pour la phrase {CTX[0] + 1} ({str(e)[:120]}) -> Piper pour cette phrase.")
+        STATS_VOIX["secours"].append(CTX[0])
+        synth(texte, wav, modele or modele_piper(), opts)
+        STATS_VOIX["piper"] += 1
+
+
+def choisir_moteur(synthese):
+    if synthese is not synth:
+        return synthese
+    if MOTEUR != "edge" or NARR is None:
+        print("Voix : Piper (CURIOS_TTS=piper ou module de voix absent).")
+        return synthese
+    if NARR.disponible():
+        print("Voix : Edge TTS (" + ", ".join(NARR.voix_configurees()) + "), Piper en secours.")
+        return synth_edge
+    print("Voix : Edge TTS indisponible depuis ce serveur -> Piper.")
+    return synthese
 
 
 def lire_wav(chemin):
@@ -128,11 +177,13 @@ def fabriquer_voix(liste, modele, synthese, tmp, lenteur):
     out = {}
     for k, u in enumerate(liste):
         opts = reglages_voix(u, lenteur)
-        cle = hashlib.md5(f"{parole(u['texte'])}|{opts}|{GRAVE}".encode()).hexdigest()[:12]
+        cle = hashlib.md5(f"{parole(u['texte'])}|{opts}|{GRAVE}|{getattr(synthese, '__name__', '')}|{k}/{len(liste)}".encode()).hexdigest()[:12]
         w = tmp / f"u_{cle}.wav"
         if not w.exists():
+            CTX[:] = [k, len(liste)]
             synthese(parole(u["texte"]), w, modele, opts)
-            grave(w)
+            if synthese is synth:
+                grave(w)
             lire_wav(w)
         out[k] = w
     return out
@@ -251,7 +302,28 @@ def mots(t):
 
 
 # ---------- effets sonores (synthetises ici, aucun fichier a telecharger) ----------
+def sfx_earshot(nom):
+    """Son Earshot du cache (work/sfx_earshot/<nom>.wav), normalise ; None s'il n'existe pas ou s'il est inutilisable."""
+    f = SFX_DIR / f"{nom}.wav"
+    try:
+        if not f.exists():
+            return None
+        a = lire_wav(f)
+        n = min(len(a), int(RATE * 0.9))
+        if n < RATE * 0.05:
+            return None
+        a = a[:n]
+        pic = max(abs(x) for x in a) or 1
+        g = 11000 / pic
+        return [int(x * g * min(1.0, (n - i) / (RATE * 0.03))) for i, x in enumerate(a)]    # fondu final de 30 ms
+    except Exception:
+        return None
+
+
 def sfx(nom):
+    e = sfx_earshot(nom)
+    if e:
+        return e
     if nom == "ding":
         n = int(RATE * 0.5)
         return [int(5500 * math.exp(-6 * i / RATE) * (math.sin(2 * math.pi * 1320 * i / RATE) +
@@ -271,11 +343,17 @@ def sfx(nom):
 
 
 def mixer_effets(canvas, evenements):
+    """Ajoute les bruitages. Ducking : sous la voix (RMS > ~ -27 dB) un bruitage est joue ~ 13 dB plus bas."""
+    base = array.array("h", canvas)                      # voix seule, avant les effets
     for t, nom in evenements:
         d = int(t * RATE)
-        for i, x in enumerate(sfx(nom)):
+        son = sfx(nom)
+        fen = base[max(0, d):max(0, d) + len(son)]
+        rms = (sum(x * x for x in fen) / len(fen)) ** 0.5 if fen else 0.0
+        g = G_VOIX if rms > 1500 else G_LIBRE
+        for i, x in enumerate(son):
             if 0 <= d + i < len(canvas):
-                canvas[d + i] = max(-32768, min(32767, canvas[d + i] + x))
+                canvas[d + i] = max(-32768, min(32767, canvas[d + i] + int(x * g)))
 
 
 # ---------- planification ----------
@@ -296,7 +374,7 @@ def planifier(liste, durees, ancres, defauts, dv, P):
                 d = durees[k] / tempo
                 res.append({"k": k, "debut": s, "duree": d, "tempo": tempo, "ancre": a,
                             "source": "ia" if k in ancres else "proportionnel"})
-                fin_prec = s + d + PAUSES.get(u["fin"], 0.3) * pause
+                fin_prec = s + d + PAUSES.get(u["fin"], 0.3) * pause + (0.3 * pause if k == len(liste) - 2 else 0.0)   # souffle avant la chute
             exces = res[-1]["debut"] + res[-1]["duree"] - (dv + 2.0)
             if exces <= 0 or passe:
                 break
@@ -354,22 +432,41 @@ def zoom_expr(b):
 
 
 # ---------- rendu ----------
-def rendre(video, srt, etiq, voix, extra, final_dur, bornes, sortie, zoom=True):
+def rendre(video, srt, etiq, voix, extra, final_dur, bornes, sortie, zoom=True, deja_norm=False):
     style = "FontName=DejaVu Sans,FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=3,Alignment=2,MarginV=70"
     style_et = "FontName=DejaVu Sans,FontSize=20,Bold=1,PrimaryColour=&H0000E6FF,OutlineColour=&H00000000,Outline=3,Alignment=6,MarginV=90"
     zf = f"scale=w='2*trunc(720*({zoom_expr(bornes)})/2)':h=-2:eval=frame,crop=720:1280,setsar=1," if zoom and ZOOM > 0 else ""
     fc = f"[0:v]{zf}tpad=stop_mode=clone:stop_duration={extra:.2f},subtitles={srt}:force_style='{style}'"
     if etiq:
         fc += f",subtitles={etiq}:force_style='{style_et}'"
-    fc += "[v];[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad[a]"
+    fc += "[v];[1:a]" + ("" if deja_norm else "loudnorm=I=-15:TP=-2:LRA=11,") + "alimiter=limit=0.79:level=disabled,apad[a]"
     p = lancer("ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", voix, "-filter_complex", fc, "-map", "[v]",
                "-map", "[a]", "-t", f"{final_dur:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", sortie)
     if p.returncode and zoom and ZOOM > 0:
         print("Montage : zoom impossible, rendu sans zoom.", p.stderr[-150:])
-        return rendre(video, srt, etiq, voix, extra, final_dur, bornes, sortie, zoom=False)
+        return rendre(video, srt, etiq, voix, extra, final_dur, bornes, sortie, zoom=False, deja_norm=deja_norm)
     if p.returncode:
         raise RuntimeError("ffmpeg : " + p.stderr[-300:])
+
+
+def normaliser_voix(src):
+    """Loudnorm en 2 passes (mesure puis correction lineaire) : voix a ~ -15 LUFS, crete <= -1,5 dBTP.
+    En cas de probleme, on garde le fichier d'origine (le rendu applique alors un loudnorm simple)."""
+    try:
+        p = lancer("ffmpeg", "-nostats", "-i", src, "-af", "loudnorm=I=-15:TP=-2:LRA=11:print_format=json", "-f", "null", "-")
+        m = json.loads(p.stderr[p.stderr.rindex("{"):p.stderr.rindex("}") + 1])
+        if float(m["input_i"]) < -60:
+            return src, False
+        dst = pathlib.Path(str(src).replace(".wav", "_norm.wav"))
+        lancer("ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af",
+               f"loudnorm=I=-15:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
+               "-ar", RATE, "-ac", 1, "-c:a", "pcm_s16le", dst, check=True)
+        return dst, True
+    except Exception as e:
+        print("Montage : normalisation 2 passes impossible, loudnorm simple :", str(e)[:100])
+        return src, False
 
 
 def construire(res, liste, wavs, final_dur, effets, tmp):
@@ -462,6 +559,87 @@ def _compte(pb):
     return c
 
 
+CATALOGUE_SFX = {
+    "ding": ("accent", "carillon clair", "etiquette ou compteur qui apparait"),
+    "whoosh": ("transition", "souffle rapide", "changement de plan, mouvement de camera"),
+    "boum": ("impact", "choc grave et doux", "arrivee, chute, revelation"),
+    "pop": ("accent", "bulle courte", "petit evenement, apparition d'un objet"),
+}
+
+
+def preparer_earshot():
+    """Bruitages Earshot (gratuit, CPU, MIT) mis en cache dans work/sfx_earshot. Tout est optionnel : si Earshot est
+    absent, trop lent ou rate, le monteur garde ses bruitages synthetises. Renvoie le catalogue des sons utilises."""
+    cat = []
+    exe = shutil.which("earshot") if EARSHOT else None
+    for nom, (cate, desc, usage) in CATALOGUE_SFX.items():
+        entree = {"nom": nom, "categorie": cate, "description": desc, "usage": usage, "source": "synthese interne (aucune licence)"}
+        f = SFX_DIR / f"{nom}.wav"
+        if exe and not f.exists() and not getattr(preparer_earshot, "abandon", False):
+            SFX_DIR.mkdir(parents=True, exist_ok=True)
+            try:
+                p = lancer(exe, "make", SFX_REQUETES[nom], "-o", f, timeout=120)
+                if p.returncode or not f.exists() or not (0.05 <= duree(f) <= 4.0):
+                    raise RuntimeError((p.stderr or p.stdout or "son invalide")[-150:])
+            except Exception as e:                       # lent, absent ou rate : on abandonne Earshot pour cette execution
+                print(f"Earshot : {nom} impossible ({str(e)[:120]}) -> bruitages synthetises.")
+                f.unlink(missing_ok=True)
+                preparer_earshot.abandon = True
+        if f.exists() and sfx_earshot(nom):
+            entree.update(source="Earshot (MIT, sons libres de droits)", duree_s=round(duree(f), 2))
+        cat.append(entree)
+    print("Bruitages :", ", ".join(f"{e['nom']}={'Earshot' if e['source'].startswith('Earshot') else 'synthese'}" for e in cat))
+    return cat
+
+
+def mesure_audio(fichier):
+    """Mesures du mix final : loudness integree, true peak, saturation, silences longs. Jamais bloquant."""
+    try:
+        p = lancer("ffmpeg", "-nostats", "-i", fichier, "-vn", "-af", "ebur128=peak=true,silencedetect=n=-45dB:d=1.2",
+                   "-f", "null", "-")
+        fin = p.stderr.split("Summary:")[-1]
+        lufs = re.search(r"I:\s+(-?[\d.]+) LUFS", fin)
+        pic = re.search(r"Peak:\s+(-?[\d.]+) dBFS", fin)
+        silences = len(re.findall(r"silence_start", p.stderr))
+        moy, mx = niveaux(fichier)
+        m = {"lufs_integre": float(lufs.group(1)) if lufs else None, "true_peak_dbtp": float(pic.group(1)) if pic else None,
+             "volume_max_db": mx, "silences_longs_1_2s": silences, "cible": "-16 a -14 LUFS, true peak <= -1 dBTP"}
+        m["conforme"] = bool(m["lufs_integre"] is not None and -17.5 <= m["lufs_integre"] <= -13
+                             and (m["true_peak_dbtp"] is None or m["true_peak_dbtp"] <= -0.9)
+                             and (mx is None or mx < -0.1))
+        return m
+    except Exception as e:
+        return {"erreur": str(e)[:100]}
+
+
+def corriger_crete(final, audio):
+    """L'encodage AAC peut depasser la crete visee : si le true peak final > -1 dBTP, on baisse le son de l'exces
+    (la video n'est pas re-encodee), au plus 2 fois. Jamais bloquant."""
+    for _ in range(2):
+        tp = audio.get("true_peak_dbtp")
+        if tp is None or tp <= -1.0:
+            break
+        x = round(tp + 1.5, 1)
+        tmp = pathlib.Path(final).with_name("curios-final-gain.mp4")
+        p = lancer("ffmpeg", "-y", "-loglevel", "error", "-i", final, "-af", f"volume=-{x}dB", "-c:v", "copy", "-c:a", "aac",
+                   "-b:a", "160k", "-movflags", "+faststart", tmp)
+        if p.returncode or not tmp.exists():
+            break
+        avant = pathlib.Path(final).with_name("curios-final-avant-gain.mp4")
+        shutil.copy(final, avant)
+        tmp.replace(final)
+        nouveau = mesure_audio(final)
+        if (nouveau.get("true_peak_dbtp") or 99) >= tp:          # pas d'amelioration : on garde l'original
+            avant.replace(final)
+            print(f"Audio : baisse de {x} dB sans effet sur la crete ({tp} -> {nouveau.get('true_peak_dbtp')}) : version d'origine gardee.")
+            break
+        avant.unlink(missing_ok=True)
+        audio = nouveau
+        audio["volume_baisse_de_db"] = audio.get("volume_baisse_de_db", 0) + x
+        print(f"Audio : crete trop haute apres encodage, volume baisse de {x} dB -> {audio.get('true_peak_dbtp')} dBTP.")
+    return audio
+
+
 def main(synthese=synth, appel=gemini):
     video = OUT / "curios.mp4"
     if not video.exists():
@@ -476,7 +654,9 @@ def main(synthese=synth, appel=gemini):
         if sb.get("scenario") == etat["scenario"] and sb.get("scenes"):
             scenes = [x["narration"] for x in sb["scenes"]]
             etiq = [x.get("etiquette", "") for x in sb["scenes"]]
+    synthese = choisir_moteur(synthese)
     modele = telecharger_voix() if synthese is synth else None
+    sons_earshot = preparer_earshot()
     tmp = OUT / "voix_tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     dv = duree(video)
@@ -532,7 +712,8 @@ def main(synthese=synth, appel=gemini):
             et_path.write_text("\n".join(f"{n}\n{temps_srt(a)} --> {temps_srt(b)}\n{t}\n" for n, (t, a, b) in enumerate(et, 1)),
                                encoding="utf-8")
         cand = OUT / f"candidat_{cycle}.mp4"
-        rendre(video, OUT / "sous-titres.srt", et_path, OUT / "voix.wav", max(0.0, final_dur - dv), final_dur, bornes, cand)
+        voix_n, ok_n = normaliser_voix(OUT / "voix.wav")
+        rendre(video, OUT / "sous-titres.srt", et_path, voix_n, max(0.0, final_dur - dv), final_dur, bornes, cand, deja_norm=ok_n)
         pb, sim, score = controler(res, cand, dv, final_dur, texte_total, appel)
         sim_ok = sim if sim is not None else sim_ok
         essais.append({"cycle": cycle, "score": score, "problemes": pb, "similitude_voix": sim})
@@ -550,7 +731,14 @@ def main(synthese=synth, appel=gemini):
     d = duree(final)
     if d < MIN_FINAL:
         raise RuntimeError(f"Video finale trop courte : {d:.1f}s")
-    rapport = {"version": 2, "duree_video": round(dv, 2), "duree_finale": round(d, 2), "phrases": len(liste),
+    audio = corriger_crete(final, mesure_audio(final))
+    print("Audio :", audio)
+    if audio.get("conforme") is False:
+        print("::warning::Audio hors cible (voir rapport-montage.json) : a ecouter avant publication.")
+    rapport = {"version": 3, "voix": {"moteur": "edge" if STATS_VOIX["edge"] else "piper", "phrases_edge": STATS_VOIX["edge"],
+                                      "phrases_piper": STATS_VOIX["piper"], "voix_edge": sorted(STATS_VOIX["voix"]),
+                                      "phrases_en_secours": STATS_VOIX["secours"]},
+               "audio": audio, "catalogue_bruitages": sons_earshot, "duree_video": round(dv, 2), "duree_finale": round(d, 2), "phrases": len(liste),
                "phrases_reperees_sur_la_video": len(ancres), "changements_de_plan": len(coupes),
                "effets": {"ding": sum(1 for _, n in effets if n == "ding"), "whoosh": sum(1 for _, n in effets if n == "whoosh"), "pop": sum(1 for _, n in effets if n == "pop"), "boum": sum(1 for _, n in effets if n == "boum"),
                           "zoom": ZOOM}, "cycles": essais, "retenu": essais.index(min(essais, key=lambda e: e["score"])),
@@ -569,3 +757,4 @@ def main(synthese=synth, appel=gemini):
 if __name__ == "__main__":
     main()
 
+               
