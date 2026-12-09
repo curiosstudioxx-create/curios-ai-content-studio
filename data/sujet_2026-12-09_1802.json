@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-09_1802-001",
+  "statut": "valide",
+  "titre": "La sieste du canapé",
+  "lieu": "une plage",
+  "objet": "un canapé",
+  "histoire": "Dans cette ville, tout le monde s'endort instantanément sur place dès qu'un canapé apparaît sur la plage, sauf moi, qui ne tombe jamais de sommeil. Au tout début, mamie installe tranquillement sa petite serviette à rayures sur le sable fin. Un vieux canapé en tissu arrive soudainement, porté par un vent très violent. Elle s'effondre nette et s'endort profondément au milieu des petites vagues. Juste après, le maître-nageur s'apprête à siffler un imprudent touriste. Un autre canapé réapparaît pile sur sa haute chaise de surveillance. Il s'endort instantanément et tombe lourdement dans le sable chaud. Ensuite, une marée géante de canapés débarque sans prévenir. Des centaines de meubles colorés envahissent totalement la plage. Ils menacent rapidement d'engloutir les trois mille touristes figés de sommeil. Moi, je regarde cette scène complètement folle sans ressentir la moindre petite fatigue. Je ne perds pas une seule seconde précieuse. Je repère un énorme tracteur de chantier jaune laissé sans surveillance. Je monte rapidement dedans et je fonce à toute vitesse. Je rentre directement dans la montagne de meubles. J'éjecte tout le mobilier dans l'océan dans un vacarme assourdissant. La plage est maintenant recouverte de coussins détrempés, mais au moins mamie a fini sa sieste dans cette ville.",
+  "mots": 203,
+  "duree_estimee_sec": 72,
+  "problemes": [],
+  "plan": {
+    "titre": "La sieste du canapé",
+    "accroche": "Dans cette ville, tout le monde s'endort instantanément sur place dès qu'un canapé apparaît sur la plage, sauf Mathéo, qui ne tombe jamais de sommeil.",
+    "regle": "Dans cette ville, tout le monde s'endort instantanément sur place dès qu'un canapé apparaît sur la plage, sauf Mathéo, qui ne tombe jamais de sommeil.",
+    "evenements": [
+      "Mamie installe sa serviette, un vieux canapé en tissu arrive soudainement porté par le vent, elle s'effondre endormie au milieu des vagues.",
+      "Le maître-nageur s'apprête à siffler un imprudent, le canapé réapparaît sur sa chaise, il s'endort net et tombe en cabane dans le sable.",
+      "Une marée géante de canapés de toutes les couleurs envahit toute la plage et menace d'engloutir les milliers de touristes figés de sommeil."
+    ],
+    "chute": "Mathéo, qui ne dort pas, attrape un tracteur de chantier laissé sans surveillance, fonce dans la montagne de canapés et éjecte tout le mobilier dans l'océan dans un vacarme assourdissant.",
+    "phrase_finale": "La plage est recouverte de coussins détrempés, mais au moins mamie a fini sa sieste."
+  },
+  "histoire_originale": "Dans cette ville, tout le monde s'endort instantanément sur place dès qu'un canapé apparaît sur la plage, sauf Mathéo, qui ne tombe jamais de sommeil. Au tout début, mamie installe tranquillement sa petite serviette à rayures. Un vieux canapé en tissu arrive soudainement porté par le vent violent. Elle s'effondre net et endormie au milieu des vagues. Juste après, le maître-nageur s'apprête à siffler un imprudent. Un autre canapé réapparaît pile sur sa chaise haute. Il s'endort instantanément et tombe en cabane dans le sable chaud. Ensuite, une marée géante de canapés débarque. Des centaines de meubles colorés envahissent la plage. Ils menacent d'engloutir les trois mille touristes figés de sommeil. Moi, je regarde cette scène complètement folle sans ressentir la moindre fatigue. Je ne perds pas une seule seconde. Je repère un énorme tracteur de chantier laissé sans surveillance. Je monte dedans et je fonce à toute vitesse. Je rentre dans la montagne de meubles. J'éjecte tout le mobilier dans l'océan dans un vacarme assourdissant. La plage est maintenant recouverte de coussins détrempés, mais au moins mamie a fini sa sieste.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
