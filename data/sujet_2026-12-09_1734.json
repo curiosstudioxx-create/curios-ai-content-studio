@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-09_1734-001",
+  "statut": "valide",
+  "titre": "La grande sieste de la rue principale",
+  "regle_ville": "tout le monde fait la sieste sur place dès que le ciel devient gris, sauf Mathéo, qui ne s'endort jamais",
+  "lieu": "la rue principale",
+  "objet": "un lance-roquettes en mousse",
+  "histoire": "Dans cette ville, tout le monde fait la sieste sur place dès que le ciel devient gris. Sauf moi qui ne m'endors jamais, et je vous jure que c'est l'enfer au quotidien. Par exemple, ma mamie prépare tranquillement son café sur un tabouret au milieu de la rue. Le ciel devient gris une seconde, et là, elle s'effondre direct en ronflant bruyamment dans le sucre en poudre. Un peu plus loin, le boulanger sort sa fournée de croissants tout chauds. Mais le ciel gris arrive d'un coup, il s'allonge en pleine rue et écrase toutes ses viennoiseries sous son gros ventre. C'est un gâchis total, mais personne ne bouge. Et soudain, une alarme géante s'emballe sur le toit de la mairie en mettant toute la ville en boucle avec un boucan d'enfer. Cet appareil déclenche alors des vagues de nuages gris artificiels. Ils font piquer du nez trois cents personnes d'un seul coup au milieu du carrefour, et tout le monde cuve par terre comme une bande de phoques échoués. Moi, je ne dors pas, je prends mon lance-roquettes en mousse et je vise la mairie. Je tire une énorme patate rose qui fuse à toute vitesse et pulvérise l'alarme géante. Cette explosion réveille brutalement toute la ville dans une pluie de confettis et de poussière, alors tout le monde est furieux mais ma mamie a enfin retrouvé son café.",
+  "mots": 230,
+  "duree_estimee_sec": 81,
+  "problemes": [],
+  "plan": {
+    "titre": "La grande sieste de la rue principale",
+    "accroche": "Dans cette ville, tout le monde fait la sieste sur place dès que le ciel devient gris, sauf Mathéo, qui ne s'endort jamais.",
+    "regle": "Dans cette ville, tout le monde fait la sieste sur place dès que le ciel devient gris, sauf Mathéo, qui ne s'endort jamais.",
+    "evenements": [
+      "Mamie prépare le café sur un tabouret dans la rue, le ciel devient gris, elle s'effondre direct et s'endort en ronflant dans le sucre en poudre.",
+      "Le boulanger sort sa fournée de croissants tout chauds, le ciel gris arrive d'un coup, il s'allonge en pleine rue et écrase toutes ses viennoiseries sous son ventre.",
+      "Une alarme géante s'emballe sur la mairie et met toute la ville en boucle, déclenchant des vagues de nuages gris artificiels qui font piquer du nez trois cents personnes d'un seul coup au milieu du carrefour."
+    ],
+    "chute": "Mathéo, lui, ne dort pas : il prend son lance-roquettes en mousse, vise la mairie et tire une énorme patate rose qui pulvérise l'alarme géante, réveillant brutalement toute la ville dans une pluie de confettis et de poussière.",
+    "phrase_finale": "Tout le monde est réveillé et furieux, mais mamie a retrouvé son café."
+  },
+  "histoire_originale": "Dans cette ville, tout le monde fait la sieste sur place dès que le ciel devient gris, sauf Mathéo, qui ne s'endort jamais. Je vous jure que c'est l'enfer au quotidien. Par exemple, mamie prépare tranquillement son café sur un tabouret au milieu de la rue. Le ciel devient gris une seconde, et là, elle s'effondre direct. Elle s'endort en ronflant bruyamment dans le sucre en poudre. Un peu plus loin, le boulanger sort sa fournée de croissants tout chauds. Le ciel gris arrive d'un coup, il s'allonge en pleine rue et écrase toutes ses viennoiseries sous son gros ventre. C'est un gâchis total, mais personne ne bouge. Soudain, une alarme géante s'emballe sur le toit de la mairie. Elle met toute la ville en boucle avec un boucan d'enfer. Ça déclenche des vagues de nuages gris artificiels. Ces nuages font piquer du nez trois cents personnes d'un seul coup au milieu du carrefour. Tout le monde cuve par terre comme une bande de phoques échoués. Moi, je ne dors pas. Je prends mon lance-roquettes en mousse et je vise la mairie. Je tire une énorme patate rose qui fuse à toute vitesse. Elle pulvérise l'alarme géante dans un fracas total. Ça réveille brutalement toute la ville dans une pluie de confettis et de poussière. Tout le monde est réveillé et furieux, mais mamie a retrouvé son café.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": []
+  }
+}
