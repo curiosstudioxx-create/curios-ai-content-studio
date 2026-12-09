@@ -11,109 +11,84 @@ CLE = os.environ["GEMINI_API_KEY"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 MIN_MOTS, MAX_MOTS = 200, 280  # durée estimée à ~170 mots/min à voix haute
 ESSAIS = 3
-MAX_PHRASE = 26  # phrases courtes pour rester fluide à l'oral
+MAX_PHRASE = 30  # mots par phrase : au-delà, difficile à dire à voix haute d'une traite
 
-# Règles absurdes de ville : tout le monde suit la règle, sauf Mathéo.
-REGLES_VILLE = [
-    "tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui reste immobile et ne danse jamais",
-    "tout le monde crie « C'EST L'HEURE DU GOÛTER ! » dès qu'une cloche sonne, sauf Mathéo, qui ne réagit jamais à la cloche",
-    "tout le monde fait la sieste sur place dès que le ciel devient gris, sauf Mathéo, qui ne s'endort jamais",
-    "tout le monde applaudit pendant dix secondes dès qu'une porte grince, sauf Mathéo, qui n'applaudit jamais",
-    "tout le monde échange son chapeau ou son sac avec son voisin dès qu'un klaxon retentit, sauf Mathéo, qui garde toujours ses affaires",
-    "tout le monde recule de trois pas dès qu'un téléphone vibre, sauf Mathéo, qui ne recule jamais",
-    "tout le monde salue comme un soldat dès qu'un pigeon décolle, sauf Mathéo, qui ne fait jamais le salut",
-    "tout le monde s'accroupit dès qu'un éternuement résonne, sauf Mathéo, qui reste toujours debout",
+# Exemples de l'esprit et du format (l'IA s'en inspire pour inventer ses propres scénarios, jamais de copie).
+EXEMPLES_ESPRIT = [
+    "Dans cette ville, tout le monde danse dès qu'une musique passe, sauf Mathéo qui ne danse jamais : mamie renverse son café en voulant se servir, Léa perd sa partie à cause d'un twerk au mauvais moment, le maire se met à danser en plein discours avec tout le public, puis un monstre géant arrive avec une enceinte énorme qui diffuse de la musique en boucle ; personne ne peut le battre parce que tout le monde danse sauf Mathéo, qui sort son supra lance-roquettes qui baise des mère, déclenche une explosion gigantesque qui détruit le monstre et la ville... en propulsant tout le monde en l'air,la ville n'existe plus mais au moins mamie est vivante.",
+    "Dans cette ville, tout le monde s'arrête net dès qu'un klaxon retentit, sauf Mathéo : la boulangère reste figée avec une pelle à pain en l'air, un livreur bloque tout un carrefour en plein virage, un arbitre siffle puis se fige comme une statue, et quand un camion fou arrive en klaxonnant sans arrêt, pret a ecrase les habitant imobile, Mathéo agit sans être bloqué et retourne la situation avec un geste absurde qui fait un boucan pas possible avant de boucler sur le détail du début.",
+    "Dans cette ville, tout le monde crie « C'EST L'HEURE ! » dès qu'une horloge sonne, sauf Mathéo : le voisin pendaant qu'il tend le linge « C'EST L'HEURE ! ». la grand-mère fait tomber ses lunettes dans la soupe « C'EST L'HEURE ! », le maire qui se regarde dans le miroire « C'EST L'HEURE ! », et quand une sirène géante s'emballe sur la place en déclenchant la règle à répétition, Mathéo casse le truc avec une idée disproportionnée et drôle.",
 ]
 
-# Personnages secondaires récurrents pour illustrer la règle dès le début.
-PERSONNAGES = [
-    "mamie qui prépare le café",
-    "Léa concentrée sur son téléphone",
-    "le maire en plein discours officiel",
-    "le boulanger avec sa fournée de croissants",
-    "l'arbitre au bord du terrain",
-    "le facteur avec sa sacoche pleine",
-]
+EXEMPLE_PLAN = """{"titre": "La musique de trop", "accroche": "Dans cette ville, tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui ne danse jamais.", "regle": "Dans cette ville, tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui ne danse jamais.", "evenements": ["Mamie prépare le café, la musique passe d'un coup, elle se met à danser et renverse tout son café sur le comptoir.", "Léa joue tranquillement sur son téléphone, la musique repart, elle perd sa partie parce qu'elle danse au pire moment, et le maire se met à danser en plein discours avec tout le monde.", "Un monstre géant arrive en ville avec une enceinte géante qui passe de la musique non-stop, et personne ne peut le vaincre parce que tout le monde danse."], "chute": "Mathéo, qui ne danse pas, sort son supra lance-roquettes qui baise des mère et tire une explosion monstrueuse qui détruit le monstre et casse une bonne partie de la ville en propulsant tout le monde en l'air.", "phrase_finale": "Tout est en vrac autour du comptoir, mais au moins mamie est vivante."}"""
 
-# Escalades finales (menace, chaos ou retournement absurde) pour faire monter la tension avant la chute.
-ESCALADES = [
-    "un monstre géant débarque avec une énorme enceinte qui diffuse le déclencheur en boucle",
-    "un camion-citerne fou fonce droit vers la place centrale en déclenchant la règle à chaque mètre",
-    "une alarme géante s'emballe sur la mairie et met toute la ville en boucle",
-    "un robot géant déréglé attaque le quartier en activant la règle encore et encore",
-]
-
-# Inspirations de rythme, d'escalade et de chute (jamais copiées mot pour mot).
-INSPIRATIONS = [
-    "Enchaîner 2 ou 3 scènes courtes où des personnages secondaires se font piéger par la règle au pire moment, puis faire monter la menace, et laisser Mathéo casser la règle avec un truc complètement disproportionné ou malin.",
-    "Installer la règle dès l'accroche, montrer un gag concret avec un proche (mamie, Léa, le maire), ajouter un chiffre précis, faire péter la situation avec une menace absurde, puis conclure sur un détail rassurant ou drôle.",
-    "Rythme rapide de format court : chaque scène relance le déclencheur de la règle, la situation devient incontrôlable pour tout le monde sauf Mathéo, et la chute boucle sur un personnage du début.",
-]
+EXEMPLE_HISTOIRE = """Dans cette ville, tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui ne danse jamais. Dès qu'un son se lance, personne ne peut résister. Mamie prépare le café, la musique passe d'un coup, elle se met à danser et renverse tout le café par terre. Juste après, Léa est à fond sur son jeu préféré, la musique repart, elle twerk en pleine action et perd bêtement la partie. Au même moment, le maire fait un discours devant toute la place, la musique se relance et tout le monde danse avec lui. Moi, Mathéo, je regarde ça sans bouger. Puis un monstre géant débarque avec une enceinte géante qui crache de la musique sans s'arrêter. Personne ne peut le vaincre parce que la ville entière danse. Sauf moi. Je sors mon supra lance-roquettes qui baise des mère et je tire un coup énorme. La grosse explosion casse tout, propulse tout le monde en l'air et met le monstre hors d'état de nuire, même si la ville est bien abîmée. La poussière retombe près du comptoir, et au moins mamie est vivante."""
 
 LIEUX = [
-    "la place du marché", "la gare centrale", "la boulangerie du coin", "le parc municipal",
-    "le gymnase", "la rue principale", "le port", "la mairie",
+    "une gare", "une piscine municipale", "un supermarché", "une école", "un cinéma", "un aéroport",
+    "une bibliothèque", "un stade", "un hôtel", "une pizzeria", "un zoo", "une mairie",
+    "un parc d'attractions", "un garage", "un musée", "une plage",
 ]
 OBJETS = [
-    "une cafetière", "un mégaphone", "une enceinte portable", "un chariot",
-    "une horloge", "un talkie-walkie", "un panneau d'affichage", "un lance-roquettes en mousse",
+    "un panneau lumineux", "une horloge cassée", "un ascenseur", "une machine à café",
+    "un mégaphone", "un chariot", "une porte tournante", "un distributeur de billets",
+    "un ballon géant", "un tapis roulant", "une sirène", "un canapé", "un supra lance-roquettes qui baise des mère"
 ]
 
-EXEMPLE_PLAN = """{"titre": "La musique de trop", "accroche": "Dans cette ville, tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui reste immobile et ne danse jamais.", "regle": "Dans cette ville, tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui reste immobile et ne danse jamais.", "evenements": ["Mamie prépare le café, la musique démarre d'un coup, elle se met à danser et renverse trois tasses brûlantes sur le comptoir.", "Léa joue tranquillement sur son téléphone, la musique repart, elle lâche tout en dansant et perd sa partie à la dernière seconde, pendant que le maire danse en plein discours.", "Un monstre géant arrive au milieu de la ville avec une enceinte énorme qui passe de la musique à fond, personne ne peut l'arrêter parce que tout le monde danse."], "chute": "Mathéo, lui, ne danse pas : il sort son supra lance-roquettes, tire une explosion monstrueuse qui détruit le monstre et abîme une bonne partie de la ville, tout le monde vole en l'air.", "phrase_finale": "Tout est cassé autour de la cafetière, mais au moins mamie est vivante."}"""
+PROMPT_PLAN = """Tu es le scénariste de CURIOS, une chaîne TikTok française d'histoires loufoques.
+Tu prépares le PLAN d'une histoire. Tu n'écris pas encore l'histoire complète.
 
-EXEMPLE_HISTOIRE = """Dans cette ville, tout le monde danse dès qu'une musique démarre, sauf Mathéo, qui reste immobile et ne danse jamais. Dès que le premier son sort, personne ne contrôle plus rien. Mamie prépare le café, la musique démarre d'un coup, elle se met à danser et renverse tout le café sur la table. Deux minutes plus tard, Léa est à fond sur sa partie, la musique se relance, elle bouge dans tous les sens et perd bêtement. Juste à côté, le maire fait un discours sérieux devant quarante habitants, la musique repart et tout le monde danse au milieu de la place. Moi, Mathéo, je regarde ça sans bouger d'un millimètre. Puis un monstre géant débarque avec une enceinte colossale qui crache de la musique non-stop. Personne ne peut le vaincre parce que la ville entière danse. Sauf moi. Je sors mon supra lance-roquettes et je tire un coup énorme. L'explosion fait trembler le sol, propulse tout le monde en l'air et pulvérise le monstre, même si la ville en prend un sacré coup. La poussière retombe près de la cafetière, et au moins mamie est vivante."""
+Recette et esprit (inspire-toi de l'esprit, ne copie pas mot pour mot les exemples) :
+- Une ville, une règle absurde suivie par tout le monde, et un héros qui casse la règle ou s'en sort grâce à ça : ce héros c'est Mathéo (« je », « moi »), le personnage principal.
+- Pour faire comprendre la règle dès le début, tu mets en scène d'autres personnages drôles et concrets (par exemple mamie, Léa, le maire, un voisin, un commerçant...) qui se font piéger par la règle au mauvais moment.
+- Puis la situation monte en intensité (une menace, un chaos général, une escalade absurde) et Mathéo agit parce qu'il n'est pas bloqué par la règle, avec un geste démesuré, malin ou explosif, suivi d'une chute drôle et d'une boucle finale.
+- Aucune référence aux jeux vidéo : uniquement des situations absurdes, des personnages, des gags concrets et une montée en puissance.
 
-PROMPT_PLAN = """Tu es le scénariste d'une chaîne TikTok française d'histoires courtes, absurdes et drôles.
-Tu prépares uniquement le PLAN d'une histoire. Tu n'écris pas encore l'histoire complète.
+Exemples de l'esprit recherché (ne réutilise ni les mêmes idées ni les mêmes blagues) :
+{{EXEMPLES_ESPRIT}}
 
-Règles de narration :
-- L'histoire commence toujours par « Dans cette ville, ... » et met en scène le héros Mathéo (« je », « moi »), qui ne suit PAS la règle absurde de la ville.
-- Utilise des personnages secondaires concrets (par exemple mamie, Léa, le maire) pour montrer dès le début comment la règle fait rater des actions simples ou ridicules.
-- Aucune référence aux jeux vidéo : uniquement des situations du quotidien, des personnages, des gags visuels et une escalade absurde.
+Contraintes imposées pour varier :
+- Lieu de départ : {{LIEU}}
+- Objet présent dans la scène : {{OBJET}}
 
-Données du jour :
-- Règle imposée : {{REGLE_VILLE}}
-- Lieu : {{LIEU}} | Objet : {{OBJET}}
-- Personnages suggérés : {{PERSOS}}
-- Idée d'escalade : {{ESCALADE}}
-- Inspiration de rythme : {{INSPIRATION}}
-- Déjà faits (à éviter) : {{DEJA}}
+Histoires déjà faites (n'en reprends ni l'idée principale, ni le gag, ni la chute) :
+{{DEJA}}
 
-Contraintes du plan :
-- « accroche » : commence exactement par « Dans cette ville, » et pose la règle absurde + le fait que Mathéo ne la suit pas.
-- « regle » : reprend exactement la même phrase que l'accroche.
-- « evenements » : exactement 3 événements qui s'enchaînent en montant en intensité (1 : gag avec un premier personnage ; 2 : autre personnage ou situation ridiculisée par la règle ; 3 : escalade / menace / chaos total).
-- « chute » : Mathéo agit parce qu'il n'est pas bloqué par la règle, avec un geste absurde ou démesuré qui règle la menace mais crée un gros chaos.
-- « phrase_finale » : une chute courte et drôle qui reboucle ou rassure sur un détail concret.
+Règles du plan :
+- « accroche » : commence obligatoirement par « Dans cette ville, » et pose clairement la règle absurde ainsi que le fait que Mathéo n'y est pas soumis comme les autres.
+- « regle » : reprend exactement la même phrase que « accroche ».
+- « evenements » : exactement 3 événements qui s'enchaînent en montant d'un cran à chaque fois (gags sur d'autres personnages puis grosse escalade / menace).
+- « chute » : comment Mathéo casse la règle ou règle la situation de façon logique par rapport à sa différence, même si ça met du chaos partout.
+- « phrase_finale » : une dernière phrase courte et drôle qui reprend un élément/mot de l'accroche ou du début pour boucler.
 
-Exemple de plan (ne copie pas ses gags, garde le niveau d'absurde et de rythme) :
+Exemple de structure JSON attendue :
 {{EXEMPLE_PLAN}}
 
-Réponds uniquement avec un objet JSON valide :
+Réponds uniquement avec un objet JSON valide de ce format :
 {"titre": "...", "accroche": "...", "regle": "...", "evenements": ["...", "...", "..."], "chute": "...", "phrase_finale": "..."}"""
 
-PROMPT_ECRIRE = """Tu es l'auteur d'une chaîne TikTok française d'histoires courtes racontées à voix haute.
-Écris l'histoire complète à partir du PLAN ci-dessous, en respectant le style rapide, vivant et absurde.
+PROMPT_ECRIRE = """Tu es l'auteur de CURIOS, une chaîne TikTok française d'histoires loufoques racontées à voix haute.
+Écris l'histoire complète à partir du PLAN ci-dessous. Respecte-le strictement.
 
 PLAN :
 {{PLAN}}
 
-Règles strictes :
-- L'histoire commence par « Dans cette ville, » et reprend la phrase « regle » mot pour mot au début.
-- Suit l'ordre du plan : accroche / règle, les 3 événements, la chute, puis la phrase finale.
-- Raconte au présent, à la première personne (« je » = Mathéo), comme un pote qui raconte un truc fou à voix haute.
-- Phrases courtes et percutantes (26 mots maximum par phrase), chiffres précis quand ça aide le gag.
+Règles :
+- Commence obligatoirement par « Dans cette ville, » et reprends la phrase « regle » du plan mot pour mot au début.
+- Respecte l'ordre : accroche / règle, les 3 événements dans l'ordre, la chute, puis la phrase finale.
+- Raconte au présent, À LA PREMIÈRE PERSONNE (« je » = Mathéo), comme un ami drôle qui raconte un truc fou à voix haute : rythme vivant, chiffres précis quand ça aide le gag, petite chute comique à la fin des scènes.
+- Phrases courtes et fluides à l'oral (30 mots maximum par phrase).
 - Aucune référence aux jeux vidéo.
-- Longueur impérative : entre 200 et 280 mots (vise idéalement 225-255 mots).
-- Un seul paragraphe, sans retour à la ligne.
-- Utilise uniquement les guillemets « » (jamais de guillemets droits ").
+- Si des problèmes sont indiqués plus bas, ils ont priorité absolue.
+- Longueur : entre 200 et 280 mots (jamais moins de 200, jamais plus de 280).
+- Un seul paragraphe, sans retour à la ligne, guillemets « » pour les dialogues, jamais de guillemets droits ".
 
-Exemple de style (ne réutilise pas les mêmes gags) :
+Exemple de style (ne réutilise ni ses idées ni ses blagues) :
 {{EXEMPLE_HISTOIRE}}
 {{CORRECTIONS}}
 Réponds uniquement avec l'histoire, sans titre ni commentaire."""
 
-PROMPT_CONTROLE = """Tu es un relecteur strict. Vérifie si cette histoire respecte le plan et le format demandé.
+PROMPT_CONTROLE = """Tu es un relecteur très exigeant. Cherche activement les défauts de cette histoire. Au moindre doute, réponds ok=false.
 
 PLAN :
 {{PLAN}}
@@ -122,12 +97,12 @@ HISTOIRE :
 {{HISTOIRE}}
 
 Vérifie :
-1. L'histoire commence par « Dans cette ville, » et la règle absurde est claire.
-2. Les 3 événements du plan sont bien racontés dans l'ordre avec une vraie escalade.
-3. Mathéo ne subit pas la règle comme les autres et déclenche la chute.
-4. Aucune référence aux jeux vidéo, français naturel, pas de contradiction grossière.
+1. L'histoire commence bien par « Dans cette ville, » et la règle absurde est claire dès le début.
+2. Les 3 événements du plan sont tous racontés dans l'ordre, avec une vraie montée en intensité.
+3. Mathéo ne subit pas la règle comme les autres et déclenche la chute de façon cohérente avec la règle.
+4. Aucune contradiction grossière, aucune référence aux jeux vidéo, français naturel.
 
-Réponds uniquement avec ce JSON : {"ok": true ou false, "problemes": ["..."]}"""
+Réponds uniquement avec ce JSON : {"ok": true ou false, "problemes": ["problème précis 1", "..."]}"""
 
 
 def appeler(url, corps=None):
@@ -144,6 +119,10 @@ def extraire_json(texte):
     if debut == -1 or fin == -1:
         raise ValueError("pas de JSON dans la réponse : " + texte[:200])
     return json.loads(texte[debut : fin + 1], strict=False)
+
+
+def mots_cles(t):
+    return set(re.findall(r"[a-zàâçéèêëîïôûùüÿœ]{5,}", norm(t).lower()))
 
 
 def norm(t):
@@ -175,6 +154,7 @@ print("Modèles à essayer :", candidats)
 
 
 def generer(prompt, temperature):
+    """Essaie les modèles dans l'ordre et garde en premier celui qui répond."""
     global candidats
     corps = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -193,7 +173,7 @@ def generer(prompt, temperature):
             print("ECHEC", modele, e.code, e.read().decode()[:200])
         except Exception as e:
             print("ECHEC", modele, repr(e)[:300])
-    raise SystemExit("Aucun modèle n'a fonctionné.")
+    raise SystemExit("Aucun modèle n'a fonctionné (voir les messages ci-dessus).")
 
 
 deja = []
@@ -204,12 +184,9 @@ for _f in sorted(glob.glob("data/sujet_*.json"))[-12:]:
     except Exception:
         pass
 
-regle_ville = random.choice(REGLES_VILLE)
-lieu = random.choice(LIEUX)
-objet = random.choice(OBJETS)
-persos = ", ".join(random.sample(PERSONNAGES, 3))
-escalade = random.choice(ESCALADES)
-inspiration = random.choice(INSPIRATIONS)
+lieu, objet = random.choice(LIEUX), random.choice(OBJETS)
+exemples_esprit_txt = "\n".join(f"- {ex}" for ex in random.sample(EXEMPLES_ESPRIT, len(EXEMPLES_ESPRIT)))
+print("Lieu :", lieu, "| objet :", objet)
 
 plan = None
 for tentative in range(ESSAIS):
@@ -218,25 +195,28 @@ for tentative in range(ESSAIS):
             generer(
                 remplir(
                     PROMPT_PLAN,
-                    REGLE_VILLE=regle_ville,
+                    EXEMPLES_ESPRIT=exemples_esprit_txt,
+                    EXEMPLE_PLAN=EXEMPLE_PLAN,
                     LIEU=lieu,
                     OBJET=objet,
-                    PERSOS=persos,
-                    ESCALADE=escalade,
-                    INSPIRATION=inspiration,
                     DEJA="\n".join(deja) or "(aucune)",
-                    EXEMPLE_PLAN=EXEMPLE_PLAN,
                 ),
                 1.0,
             )
         )
-        if not norm(p.get("accroche", "")).startswith("Dans cette ville,"):
-            raise ValueError("l'accroche doit commencer par « Dans cette ville, »")
+        accroche = norm(p.get("accroche", ""))
+        regle = norm(p.get("regle", ""))
+        if not accroche.startswith("Dans cette ville,"):
+            raise ValueError("l'accroche doit commencer par « Dans cette ville, » : " + accroche[:120])
+        if not regle:
+            raise ValueError("champ regle vide")
         if len(p.get("evenements", [])) != 3:
             raise ValueError("il faut exactement 3 événements")
-        for cle in ("titre", "accroche", "regle", "chute", "phrase_finale"):
+        for cle in ("titre", "accroche", "chute", "phrase_finale"):
             if not str(p.get(cle, "")).strip():
                 raise ValueError("champ vide : " + cle)
+        if tentative < ESSAIS - 1 and not (mots_cles(p["accroche"]) & mots_cles(p["phrase_finale"])):
+            raise ValueError("la phrase finale ne reprend aucun mot de l'accroche")
         plan = p
         break
     except Exception as e:
@@ -260,24 +240,26 @@ for essai in range(1, ESSAIS + 1):
             0.8,
         ).split()
     )
-    mots = len(histoire.split())
+    histoire_norm = norm(histoire)
+    mots = len(histoire_norm.split())
     problemes = []
-    if not norm(histoire).startswith("Dans cette ville,"):
+    if not histoire_norm.startswith("Dans cette ville,"):
         problemes.append("l'histoire doit commencer par « Dans cette ville, »")
     if not (MIN_MOTS <= mots <= MAX_MOTS):
         problemes.append(f"longueur : {mots} mots, il en faut entre {MIN_MOTS} et {MAX_MOTS}")
-    if norm(plan["regle"]) not in norm(histoire):
+    if norm(plan["regle"]) not in histoire_norm:
         problemes.append("la phrase « regle » du plan n'est pas reprise mot pour mot")
-    if '"' in histoire:
+    if '"' in histoire_norm:
         problemes.append("guillemets droits interdits, utilise « »")
-    longues = [x for x in re.split(r"(?<=[.!?])\s+", histoire) if len(x.split()) > MAX_PHRASE]
+    longues = [x for x in re.split(r"(?<=[.!?])\s+", histoire_norm) if len(x.split()) > MAX_PHRASE]
     if longues:
-        problemes.append(f"{len(longues)} phrase(s) de plus de {MAX_PHRASE} mots à raccourcir")
-
+        problemes.append(
+            f"{len(longues)} phrase(s) de plus de {MAX_PHRASE} mots, à couper (ex. « {longues[0][:70]}… »)"
+        )
     if not problemes and os.environ.get("CONTROLE_IA", "oui") != "non":
         try:
             verdict = extraire_json(
-                generer(remplir(PROMPT_CONTROLE, PLAN=plan_txt, HISTOIRE=histoire), 0.2)
+                generer(remplir(PROMPT_CONTROLE, PLAN=plan_txt, HISTOIRE=histoire_norm), 0.2)
             )
             if verdict.get("ok") is not True:
                 problemes = [str(x) for x in verdict.get("problemes") or ["défaut non précisé"]]
@@ -285,18 +267,16 @@ for essai in range(1, ESSAIS + 1):
             raise
         except Exception as e:
             print("CONTROLE IA ignoré :", repr(e)[:200])
-
     print(f"Essai {essai} : {mots} mots, problèmes : {problemes or 'aucun'}")
     if not problemes:
         break
-    corrections = "\nProblèmes à corriger absolument :\n- " + "\n- ".join(problemes) + "\n"
+    corrections = "\nProblèmes de ta version précédente, à corriger absolument :\n- " + "\n- ".join(problemes) + "\n"
 
 date = datetime.datetime.now().strftime("%Y-%m-%d_%H%M")
 sujet = {
     "id": date + "-001",
     "statut": "propose" if not problemes else "a_relire",
     "titre": plan["titre"],
-    "regle_ville": regle_ville,
     "lieu": lieu,
     "objet": objet,
     "histoire": histoire,
