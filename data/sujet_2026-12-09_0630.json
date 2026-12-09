@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-09_0630-001",
+  "statut": "valide",
+  "titre": "La grande transhumance du stade",
+  "jeux": [
+    "un vrai déménagement",
+    "un vrai embouteillage"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Pelouse centrale du stade municipal, huit heures du matin, je tiens une horloge cassée dont les aiguilles font des cercles complets à chaque fois que mon chat éternue. Le directeur du stade décrète : « À partir d'aujourd'hui, tout déménagement doit obligatoirement traverser la pelouse centrale du stade pendant un embouteillage géant. » Sur la ligne médiane, 850 cartons s'empilent soudainement en un énorme tas instable de neuf mètres de haut. Notre canapé refuse définitivement de passer dans les marches étroites du virage sud, exactement comme dans un vrai déménagement stressant. Bloqué derrière une vieille barrière métallique rouillée, je tente enfin de sortir de l'allée principale avec mon gros camion de location. Alors 1450 voitures s'avancent d'un seul petit mètre seulement en faisant hurler leurs klaxons aigus, comme dans un vrai embouteillage parisien. Mon GPS s'affole complètement et m'ordonne de fuir d'urgence par la bande d'arrêt d'urgence des vestiaires. C'est précisément là que le péage du couloir central ralentit définitivement les 3200 retardataires coincés, comme dans un vrai embouteillage. En empilant maladroitement tous les cartons au péage du couloir central, je bloque totalement les 3200 voitures furieuses. Le directeur du stade doit alors rendre le camion de location à l'heure exacte, comme dans un vrai déménagement. Mon chat éternue de nouveau, et mon horloge cassée indique qu'il est grand temps de déménager le stade entier.",
+  "mots": 225,
+  "duree_estimee_sec": 79,
+  "problemes": [],
+  "plan": {
+    "titre": "La grande transhumance du stade",
+    "accroche": "Pelouse centrale du stade municipal, 8 heures du matin : je tiens une horloge cassée dont les aiguilles font des cercles complets à chaque fois que mon chat éternue.",
+    "regle": "Le directeur du stade décrète : « À partir d'aujourd'hui, tout déménagement doit obligatoirement traverser la pelouse centrale du stade pendant un embouteillage géant. »",
+    "evenements": [
+      "Sur la ligne médiane, 850 cartons s'empilent en un tas de neuf mètres de haut et notre canapé refuse définitivement de passer dans les marches du virage sud.",
+      "Bloqué derrière une barrière, je tente de sortir de l'allée avec mon camion de location alors que 1 450 voitures avancent d'un mètre seulement en faisant hurler leurs klaxons.",
+      "Mon GPS s'affole et m'ordonne de fuir par la bande d'arrêt d'urgence des vestiaires, là où le péage du couloir central ralentit définitivement les 3 200 retardataires."
+    ],
+    "chute": "En empilant tous les cartons au péage du couloir central, je bloque les 3 200 voitures et le directeur du stade doit rendre le camion à l'heure.",
+    "phrase_finale": "Mon chat éternue de nouveau, et mon horloge cassée indique qu'il est l'heure de déménager le stade entier."
+  },
+  "format": "loi_absurde",
+  "histoire_originale": "Pelouse centrale du stade municipal, 8 heures du matin : je tiens une horloge cassée dont les aiguilles font des cercles complets à chaque fois que mon chat éternue. Le directeur du stade décrète : « À partir d'aujourd'hui, tout déménagement doit obligatoirement traverser la pelouse centrale du stade pendant un embouteillage géant. » Sur la ligne médiane, 850 cartons s'empilent en un tas de neuf mètres de haut. Notre canapé refuse définitivement de passer dans les marches du virage sud, comme dans un vrai déménagement. Bloqué derrière une barrière, je tente de sortir de l'allée avec mon camion de location. Alors 1 450 voitures avancent d'un mètre seulement en faisant hurler leurs klaxons, comme dans un vrai embouteillage. Mon GPS s'affole et m'ordonne de fuir par la bande d'arrêt d'urgence des vestiaires. C'est là que le péage du couloir central ralentit définitivement les 3 200 retardataires, comme dans un vrai embouteillage. En empilant tous les cartons au péage du couloir central, je bloque les 3 200 voitures. Le directeur du stade doit alors rendre le camion à l'heure, comme dans un vrai déménagement. Mon chat éternue de nouveau, et mon horloge cassée indique qu'il est l'heure de déménager le stade entier.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
