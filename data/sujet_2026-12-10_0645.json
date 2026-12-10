@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-10_0645-001",
+  "statut": "valide",
+  "titre": "Le péage qui tourne mal",
+  "jeux": [
+    "un vrai embouteillage"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, une règle absurde oblige tout conducteur à faire trois tours complets autour de sa voiture. Il faut tourner dans le sens inverse des aiguilles d'une montre dès que la barrière du péage se lève, sauf pour moi. Au péage Central, 18h00 pile, une mamie verrouille soigneusement 42 pots de confiture. Un livreur équilibre péniblement 17 boîtes de sushis, le maire lisse nerveusement son écharpe près de la grande porte tournante. La barrière se lève, la mamie obéit, sa portière libère 42 pots sur la voie rapide. 140 conducteurs slaloment dangereusement entre les fraises, klaxons hurlants. Le livreur s'exécute, son scooter bascule, 17 boîtes s'ouvrent brutalement. 800 makis saumon-avocat tapissent deux voies sur 300 mètres. Un camion-citerne de 38 tonnes de sirop de fraise perd ses freins et fonce sur nous. 600 conducteurs bloqués font leurs trois tours, personne ne démarre. Seul au volant, je slalome entre pots, makis et piétons, je prends la bande d'arrêt d'urgence. Je percute la barrière à 60 km/h pour en faire un bélier et j'arrête le camion net. Je pulvérise le bureau et la porte tournante, le péage Central est en miettes. La porte tournante finit en rond-point, la mamie récupère un pot sur le capot du camion.",
+  "mots": 206,
+  "duree_estimee_sec": 73,
+  "problemes": [],
+  "plan": {
+    "titre": "Le péage qui tourne mal",
+    "accroche": "Au péage Central, 18h00 pile : Mamie Ginette verrouille ses 42 pots de confiture, Kévin le livreur équilibre 17 boîtes de sushis, le Maire lisse son écharpe tricolore près de la grande porte tournante de l'accueil.",
+    "regle": "Dans cette ville, tout le monde sort de sa voiture et fait trois tours complets autour dans le sens inverse des aiguilles d'une montre dès que la barrière du péage se lève, sauf Mathéo.",
+    "evenements": [
+      "La barrière se lève : Mamie Ginette obéit, mais sa portière restée grande ouverte laisse s'échapper ses 42 pots de confiture qui roulent sur la voie rapide, obligeant 140 conducteurs à slalomer entre les fraises.",
+      "La barrière se lève : Kévin le livreur s'exécute, son scooter bascule et ses 17 boîtes isothermes s'ouvrent, semant 800 makis saumon-avocat sur les deux voies de gauche, créant un tapis glissant sur 300 mètres.",
+      "Un camion-citerne de 38 tonnes chargé de sirop de fraise perd ses freins dans la descente et fonce vers le péage, mais les 600 conducteurs bloqués devant la barrière sont tous en train de faire leurs trois tours et personne ne peut démarrer pour s'écarter."
+    ],
+    "chute": "Mathéo, seul au volant, slalome entre les pots, les makis et les piétons, emprunte la bande d'arrêt d'urgence, percute la barrière à 60 km/h pour la transformer en bélier, stoppe le camion net mais explose le bureau de péage et la porte tournante de l'accueil.",
+    "phrase_finale": "Le péage Central est réduit en miettes, la porte tournante tourne maintenant au milieu du rond-point, et Mamie Ginette récupère son dernier pot de confiture sur le capot du camion."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde sort de sa voiture et fait trois tours complets autour dans le sens inverse des aiguilles d'une montre dès que la barrière du péage se lève, sauf Mathéo. Au péage Central, 18h00 pile : Mamie Ginette verrouille ses 42 pots de confiture, Kévin le livreur équilibre 17 boîtes de sushis, le Maire lisse son écharpe tricolore près de la grande porte tournante de l'accueil. La barrière se lève. Mamie Ginette obéit. Sa portière ouverte laisse filer 42 pots sur la voie rapide. Cent quarante conducteurs slaloment entre les fraises. Klaxons hurlent. La barrière se lève. Kévin s'exécute. Son scooter bascule. Dix-sept boîtes s'ouvrent. Huit cents makis saumon-avocat tapissent deux voies sur trois cents mètres. Un camion-citerne de trente-huit tonnes de sirop de fraise perd ses freins. Il fonce sur le péage. Six cents conducteurs bloqués font leurs trois tours. Personne ne démarre. Mathéo, seul au volant, slalome pots, makis, piétons. Il prend la bande d'arrêt d'urgence. Il percute la barrière à soixante km/h pour en faire un bélier. Il stoppe le camion net. Il pulvérise le bureau et la porte tournante. Le péage Central est en miettes, la porte tournante tourne au rond-point, Mamie Ginette récupère son pot sur le capot du camion.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": []
+  }
+}

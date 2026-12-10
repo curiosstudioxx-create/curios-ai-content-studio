@@ -1,11 +1,11 @@
 {
   "id": "2026-12-09_1818-001",
-  "statut": "propose",
+  "statut": "valide",
   "titre": "La gare du ballon",
   "format": "ville_regle",
-  "histoire": "Dans cette ville, tout le monde jongle en permanence avec un ballon géant de baudruche rouge pour attraper son train. Ce matin sur le quai central, Mamie Renée jonglait avec trois ballons géants tout en compostant son billet. Personne n'a trouvé ça bizarre. Dans cette ville, tout le monde jongle avec un ballon géant, sauf moi, qui n'ai jamais touché un ballon de ma vie. Mon voisin Brice, en retard pour son train, courait sur le quai en jonglant frénétiquement avec un ballon géant avant de rater sa correspondance de 4 minutes. C'était ridicule et pathétique. Pour l'inauguration du nouveau TGV, le maire prononçait son grand discours en jonglant avec un ballon géant sous les yeux de 3 000 habitants fascinés. Il a raté un ballon et sa cravate a fini dans la machine à composter. Un essaim d'aliens géants surgit du ciel pour envahir la gare. Les 8 000 voyageurs se figent en essayant de jongler avec leurs ballons géants et se retrouvent totalement paralysés. Les aliens bavent de surprise devant tant de bêtise. Moi, je ne jongle pas. Je prends mon vieux parapluie pointu et je perce tous les ballons de la gare. Grosse détonation : l'onde de choc pulvérise les aliens, la gare est rasée, tout le monde est propulsé en l'air. Mais Mamie Renée est vivante et flotte accrochée à son cabas. Mon parapluie est cassé, mais au moins plus personne ne jongle avec un ballon géant.",
-  "mots": 241,
-  "duree_estimee_sec": 85,
+  "histoire": "Dans cette ville, tout le monde jongle en permanence avec des ballons géants de baudruche rouges pour attraper son train. Ce matin, sur le quai central bondé, Mamie Renée jonglait avec trois ballons tout en compostant son billet. Personne n'a trouvé ça bizarre. Ici, tout le monde jongle, sauf moi, qui n'ai jamais touché un ballon de ma vie. Mon voisin Brice, en retard pour son travail, courait sur le quai en jonglant frénétiquement avant de rater sa correspondance de quatre minutes. C'était ridicule et pathétique. Pour l'inauguration du nouveau train à grande vitesse, le maire prononçait son discours en jonglant sous les yeux de trois mille habitants fascinés. Il a maladroitement raté un ballon et sa cravate a fini dans le composteur. Soudain, un essaim d'aliens géants a surgi du ciel pour envahir la gare. Les huit mille voyageurs se sont figés en essayant de jongler, totalement paralysés. Les aliens, horrifiés, bavaient de surprise devant tant de bêtise. Moi, je ne jongle pas. J'ai sorti mon vieux parapluie pointu et j'ai percé tous les ballons de la gare. Une énorme détonation a retenti : l'onde de choc a pulvérisé les aliens, la gare a été rasée, tout le monde a été propulsé en l'air. Mais Mamie Renée est vivante, flottant accrochée à son cabas. Mon fidèle parapluie est cassé, mais au moins plus personne ne jongle avec un ballon géant.",
+  "mots": 231,
+  "duree_estimee_sec": 82,
   "problemes": [],
   "plan": {
     "titre": "La gare du ballon",
@@ -21,5 +21,12 @@
   },
   "inspiration": "La grand-mère de mathéo applique la règle avec un zèle absurde (toujours la première à obéir) ; un rival au prénom (Brice) triche de plus en plus ; la fin boucle sur un petit détail (le chat qui dort, une tasse de café).",
   "lieu": "une gare",
-  "objet": "un ballon géant"
+  "objet": "un ballon géant",
+  "histoire_originale": "Dans cette ville, tout le monde jongle en permanence avec un ballon géant de baudruche rouge pour attraper son train. Ce matin sur le quai central, Mamie Renée jonglait avec trois ballons géants tout en compostant son billet. Personne n'a trouvé ça bizarre. Dans cette ville, tout le monde jongle avec un ballon géant, sauf moi, qui n'ai jamais touché un ballon de ma vie. Mon voisin Brice, en retard pour son train, courait sur le quai en jonglant frénétiquement avec un ballon géant avant de rater sa correspondance de 4 minutes. C'était ridicule et pathétique. Pour l'inauguration du nouveau TGV, le maire prononçait son grand discours en jonglant avec un ballon géant sous les yeux de 3 000 habitants fascinés. Il a raté un ballon et sa cravate a fini dans la machine à composter. Un essaim d'aliens géants surgit du ciel pour envahir la gare. Les 8 000 voyageurs se figent en essayant de jongler avec leurs ballons géants et se retrouvent totalement paralysés. Les aliens bavent de surprise devant tant de bêtise. Moi, je ne jongle pas. Je prends mon vieux parapluie pointu et je perce tous les ballons de la gare. Grosse détonation : l'onde de choc pulvérise les aliens, la gare est rasée, tout le monde est propulsé en l'air. Mais Mamie Renée est vivante et flotte accrochée à son cabas. Mon parapluie est cassé, mais au moins plus personne ne jongle avec un ballon géant.",
+  "relecture": {
+    "fautes_corrigees": 14,
+    "remplaces": [
+      "TGV remplacé par « train à grande vitesse »"
+    ]
+  }
 }
