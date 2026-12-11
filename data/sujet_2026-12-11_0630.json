@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-11_0630-001",
+  "statut": "valide",
+  "titre": "Le buzzer de la dernière chance",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde fige en position de candidat éliminé au buzzer rouge, sauf moi. Théâtre municipal, finale en direct. Mamie Huguette range ses aiguilles, Kévin graisse les poulies du piano géant, le maire affûte son stylo rouge. Le candidat un rate sa chorégraphie « la fleur qui fane ». Buzzer ! Mamie Huguette se fige en grand écart facial. Ses quarante-deux aiguilles plantent le chignon de sa voisine. Trente-huit spectatrices hurlent clouées au sol. Le candidat deux, cracheur de feu, a le hoquet. Buzzer ! Kévin, perché à douze mètres, gonfle les joues et bloque la sortie. Trois tonnes de projecteurs basculent. Le piano géant, prix du vainqueur, se détache et fonce sur la foule. L'impact déclenche le buzzer sismique. Huit cents spectateurs se figent en fleur fanée, bras levés. Ils ne fuient pas. Le piano écrase les trois premiers rangs. Seul debout, je saute sur le piano en chute. J'arrache le buzzer du mur et le branche sur les micros. Le larsen assourdissant brise la paralysie : la foule recule de quinze mètres en panique. Le piano s'écrase sur la table du jury vide. Le théâtre est ruiné, le buzzer fondu dans le piano, mais Mamie Huguette retrouve ses quarante-deux aiguilles plantées droit dans le bois de scène.",
+  "mots": 212,
+  "duree_estimee_sec": 75,
+  "problemes": [],
+  "plan": {
+    "titre": "Le buzzer de la dernière chance",
+    "accroche": "Théâtre municipal, finale en direct : mamie Huguette range ses aiguilles à tricoter, Kévin le régisseur graisse les poulies du piano géant, le maire affûte son stylo rouge pour noter zéro.",
+    "regle": "Dans cette ville, tout le monde fige instantanément en position du candidat éliminé dès que le buzzer rouge retentit, sauf Mathéo.",
+    "evenements": [
+      "Le candidat nº 1 rate sa chorégraphie 'la fleur qui fane' : buzzer ! Mamie Huguette se fige en grand écart facial, ses 42 aiguilles à tricoter plantées dans le chignon de sa voisine, 38 spectatrices hurlent coincées au sol.",
+      "Le candidat nº 2, cracheur de feu, a le hoquet : buzzer ! Kévin le régisseur, perché à 12 mètres sur une poulie, gonfle les joues et bloque la sortie de secours, 3 tonnes de projecteurs basculent au-dessus de sa tête.",
+      "Le piano à queue géant, prix du vainqueur, se détache des cintres et fonce sur la foule : l'impact déclenche le buzzer sismique, les 800 spectateurs se figent en 'fleur fanée' bras en l'air au lieu de courir, le piano écrase les trois premiers rangs."
+    ],
+    "chute": "Mathéo, seul debout, saute sur le piano en chute, arrache le buzzer du mur et le branche sur les micros : le larsen assourdissant fait reculer la foule de 15 mètres en panique, le piano s'écrase sur la table du jury vide.",
+    "phrase_finale": "Le théâtre est en ruine, le buzzer fondu dans le piano, mais mamie Huguette a retrouvé ses 42 aiguilles, plantées droit dans le bois de scène."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde fige instantanément en position du candidat éliminé dès que le buzzer rouge retentit, sauf Mathéo. Théâtre municipal, finale en direct. Mamie Huguette range ses aiguilles à tricoter, Kévin le régisseur graisse les poulies du piano géant, le maire affûte son stylo rouge pour noter zéro. Le candidat numéro un rate sa chorégraphie la fleur qui fane. Buzzer ! Mamie Huguette se fige en grand écart facial. Ses quarante-deux aiguilles se plantent dans le chignon de sa voisine. Trente-huit spectatrices hurlent coincées au sol. Le candidat numéro deux, cracheur de feu, a le hoquet. Buzzer ! Kévin le régisseur, perché à douze mètres sur une poulie, gonfle les joues. Il bloque la sortie de secours. Trois tonnes de projecteurs basculent au-dessus de sa tête. Le piano à queue géant, prix du vainqueur, se détache des cintres. Il fonce sur la foule. L'impact déclenche le buzzer sismique. Huit cents spectateurs se figent en fleur fanée bras en l'air. Ils ne courent pas. Le piano écrase les trois premiers rangs. Mathéo, seul debout, saute sur le piano en chute. Il arrache le buzzer du mur. Il le branche sur les micros. Le larsen assourdissant fait reculer la foule de quinze mètres en panique. Le piano s'écrase sur la table du jury vide. Le théâtre est ruiné, le buzzer fondu dans le piano, mais mamie Huguette a retrouvé ses quarante-deux aiguilles plantées droit dans le bois de scène.",
+  "relecture": {
+    "fautes_corrigees": 18,
+    "remplaces": []
+  }
+}
