@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-12_0620-001",
+  "statut": "valide",
+  "titre": "Le coup de feu du poirier",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde fait le poirier dès que la machine à café crache son dernier glou-glou, sauf moi. Cuisine du « Bouchon Surchauffé », 19h42, le rail déborde : l'inox crache son dernier glou-glou. Mamie Georgette, 82 ans, gants jaunes, fait le poirier dans les épluchures au milieu de 63 assiettes sales. Le glou-glou retentit, elle lâche tout et tient l'équilibre. Le rail craque, les assiettes s'empilent en tour penchée sur ses semelles, aucune ne casse. Second glou-glou, Kévin le commis, fouet tatoué, monte 18 béarnaises et bascule sur les mains. Le beurre arrose la table 12 et le critique pendant qu'un client renvoie son plat. Troisième glou-glou, le chariot flambé, 5000 degrés et 40 litres de liqueur d'orange, dévale la rampe. Le chef Éric, toque de 40 cm, le staff et 48 clients font le poirier synchronisé, impuissants face à l'engin qui fonce sur la cave, le dessert attend. Moi, seul debout, j'arrache le tuyau vapeur, vise le chariot comme une lance et le propulse en marche arrière par la baie vitrée. L'engin atterrit sur la voiture du maire en boule de feu caramélisée, la salle est sauvée mais noyée sous 200 litres de crème brûlée. La machine fume encore, mais Mamie a récupéré ses 63 assiettes... parfaitement sèches sur ses pieds.",
+  "mots": 216,
+  "duree_estimee_sec": 76,
+  "problemes": [],
+  "plan": {
+    "titre": "Le coup de feu du poirier",
+    "accroche": "Cuisine du « Bouchon Surchauffé », 19h42 : la machine à café inox crache son dernier glou-glou et Mamie Georgette, 82 ans, gants jaunes, plante ses mains dans les épluchures pour faire le poirier au milieu de 63 assiettes sales.",
+    "regle": "Dans cette ville, tout le monde fait le poirier dès que la machine à café crache son dernier glou-glou, sauf Mathéo.",
+    "evenements": [
+      "Le glou-glou retentit : Mamie Georgette lâche sa pile de 63 assiettes, fait le poirier net et les assiettes s'empilent en tour penchée sur ses semelles, sans qu'aucune ne casse.",
+      "Second glou-glou : Kévin le commis saucier, fouet tatoué sur l'avant-bras, monte 18 béarnaises d'un coup, se renverse sur les mains et le beurre clarifié arrose en pluie dorée la table 12 où attend le critique gastronomique.",
+      "Troisième glou-glou : le chariot flambé géant, brûleur à 5000 degrés et 40 litres de Grand Marnier, dévale la rampe d'accès vers la salle ; le Chef Éric, toque de 40 cm, tout le staff et les 48 clients font le poirier synchronisé, impuissants à arrêter l'engin qui fonce sur la cave à vins."
+    ],
+    "chute": "Mathéo, seul debout, arrache le tuyau vapeur de la machine à café, vise le chariot comme une lance et le propulse en marche arrière par la baie vitrée ; l'engin atterrit sur la voiture du maire en boule de feu caramélisée, la salle est sauvée mais recouverte de 200 litres de crème brûlée.",
+    "phrase_finale": "La machine à café fume encore, mais Mamie Georgette a enfin récupéré ses 63 assiettes... parfaitement sèches sur ses pieds."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde fait le poirier dès que la machine à café crache son dernier glou-glou, sauf Mathéo. Cuisine du « Bouchon Surchauffé », 19h42, le rail déborde : la machine à café inox crache son dernier glou-glou. Mamie Georgette, 82 ans, gants jaunes, fait le poirier dans les épluchures au milieu de 63 assiettes sales. Le glou-glou retentit, Mamie lâche ses 63 assiettes et fait le poirier net. Le rail craque, les assiettes s'empilent en tour penchée sur ses semelles, aucune ne casse. Second glou-glou, Kévin le commis saucier, fouet tatoué, monte 18 béarnaises et se renverse sur les mains. Le beurre clarifié arrose la table 12 et le critique gastronomique pendant qu'un client renvoie son plat. Troisième glou-glou, le chariot flambé géant, 5000 degrés et 40 litres de Grand Marnier, dévale la rampe. Le chef Éric, toque de 40 cm, le staff et 48 clients font le poirier synchronisé, impuissants face à l'engin qui fonce sur la cave, le dessert attend toujours. Mathéo, seul debout, arrache le tuyau vapeur, vise le chariot comme une lance et le propulse en marche arrière par la baie vitrée. L'engin atterrit sur la voiture du maire en boule de feu caramélisée, la salle est sauvée mais noyée sous 200 litres de crème brûlée. La machine à café fume encore, mais Mamie Georgette a récupéré ses 63 assiettes... parfaitement sèches sur ses pieds.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": [
+      "Grand Marnier -> liqueur d'orange"
+    ]
+  }
+}
