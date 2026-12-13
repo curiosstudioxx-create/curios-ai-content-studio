@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-13_0657-001",
+  "statut": "valide",
+  "titre": "Le coup de feu du pass",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde lève les bras et fige net dès que le chef crie « Chaud devant ! », sauf moi. Cuisine du resto, 20h13 précises. La toque du chef tremble sur son crâne luisant. Une mamie souffle sur sa soupe brûlante. Le commis empile soigneusement quarante-sept assiettes sales en grommelant. Le chef hurle « Chaud devant ! ». La mamie fige les mains en l'air, terrifiée. Sa cuillère gicle violemment et arrose douze serveurs qui glissent en chaîne sur le carrelage. Le chef hurle « Chaud devant ! » une seconde fois. Le commis fige les mains en l'air, pétrifié. Sa tour de quarante-sept assiettes lévite mystérieusement au-dessus de la plonge. Une mouche se pose délicatement au sommet de l'édifice. Un chariot de pièce montée à cinq étages sans freins dévale le passage central. Le chef beugle « Chaud devant ! » en boucle, hors de contrôle. Toute la brigade lève les bras, tétanisée par l'ordre absurde. Moi, seul mobile, je fourre la toque du chef dans sa bouche pour le faire taire enfin. J'arrête le chariot fou d'un coup de pelle à pizza bien placé. La pelle enfonce la porte de la cave et fait exploser trois cents bouteilles de grand cru. La cave devient un lac de vin rouge, mais la toque ressort impeccable, séchée sur ma tête.",
+  "mots": 224,
+  "duree_estimee_sec": 79,
+  "problemes": [],
+  "plan": {
+    "titre": "Le coup de feu du pass",
+    "accroche": "Cuisine du « Goulu », 20h13 : la toque du chef Patrice tremble sur sa tête, mamie Georgette souffle sur sa soupe, Kévin le commis empile quarante-sept assiettes sales.",
+    "regle": "Dans cette ville, tout le monde lève les bras au ciel et fige net dès que le chef crie « Chaud devant ! », sauf Mathéo.",
+    "evenements": [
+      "Le chef hurle « Chaud devant ! » : mamie Georgette fige les mains en l'air, sa cuillère gicle et arrose les douze serveurs qui glissent en chaîne.",
+      "Le chef hurle « Chaud devant ! » : Kévin le commis fige les mains en l'air, sa tour de quarante-sept assiettes sales lévite au-dessus de la plonge, une mouche se pose au sommet.",
+      "Un chariot à pièce montée de cinq étages sans freins dévale le pass, mais le chef beugle « Chaud devant ! » en boucle et toute la brigade lève les bras, tétanisée."
+    ],
+    "chute": "Mathéo, seul mobile, bourre la toque du chef dans sa bouche pour le faire taire, arrête le chariot d'un coup de pelle à pizza qui enfonce la porte de la cave et fait exploser trois cents bouteilles de grand cru.",
+    "phrase_finale": "La cave est un lac de vin, mais la toque du chef ressort impeccable, séchée sur la tête de Mathéo."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde lève les bras au ciel et fige net dès que le chef crie « Chaud devant ! », sauf Mathéo. Cuisine du « Goulu », 20h13. La toque du chef Patrice tremble. Mamie Georgette souffle sur sa soupe. Kévin le commis empile quarante-sept assiettes sales. Le chef hurle « Chaud devant ! ». Mamie Georgette fige les mains en l'air. Sa cuillère gicle et arrose douze serveurs qui glissent en chaîne. Le chef hurle « Chaud devant ! ». Kévin le commis fige les mains en l'air. Sa tour de quarante-sept assiettes sales lévite au-dessus de la plonge. Une mouche se pose au sommet. Un chariot à pièce montée de cinq étages sans freins dévale le pass. Le chef beugle « Chaud devant ! » en boucle. Toute la brigade lève les bras, tétanisée. Mathéo, seul mobile, bourre la toque du chef dans sa bouche pour le faire taire. Il arrête le chariot d'un coup de pelle à pizza. La pelle enfonce la porte de la cave et fait exploser trois cents bouteilles de grand cru. La cave est un lac de vin, mais la toque du chef ressort impeccable, séchée sur la tête de Mathéo.",
+  "relecture": {
+    "fautes_corrigees": 5,
+    "remplaces": []
+  }
+}
