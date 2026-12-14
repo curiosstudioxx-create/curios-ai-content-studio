@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-14_0658-001",
+  "statut": "valide",
+  "titre": "Le déménagement à l'envers",
+  "jeux": [
+    "un vrai déménagement"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, une règle absurde s'impose : tout le monde marche en arrière dès qu'un camion de déménagement klaxonne, sauf moi. Rue des Glycines, 8h00 précises, le camion de location beugle. Ma grand-mère recule vers le trottoir, ses dix-sept cartons « DIVERS » serrés contre son cœur. Le déménageur recule dans l'escalier avec le canapé lourd. Le loueur recule hors de son bureau en signant le contrat à la va-vite. Le camion klaxonne à nouveau. Ma grand-mère trébuche sur le bord glissant du trottoir. Ses dix-sept cartons explosent net. Quatre cents chaussettes dépareillées inondent le bitume gris. Une chaussette verte colle au pare-chocs avant. Le camion insiste. Le déménageur recule dans l'escalier tournant et étroit. Le canapé coincé devient une luge folle. Il arrache trois rampes rouillées et défonce la porte close du syndic. Le syndic hurle en chaussons roses. Le camion, mal calé, dévale la pente raide. Tous les habitants reculent face au danger mortel. Personne ne peut monter pour freiner à temps. Le boulanger brandit une baguette totalement inutile. Moi, seul à courir vers l'avant, je saute dans la cabine en marche. J'arrache le frein à main bloqué par la rouille. Le camion s'immobilise à un centimètre de la vitrine de la boulangerie. Je m'écrase mollement dans la montagne de chaussettes de ma grand-mère. Le camion est intact, mais ses cartons « DIVERS » ont fini en confetti sur mon pare-brise.",
+  "mots": 234,
+  "duree_estimee_sec": 83,
+  "problemes": [],
+  "plan": {
+    "titre": "Le déménagement à l'envers",
+    "accroche": "Rue des Acacias, 8h00 : le camion de location klaxonne, mamie Josette recule vers le trottoir avec son carton « DIVERS », Kévin le déménageur recule dans l'escalier avec le canapé, et le loueur recule hors de son bureau en signant le contrat.",
+    "regle": "Dans cette ville, tout le monde marche en arrière dès que le camion de déménagement klaxonne, sauf Mathéo.",
+    "evenements": [
+      "Le camion klaxonne : mamie Josette marche en arrière, trébuche sur le bord du trottoir et ses 17 cartons « DIVERS » explosent, répandant 400 chaussettes dépareillées sur le bitume.",
+      "Le camion klaxonne : Kévin le déménageur marche en arrière dans l'escalier tournant, le canapé coincé devient une luge qui arrache trois rampes et défonce la porte du syndic.",
+      "Le camion, mal calé, dévale la pente à toute vitesse, mais tous les habitants marchent en arrière face au danger et personne ne peut monter à bord pour le freiner."
+    ],
+    "chute": "Mathéo, seul à courir vers l'avant, saute dans la cabine en marche, arrache le frein à main et stoppe le camion à un centimètre de la vitrine de la boulangerie, avant de s'écraser dans la montagne de chaussettes de mamie Josette.",
+    "phrase_finale": "Le camion est intact, mais le carton « DIVERS » de mamie Josette a fini en confetti sur le pare-brise."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde marche en arrière dès que le camion de déménagement klaxonne, sauf Mathéo. Rue des Acacias, 8h00 précises. Le camion de location klaxonne fort. Mamie Josette recule vers le trottoir, carton « DIVERS » serré contre elle. Kévin le déménageur recule dans l'escalier avec le canapé lourd. Le loueur recule hors de son bureau en signant le contrat vite. Le camion klaxonne. Mamie Josette marche en arrière. Elle trébuche sur le bord du trottoir glissant. Ses 17 cartons « DIVERS » explosent net. 400 chaussettes dépareillées inondent le bitume gris. Une chaussette verte colle au pare-chocs avant. Le camion klaxonne encore. Kévin marche en arrière dans l'escalier tournant étroit. Le canapé coincé devient une luge folle. Il arrache trois rampes rouillées. Il défonce la porte du syndic fermée. Le syndic hurle en chaussons roses. Le camion, mal calé, dévale la pente raide. Tous les habitants reculent face au danger mortel. Personne ne peut monter pour freiner à temps. Le boulanger brandit une baguette inutile. Mathéo, seul à courir vers l'avant, saute dans la cabine en marche. Il arrache le frein à main bloqué. Le camion s'arrête à un centimètre de la vitrine de la boulangerie. Mathéo s'écrase dans la montagne de chaussettes de mamie Josette. Le camion est intact. Le carton « DIVERS » de mamie Josette a fini en confetti sur le pare-brise.",
+  "relecture": {
+    "fautes_corrigees": 18,
+    "remplaces": [
+      "Rue des Acacias -> Rue des Glycines (nom propre réel remplacé par générique)",
+      "Mamie Josette -> Ma grand-mère (personnage nommé remplacé par rôle générique)",
+      "Kévin le déménageur -> Le déménageur (prénom réel remplacé par fonction)"
+    ]
+  }
+}
