@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-15_0632-001",
+  "statut": "valide",
+  "titre": "Le vol du centrage",
+  "jeux": [
+    "un vrai vol en avion"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cet avion, tout le monde gonfle son gilet à la bouche dès que le « ding » de la ceinture s'éteint, sauf moi. Vol 404, altitude trois mètres à peine au-dessus des haies, le caddie duty-free cliquette bruyamment dans le couloir central. La mémé du 12F berce tendrement son chat dans un sac en toile. Le « ding » retentit. Elle gonfle son gilet en trois secondes. Le chat jaillit comme un boulet de canon et bloque le couloir. Quarante-deux passagers restent coincés comme des sardines. Second « ding » : le costard du 14A gonfle son gilet pour attaquer son plateau. Le boudin orange lui soulève les coudes et propulse son poulet en caoutchouc dans la laque du chef de cabine. Dix-sept plateaux volent en éclats sur le tapis. Le train d'atterrissage refuse de sortir. L'avion pique du nez vers la pelouse détrempée. Cent quatre-vingts passagers courent vers l'avant pour rééquilibrer le centrage. Mais tout le monde colle au plafond, coincé dans ses gilets gonflés à bloc. Moi, seul au sol sans gilet, je sprinte dans le couloir. J'arrache la lourde trappe du plancher technique. Je donne un violent coup de genou dans le vérin grippé qui cède net. L'avion se cabre pile à temps et le choc expulse le caddie duty-free par la porte arrière. Le caddie finit sa course folle dans le jardin de la mémé, juste à côté de son chat tout ébouriffé.",
+  "mots": 238,
+  "duree_estimee_sec": 84,
+  "problemes": [],
+  "plan": {
+    "titre": "Le vol du centrage",
+    "accroche": "Vol 404, 10 000 mètres d'altitude : le caddie duty-free cliquette dans le couloir, mamie Huguette berce son chat en cage, Kévin lisse son costard, le commandant ajuste ses épaulettes dorées.",
+    "regle": "Dans cette ville, tout le monde enfile son gilet de sauvetage et le gonfle à la bouche dès que le « ding » du voyant ceinture s'éteint, sauf Mathéo.",
+    "evenements": [
+      "Le « ding » retentit : mamie Huguette gonfle son gilet en trois secondes, son chat comprimé dans son sac jaillit comme un boulet de canon et bloque le couloir central, 42 passagers coincés derrière elle.",
+      "Second « ding » : Kévin gonfle son gilet pour attaquer son plateau repas, le boudin orange lui soulève les coudes et propulse son poulet caoutchouc dans la chevelure laquée du chef de cabine, 17 plateaux volent en éclats.",
+      "Le train d'atterrissage refuse de sortir : l'avion pique du nez vers la piste, il faut que les 180 passagers courent vers l'avant pour rééquilibrer le centrage, mais tout le monde colle au plafond, coincé dans ses gilets gonflés."
+    ],
+    "chute": "Mathéo, seul au sol sans gilet, sprint dans le couloir, arrache la trappe du plancher technique, donne un coup de genou dans le vérin grippé qui claque net, l'avion se cabre pile à temps et le choc expulse le caddie duty-free par la porte arrière.",
+    "phrase_finale": "Le caddie duty-free finit sa course dans le jardin de mamie Huguette, juste à côté de son chat tout ébouriffé."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enfile son gilet de sauvetage et le gonfle à la bouche dès que le « ding » du voyant ceinture s'éteint, sauf Mathéo. Vol 404, dix mille mètres d'altitude, le caddie duty-free cliquette dans le couloir. Mamie Huguette berce son chat en cage. Kévin lisse son costard pendant que le commandant ajuste ses épaulettes dorées. Le « ding » retentit et mamie Huguette gonfle son gilet en trois secondes. Son chat comprimé dans son sac jaillit comme un boulet de canon et bloque le couloir central. Quarante-deux passagers restent coincés derrière elle. Second « ding » : Kévin gonfle son gilet pour attaquer son plateau repas. Le boudin orange lui soulève les coudes et propulse son poulet caoutchouc dans la chevelure laquée du chef de cabine. Dix-sept plateaux volent en éclats. Le train d'atterrissage refuse de sortir et l'avion pique du nez vers la piste. Cent quatre-vingts passagers doivent courir vers l'avant pour rééquilibrer le centrage. Mais tout le monde colle au plafond, coincé dans ses gilets gonflés. Mathéo, seul au sol sans gilet, sprint dans le couloir. Il arrache la trappe du plancher technique et donne un coup de genou dans le vérin grippé qui claque net. L'avion se cabre pile à temps et le choc expulse le caddie duty-free par la porte arrière. Le caddie duty-free finit sa course dans le jardin de mamie Huguette, juste à côté de son chat tout ébouriffé.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": []
+  }
+}
