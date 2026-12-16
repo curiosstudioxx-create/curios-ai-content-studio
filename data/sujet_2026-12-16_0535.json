@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-16_0535-001",
+  "statut": "valide",
+  "titre": "La rentrée sur la tête",
+  "jeux": [
+    "une vraie semaine de rentrée scolaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, à 8h00 pile, la règle impose le cartable sur le crâne, sauf pour moi, Mathéo. Hall du lycée, 7h59, l'ascenseur crache bruyamment quatre cents cartables fluo neufs aux bretelles renforcées. Mamie Josette trempe lentement sa louche de chantier rouillée dans un thermos de soupe aux choux bouillante. Kévin remonte soigneusement ses chaussettes rayées montantes. Première sonnerie : Mamie Josette coiffe son cartable « Spécial Tarte » et inonde les chaussons moelleux de cent cinquante élèves médusés. La cantine entière embaume le potage bouillant. Deuxième sonnerie : Kévin, délégué, enfile son cartable « Fusée » et traverse le laboratoire de physique. Il renverse dix-huit paillasses en chêne ; le gaz crépite et une flamme bleue lèche le plafond. Troisième sonnerie : le proviseur, calme, coiffe son cartable « Administration » et harangue le mur bétonné du fond. Un énorme camion-citerne de trente tonnes d'encre de Chine industrielle dévale la grande rue vers le hall. Son chauffeur ronfle au volant. Seul visage découvert dans la foule casquée, je saute dans la cabine et sectionne net le câble d'acier. La cabine écrase le camion, l'encre noie le hall, mais les manuels restent intacts. L'ascenseur est plié en deux comme une vulgaire tôle. Mamie Josette retrouve sa louche, miraculeusement propre sur le bitume. Demain matin, je remettrai mon cartable sur les épaules, comme d'habitude.",
+  "mots": 223,
+  "duree_estimee_sec": 79,
+  "problemes": [],
+  "plan": {
+    "titre": "La rentrée sur la tête",
+    "accroche": "Hall du lycée, 7h59 : l'ascenseur dégueule 400 cartables fluo, Mamie Josette goûte sa soupe avec une louche de chantier, et Kévin réajuste ses chaussettes montantes.",
+    "regle": "Dans cette ville, tout le monde enfile son cartable sur la tête dès que la sonnerie de 8h00 retentit, sauf Mathéo.",
+    "evenements": [
+      "La sonnerie sonne : Mamie Josette enfile son sac « Spécial Tarte » sur la tête et verse la soupe dans les chaussons de 150 élèves au lieu des bols.",
+      "La sonnerie sonne : Kévin le délégué enfile son cartable « NASA » sur la tête, traverse le labo de chimie et renverse 18 paillasses, le gaz crépite.",
+      "La sonnerie sonne : le Proviseur enfile sa serviette sur la tête et harangue le mur ; un camion-citerne de 30 tonnes d'encre de Chine dévale la rue vers le hall, personne ne le voit."
+    ],
+    "chute": "Mathéo, seul visage à l'air, saute dans l'ascenseur, sectionne le câble : la cabine s'écrase sur le camion, l'encre inonde le hall mais les manuels sont saufs.",
+    "phrase_finale": "L'ascenseur est plié en deux, mais Mamie Josette retrouve sa louche, miraculeusement propre."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enfile son cartable sur la tête dès que la sonnerie de 8h00 retentit, sauf Mathéo. Hall du lycée, 7h59 précises. L'ascenseur dégueule 400 cartables fluo neufs. Mamie Josette goûte sa soupe avec une louche de chantier rouillée. Kévin réajuste ses chaussettes montantes rayées. La sonnerie sonne. Mamie Josette enfile son sac « Spécial Tarte » sur la tête et verse la soupe dans les chaussons de 150 élèves. Les chaussons débordent tous, la cantine sent le potage bien chaud. La sonnerie sonne. Kévin le délégué enfile son cartable « NASA » sur la tête, traverse le labo et renverse 18 paillasses. Le gaz crépite très fort, une flamme bleue lèche le plafond bas. La sonnerie sonne. Le Proviseur enfile sa serviette sur la tête et harangue le mur bétonné. Un camion-citerne de 30 tonnes d'encre de Chine dévale la grande rue vers le hall. Personne ne le voit venir, le chauffeur dort au volant. Mathéo, seul visage à l'air, saute dans l'ascenseur et sectionne le câble d'acier net. La cabine s'écrase sur le camion, l'encre inonde le hall entier. Les manuels sont saufs. L'ascenseur est plié en deux, mais Mamie Josette retrouve sa louche, miraculeusement propre.",
+  "relecture": {
+    "fautes_corrigees": 7,
+    "remplaces": []
+  }
+}
