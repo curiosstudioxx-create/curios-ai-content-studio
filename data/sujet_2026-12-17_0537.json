@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-17_0537-001",
+  "statut": "valide",
+  "titre": "L'anniversaire qui a pris l'air",
+  "jeux": [
+    "une vraie fête d'anniversaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde souffle de toutes ses forces vers le gâteau dès la première note de « Joyeux Anniversaire », sauf moi. Mon salon, 16h00 pile. Mamie Josette aligne 72 bougies. Kévin le footballeur calibre son souffle, le maire sort son micro, et le ballon géant chiffre 10 frémit au poignet de l'invité d'honneur. La première note retentit. Mamie Josette souffle à 140 km/h et les 72 bougies s'éteignent net. Le glaçage couvre 14 invités, le chien ressort en choux à la crème. La deuxième note retentit. Kévin le footballeur envoie une rafale de pro qui décolle les 23 cadeaux. Ils se plaquent au plafond, parfaits comme une pile de lingots. Le maire attaque le refrain dans son micro amplifié. Le souffle sonique pulvérise les baies vitrées et arrache le ballon géant chiffre 10 du poignet de l'enfant. Le ballon file au ciel, tous continuent de souffler sur les miettes. Moi, seul à ne pas souffler, j'attrape la bonbonne d'hélium et gonfle un sac-poubelle géant en 3 secondes. Je m'accroche, je vole jusqu'au ballon et je récupère l'enfant. Je perce mon sac, je redescends et m'écrase sur la pile de cadeaux du lustre qui s'effondre. Le lustre est en miettes, les cadeaux sont déballés, mais le ballon géant chiffre 10 flotte enfin libre au-dessus du salon.",
+  "mots": 219,
+  "duree_estimee_sec": 77,
+  "problemes": [],
+  "plan": {
+    "titre": "L'anniversaire qui a pris l'air",
+    "accroche": "Salon de la fête, 16h00 pile : mamie Josette aligne 72 bougies sur le gâteau, Kévin le footballeur calibre son souffle, le maire déploie son micro, et le ballon géant chiffre 10 frémit au poignet de l'invité d'honneur.",
+    "regle": "Dans cette ville, tout le monde souffle de toutes ses forces vers le gâteau dès que la première note de « Joyeux Anniversaire » retentit, sauf Mathéo.",
+    "evenements": [
+      "La première note retentit : mamie Josette souffle un coup de 140 km/h, les 72 bougies s'éteignent net, le glaçage recouvre 14 invités et le chien ressort en choux à la crème.",
+      "La deuxième note retentit : Kévin le footballeur envoie une rafale de pro qui décolle les 23 cadeaux empilés pour les plaquer au plafond, parfaits comme une pile de lingots.",
+      "Le maire attaque le refrain dans son micro amplifié : le souffle sonique pulvérise les baies vitrées, arrache le ballon géant chiffre 10 du poignet de l'enfant et l'emporte vers le ciel, mais tout le monde continue de souffler sur les miettes."
+    ],
+    "chute": "Mathéo, seul à ne pas souffler, attrape la bonbonne d'hélium, gonfle un sac-poubelle géant en trois secondes, s'y accroche, vole jusqu'au ballon, récupère l'enfant, perce son sac pour redescendre et s'écrase en plein sur la pile de cadeaux du lustre qui s'effondre.",
+    "phrase_finale": "Le lustre est en miettes, les cadeaux sont déballés, mais le ballon géant chiffre 10 flotte enfin libre au-dessus du salon."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde souffle de toutes ses forces vers le gâteau dès que la première note de « Joyeux Anniversaire » retentit, sauf Mathéo. Salon de la fête, 16h00 pile. Mamie Josette aligne 72 bougies sur le gâteau. Kévin le footballeur calibre son souffle, le maire déploie son micro, et le ballon géant chiffre 10 frémit au poignet de l'invité d'honneur. La première note retentit. Mamie Josette souffle à 140 km/h et les 72 bougies s'éteignent net. Le glaçage couvre 14 invités, le chien ressort en choux à la crème. La deuxième note retentit. Kévin le footballeur envoie une rafale de pro qui décolle les 23 cadeaux. Ils se plaquent au plafond, parfaits comme une pile de lingots. Le maire attaque le refrain dans son micro amplifié. Le souffle sonique pulvérise les baies et arrache le ballon géant chiffre 10 du poignet de l'enfant. Le ballon file au ciel, tous continuent de souffler sur les miettes. Mathéo, seul à ne pas souffler, attrape la bonbonne d'hélium et gonfle un sac-poubelle géant en trois secondes. Il s'accroche, vole jusqu'au ballon et récupère l'enfant. Il perce son sac, redescend et s'écrase sur la pile de cadeaux du lustre qui s'effondre. Le lustre est en miettes, les cadeaux sont déballés, mais le ballon géant chiffre 10 flotte enfin libre au-dessus du salon.",
+  "relecture": {
+    "fautes_corrigees": 18,
+    "remplaces": []
+  }
+}
