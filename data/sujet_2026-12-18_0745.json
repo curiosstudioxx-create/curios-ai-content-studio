@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-18_0745-001",
+  "statut": "valide",
+  "titre": "Le grand poussage",
+  "jeux": [
+    "un vrai embouteillage"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde descend de sa voiture et pousse le véhicule devant lui dès que le GPS annonce « Recalcul de l'itinéraire », sauf Mathéo. Sur l'autoroute, au péage de Sud-ville, 18h02, le GPS « Ginette », en forme de Camembert, hurle son cent-unième « Recalcul ». Mamie Josette pousse un semi-remorque, Kévin dribble un bus, le maire termine son discours par la vitre. Le GPS « Ginette » beugle « Recalcul » et mamie Josette, en tongs, pousse un camion de quarante-quatre tonnes sur quarante mètres. Sa tarte aux pommes reste calée sur le toit sans bouger. Le GPS « Ginette » beugle « Recalcul » et Kévin, footballeur, pousse un bus articulé de douze mètres en talonnade. Le bus atterrit en pleine lucarne dans la fontaine décorative du péage. Un camion-citerne sans freins déboule à contresens sur la bande d'arrêt d'urgence. Tous les conducteurs sont dehors à pousser, les voitures vides s'emboutillent et personne ne peut braquer. Mathéo, seul au volant de sa citadine, engage la marche arrière et slalome entre les portières ouvertes. Il accroche le camion-citerne avec son attelage et le plaque contre le portique du péage. Le portique s'effondre sur la limousine du maire. Le péage est en ruine, mais le GPS « Ginette » sent toujours le Camembert dans la boîte à gants de Mathéo.",
+  "mots": 224,
+  "duree_estimee_sec": 79,
+  "problemes": [],
+  "plan": {
+    "titre": "Le grand poussage",
+    "accroche": "Autoroute A9, péage de Sud-ville, 18h02 : le GPS « Ginette » en forme de Camembert hurle son cent-unième « Recalcul », mamie Josette pousse un semi-remorque, Kévin dribble un bus, le maire termine son discours par la vitre.",
+    "regle": "Dans cette ville, tout le monde descend de sa voiture et pousse le véhicule devant lui dès que le GPS annonce « Recalcul de l'itinéraire », sauf Mathéo.",
+    "evenements": [
+      "Le GPS « Ginette » beugle « Recalcul » : mamie Josette, en tongs, pousse un camion de 44 tonnes sur quarante mètres sans renverser sa tarte aux pommes calée sur le toit.",
+      "Le GPS « Ginette » beugle « Recalcul » : Kévin le footballeur pousse un bus articulé en faisant une talonnade, le bus finit en pleine lucarne dans la fontaine décorative du péage.",
+      "Un camion-citerne sans freins déboule à contresens sur la bande d'arrêt d'urgence : tous les conducteurs sont dehors à pousser, les voitures vides s'emboutillent et personne ne peut braquer pour l'éviter."
+    ],
+    "chute": "Mathéo, seul au volant de sa Twingo, engage la marche arrière, slalome entre les portières ouvertes, accroche le camion-citerne avec son attelage et le plaque contre le portique du péage qui s'effondre sur la limousine du maire.",
+    "phrase_finale": "Le péage est en ruine, mais le GPS « Ginette » sent toujours le Camembert dans la boîte à gants de Mathéo."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde descend de sa voiture et pousse le véhicule devant lui dès que le GPS annonce « Recalcul de l'itinéraire », sauf Mathéo. Autoroute A9, péage de Sud-ville, 18h02 : le GPS « Ginette » en forme de Camembert hurle son cent-unième « Recalcul ». Mamie Josette pousse un semi-remorque, Kévin dribble un bus, le maire termine son discours par la vitre. Le GPS « Ginette » beugle « Recalcul » et mamie Josette, en tongs, pousse un camion de 44 tonnes sur quarante mètres. Sa tarte aux pommes reste calée sur le toit sans bouger. Le GPS « Ginette » beugle « Recalcul » et Kévin, footballeur, pousse un bus articulé de douze mètres en talonnade. Le bus atterrit en pleine lucarne dans la fontaine décorative du péage. Un camion-citerne sans freins déboule à contresens sur la bande d'arrêt d'urgence. Tous les conducteurs sont dehors à pousser, les voitures vides s'emboutillent et personne ne peut braquer. Mathéo, seul au volant de sa Twingo, engage la marche arrière et slalome entre les portières ouvertes. Il accroche le camion-citerne avec son attelage et le plaque contre le portique du péage. Le portique s'effondre sur la limousine du maire. Le péage est en ruine, mais le GPS « Ginette » sent toujours le Camembert dans la boîte à gants de Mathéo.",
+  "relecture": {
+    "fautes_corrigees": 3,
+    "remplaces": [
+      "Twingo (marque Renault) remplacé par « citadine »",
+      "Autoroute A9 (marque/réel) remplacé par « l'autoroute »",
+      "Chiffre « 44 » mis en lettres « quarante-quatre » pour cohérence"
+    ]
+  }
+}
