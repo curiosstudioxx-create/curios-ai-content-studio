@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-18_0327-001",
+  "statut": "valide",
+  "titre": "La sonnette à chaussettes",
+  "jeux": [
+    "une vraie semaine de rentrée scolaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde enfile ses chaussettes sur ses mains dès que la sonnerie de l'école retentit, sauf moi. Devant le portail bleu, 8h25 précises, la rentrée commence. Mamie Ginette aligne soigneusement deux cents yaourts à la fraise pour la cantine. Kévin le buteur gonfle son ballon usé à quatre bars devant l'emploi du temps. Le directeur Lefèvre règle son micro neuf pour l'interro surprise de maths. La sonnerie retentit. Mamie Ginette enfile vite ses chaussettes roses et renverse sa caisse entière. Deux cents yaourts roulent sous le portail bleu. La sonnerie retentit encore. Kévin enfile ses chaussettes trouées et rate son contrôle. Le ballon fracasse la vitre du bureau du directeur et les copies de l'interro volent. Un conteneur de chantier de vingt tonnes se détache brutalement et fonce sur la cour. La sonnerie sonne et tout le monde chausse ses mains. Personne ne peut fermer le portail bleu. Je sors mon couteau suisse et coupe la sonnerie net. J'arrête le conteneur de vingt tonnes à mains nues contre le mur, tranquille. J'arrache le portail bleu sur mon passage. Le portail bleu gît en travers de la rue, mais les deux cents yaourts de Mamie Ginette sont intacts, coincés dessous.",
+  "mots": 203,
+  "duree_estimee_sec": 72,
+  "problemes": [],
+  "plan": {
+    "titre": "La sonnette à chaussettes",
+    "accroche": "Devant le portail bleu de l'école, 8h25 : Mamie Ginette aligne 200 yaourts, Kévin le buteur gonfle son ballon à 4 bars, le Directeur Lefèvre règle son micro.",
+    "regle": "Dans cette ville, tout le monde enfile ses chaussettes sur ses mains dès que la sonnerie de l'école retentit, sauf Mathéo.",
+    "evenements": [
+      "La sonnerie retentit : Mamie Ginette enfile ses chaussettes, renverse sa caisse et 200 yaourts roulent sous le portail bleu.",
+      "La sonnerie retentit : Kévin enfile ses chaussettes, rate son contrôle et le ballon fracasse la vitre du bureau du Directeur.",
+      "Un conteneur de chantier se détache et fonce sur la cour, la sonnerie sonne, tout le monde chausse ses mains et personne ne peut fermer le portail bleu."
+    ],
+    "chute": "Mathéo coupe la sonnerie, stoppe le conteneur à mains nues contre le mur mais arrache le portail bleu sur son passage.",
+    "phrase_finale": "Le portail bleu gît en travers de la rue, mais les 200 yaourts de Mamie Ginette sont intacts, coincés dessous."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enfile ses chaussettes sur ses mains dès que la sonnerie de l'école retentit, sauf Mathéo. Devant le portail bleu de l'école, 8h25 précises, la rentrée commence. Mamie Ginette aligne soigneusement deux cents yaourts à la fraise pour la cantine. Kévin le buteur gonfle son ballon usé à quatre bars devant l'emploi du temps affiché. Le Directeur Lefèvre règle son micro neuf pour l'interro surprise de maths. La sonnerie retentit. Mamie Ginette enfile vite ses chaussettes roses et renverse sa caisse entière. Deux cents yaourts roulent sous le portail bleu. La sonnerie retentit encore. Kévin enfile ses chaussettes trouées et rate son contrôle. Le ballon fracasse la vitre du bureau du Directeur et les copies de l'interro volent. Un conteneur de chantier de vingt tonnes se détache brutalement et fonce sur la cour. La sonnerie sonne et tout le monde chausse ses mains. Personne ne peut fermer le portail bleu. Mathéo sort son cutter suisse et coupe la sonnerie net. Il stoppe le conteneur de dix tonnes à mains nues contre le mur, tranquille. Il arrache le portail bleu sur son passage. Le portail bleu gît en travers de la rue, mais les 200 yaourts de Mamie Ginette sont intacts, coincés dessous.",
+  "relecture": {
+    "fautes_corrigees": 8,
+    "remplaces": [
+      "cutter suisse -> couteau suisse"
+    ]
+  }
+}
