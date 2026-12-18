@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-18_0534-001",
+  "statut": "valide",
+  "titre": "La rentrée sous les parapluies",
+  "jeux": [
+    "une vraie semaine de rentrée scolaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma petite ville tranquille, dès que la cloche de l'école sonne à 8h29 précises, tout le monde ouvre son parapluie instantanément, sauf moi. Dans la cour, mamie Josette pose sa délicieuse tarte aux pommes dorée, Kévin lisse son ballon flambant neuf tout brillant, le maire redresse sa cravate pour son discours. La sonnerie retentit et trois cent parapluies claquent dans la cantine : la tarte de mamie gicle au plafond, le maire boit son potage brûlant à travers le sien transparent. Au gymnase, Kévin s'élance pour son penalty mais son parapluie s'emmêle aux poteaux, le ballon ricoche sur quarante parapluies ouverts et finit dans les filets adverses. Un chariot élévateur sans frein dévale la rue bordant l'école avec cinq cent cartables lourds, invisible derrière la muraille de parapluies, le maire a les mains bloquées sur son manche. Personne ne peut pousser l'engin. Moi, seul visage découvert, j'arrache l'énorme règle de deux mètres du prof de techno pour la coincer en travers du bitume comme un frein d'urgence. Le chariot explose en une pluie de stylos à bille bleus et pulvérise la grande porte vitrée de l'école principale. Mamie Josette récupère sa tarte aux pommes, intacte sous son parapluie refermé, pendant que je rentre bien en classe sans avoir eu besoin du mien.",
+  "mots": 213,
+  "duree_estimee_sec": 75,
+  "problemes": [],
+  "plan": {
+    "titre": "La rentrée sous les parapluies",
+    "accroche": "Dans la cour de l'école, 8h29 précises : mamie Josette pose sa tarte aux pommes sur la table, Kévin le footballeur lisse son ballon neuf, le maire redresse sa cravate pour le discours de bienvenue.",
+    "regle": "Dans cette ville, tout le monde ouvre un parapluie instantanément dès que la sonnerie de l'école retentit, sauf Mathéo.",
+    "evenements": [
+      "La sonnerie retentit : trois cents parapluies claquent dans la cantine, la soupe de mamie Josette gicle au plafond et le maire, invité d'honneur, boit son potage à travers la toile de son parapluie transparent.",
+      "La sonnerie retentit au gymnase : Kévin s'élance pour son penalty mais son parapluie s'emmêle dans les poteaux, le ballon ricocha sur quarante parapluies et finit dans les filets du but adverse.",
+      "Un chariot élévateur sans frein dévale la rue avec cinq cents cartables, invisible derrière la muraille de parapluies : le maire ne peut pas faire signe, les mains bloquées sur son manche, personne ne peut pousser l'engin."
+    ],
+    "chute": "Mathéo, seul visage découvert, arrache la grande règle de deux mètres du prof de techno, la cloue en travers du bitume comme un frein d'urgence et le chariot explose en une pluie de stylos Bic, pulvérisant la porte vitrée de l'école.",
+    "phrase_finale": "La porte de l'école est en miettes, mais mamie Josette récupère sa tarte aux pommes, intacte sous son parapluie refermé."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde ouvre un parapluie instantanément dès que la sonnerie de l'école retentit, sauf Mathéo. Dans la cour de l'école, 8h29 précises, mamie Josette pose sa tarte aux pommes sur la table. Kévin le footballeur lisse son ballon neuf, le maire redresse sa cravate pour le discours de bienvenue. La sonnerie retentit et trois cents parapluies claquent dans la cantine. La soupe de mamie Josette gicle au plafond. Le maire boit son potage à travers son parapluie transparent. La sonnerie retentit au gymnase. Kévin s'élance pour son penalty mais son parapluie s'emmêle aux poteaux. Le ballon ricoche sur quarante parapluies et finit dans les filets adverses. Un chariot élévateur sans frein dévale la rue avec cinq cents cartables. Il est invisible derrière la muraille de parapluies. Le maire ne peut pas faire signe, les mains bloquées sur son manche. Personne ne peut pousser l'engin. Mathéo, seul visage découvert, arrache la grande règle de deux mètres du prof de techno. Il la cloue en travers du bitume comme un frein d'urgence. Le chariot explose en une pluie de stylos Bic. La porte vitrée de l'école est pulvérisée. La porte de l'école est en miettes. Mamie Josette récupère sa tarte aux pommes, intacte sous son parapluie refermé.",
+  "relecture": {
+    "fautes_corrigees": 5,
+    "remplaces": []
+  }
+}
