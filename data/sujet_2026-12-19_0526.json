@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-19_0526-001",
+  "statut": "valide",
+  "titre": "Le ticket rouge du Chaudron",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde recule dès que l'imprimante crache un ticket rouge « URGENT », sauf moi. Dans mon resto, le chariot à fromages brille sous les néons tandis que les tickets s'empilent et que le chef hurle « chaud devant ». La vieille dame sort sa loupe, le serveur lisse ses baskets fluo, le chef redresse sa toque. Un client renvoie son plat, l'imprimante crache un ticket rouge. La vieille dame recule de quinze mètres, traverse la salle, renverse le chariot à fromages et atterrit dans le bac à épluchures. Un second ticket claque, la plonge déborde. Le serveur recule avec un gâteau d'anniversaire à sept étages, traverse la plonge à contre-sens et pulvérise cinq cents assiettes sèches. Un food-truck fonce sur la terrasse. Le chef sort pour l'arrêter mais recule de dix mètres bêtement. Le camion défonce la baie vitrée et s'immobilise sur les nappes. Seul à avancer, je saute au volant et tire le frein à main. Je propulse le camion en marche arrière sur le chariot à fromages qui explose en montagne de comté fondu. Le chariot est réduit en miettes, pourtant la vieille dame retrouve sa loupe intacte plantée dans un morceau de morbier. Désormais, à chaque ticket rouge, la salle entière recule... et j'avance.",
+  "mots": 212,
+  "duree_estimee_sec": 75,
+  "problemes": [],
+  "plan": {
+    "titre": "Le ticket rouge du Chaudron",
+    "accroche": "Au \"Chaudron\", le chariot à fromages affinés brille sous les néons, pendant que mamie Georgette sort sa loupe, Kévin le commis lisse ses baskets fluo et le chef Rigatoni redresse sa toque penchée.",
+    "regle": "Dans cette ville, tout le monde se met à marcher en arrière dès que l'imprimante à tickets crache un ticket rouge \"URGENT\", sauf Mathéo.",
+    "evenements": [
+      "L'imprimante crache un ticket rouge : mamie Georgette recule de quinze mètres traversant la salle, renverse le chariot à entrées froides et atterrit dans le bac à épluchures de la cuisine.",
+      "Un second ticket rouge claque : Kévin le commis recule en portant le gâteau d'anniversaire à sept étages, traverse la plonge à contre-sens et pulvérise 500 assiettes tout juste séchées.",
+      "Le food-truck \"Le Grillon Brûlant\" fonce sur la terrasse : le chef Rigatoni sort pour l'arrêter mais recule de dix mètres bêtement, laissant le camion défoncer la baie vitrée et s'arrêter sur les nappes."
+    ],
+    "chute": "Mathéo, seul à avancer, saute au volant, tire le frein à main et propulse le camion en marche arrière... sur le chariot à fromages qui explose en une montagne de comté fondu.",
+    "phrase_finale": "Le chariot à fromages est réduit en miettes, mais mamie Georgette retrouve sa loupe intacte plantée dans un morceau de morbier."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, chacun recule dès que l'imprimante crache un ticket rouge « URGENT », sauf Mathéo. Au « Chaudron », le chariot à fromages affinés brille sous les néons. Les tickets s'empilent sur le rail, le chef crie « chaud devant ». Mamie Georgette sort sa loupe, Kévin lisse ses baskets fluo, Rigatoni redresse sa toque. Un client renvoie son plat, l'imprimante crache un ticket rouge. Mamie Georgette recule de quinze mètres et traverse la salle. Elle renverse le chariot d'entrées froides et finit dans le bac à épluchures. Un second ticket claque, la plonge déborde. Kévin recule avec le gâteau d'anniversaire à sept étages. Il traverse la plonge à contre-sens et pulvérise cinq cents assiettes séchées. Le food-truck « Le Grillon Brûlant » fonce sur la terrasse. Le chef Rigatoni sort pour l'arrêter mais recule de dix mètres bêtement. Le camion défonce la baie vitrée et s'arrête sur les nappes. Mathéo, seul à avancer, saute au volant et tire le frein à main. Il propulse le camion en marche arrière sur le chariot à fromages qui explose en montagne de comté fondu. Le chariot à fromages est réduit en miettes, mais mamie Georgette retrouve sa loupe intacte plantée dans un morceau de morbier.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": []
+  }
+}
