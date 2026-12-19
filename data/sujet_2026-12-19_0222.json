@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-19_0222-001",
+  "statut": "valide",
+  "titre": "L'imprimante qui dicte sa loi",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde mime la cuisson du plat à haute voix dès que l'imprimante à tickets grésille, sauf moi. En cuisine centrale, il est 20h13 pile. À la table 7, Mamie Yvette sort sa petite cuillère en argent. Kévin équilibre 14 assiettes brûlantes sur son avant-bras. Le Chef Patron hurle son éternel discours sur le respect des températures. L'imprimante grésille « Tic-tic-tic : Soufflé Grand Cru ». Mamie Yvette, 84 ans, mime la montée du soufflé en gonflant les joues sur sa chaise. Trois boutons de son gilet claquent au plafond. L'imprimante grésille « Tic-tic-tic : Risotto 18 minutes ». Kévin, coincé au passe, mime le remuage vigoureux d'un bras sous 47 tickets empilés sur l'épaule. Il reste statufié 18 minutes exactement. Le lourd chariot de la pièce montée, 2m40 pour 60 kg, dévale la rampe de la plonge sans frein. L'imprimante grésille « Tic-tic-tic : Cuisson lente 6 heures ». Toute la brigade ralentit à un centimètre par seconde. Le chariot pulvérise la réserve à vins. J'arrache d'un geste sec le rouleau de papier thermique. Le silence tombe instantanément. La brigade retrouve sa vitesse. Kévin stoppe net le chariot avec son plateau de 14 assiettes qui explosent sur le Chef Patron. La cuisine est sauvée, la vaisselle ruinée. Mamie Yvette ramasse sa petite cuillère en argent pour goûter la crème pâtissière sur la toque du Chef Patron.",
+  "mots": 231,
+  "duree_estimee_sec": 82,
+  "problemes": [],
+  "plan": {
+    "titre": "L'imprimante qui dicte sa loi",
+    "accroche": "Cuisine centrale, 20h13 pile : Mamie Yvette sort sa petite cuillère en argent, Kévin aligne 14 assiettes sur son avant-bras, le Chef Patron attaque son discours de rentrée sur le respect des températures.",
+    "regle": "Dans cette ville, tout le monde mime la cuisson du plat à haute voix dès que l'imprimante à tickets grésille, sauf Mathéo.",
+    "evenements": [
+      "L'imprimante grésille « Tic-tic-tic : Soufflé Grand Marnier » : Mamie Yvette, 84 ans, table 7, mime la montée du soufflé en gonflant les joues et montant sur sa chaise, trois boutons de son gilet sautent en même temps.",
+      "L'imprimante grésille « Tic-tic-tic : Risotto 18 minutes » : Kévin, bloqué au passe, mime le remuage constant du risotto d'un bras pendant que 47 tickets s'empilent sur son épaule, il ne bouge plus pendant 18 minutes réelles.",
+      "Le chariot de la pièce montée de 2m40 et 60kg dévale la rampe de la plonge sans frein : l'imprimante grésille « Tic-tic-tic : Cuisson lente 6 heures », toute la brigade avance à 1 cm seconde, le chariot écrase la réserve à vins."
+    ],
+    "chute": "Mathéo arrache le rouleau de papier thermique, le silence tombe, tout le monde retrouve sa vitesse, Kévin stoppe le chariot net avec son plateau de 14 assiettes qui volent en éclats sur le Chef Patron, la cuisine est sauvée mais la vaisselle est ruinée.",
+    "phrase_finale": "Mamie Yvette ramasse sa petite cuillère en argent et goûte la crème pâtissière sur la toque du Chef Patron."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde mime la cuisson du plat à haute voix dès que l'imprimante à tickets grésille, sauf Mathéo. Cuisine centrale, 20h13 pile. À la table 7, Mamie Yvette sort sa petite cuillère en argent. Kévin équilibre 14 assiettes brûlantes sur son avant-bras. Le Chef Patron hurle son discours sur le respect des températures. L'imprimante grésille « Tic-tic-tic : Soufflé Grand Marnier ». Mamie Yvette, 84 ans, mime la montée en gonflant les joues sur sa chaise. Trois boutons de son gilet claquent au plafond. L'imprimante grésille « Tic-tic-tic : Risotto 18 minutes ». Kévin, coincé au passe, mime le remuage d'un bras sous 47 tickets empilés sur l'épaule. Il reste statufié 18 minutes exactement. Le chariot de la pièce montée, 2m40 pour 60 kg, dévale la rampe de la plonge sans frein. L'imprimante grésille « Tic-tic-tic : Cuisson lente 6 heures ». La brigade ralenti à un centimètre par seconde. Le chariot pulvérise la réserve à vins. Mathéo arrache le rouleau de papier thermique. Le silence tombe instantanément. La brigade retrouve sa vitesse. Kévin stoppe le chariot net avec son plateau de 14 assiettes qui explosent sur le Chef Patron. Cuisine sauvée, vaisselle ruinée. Mamie Yvette ramasse sa petite cuillère en argent et goûte la crème pâtissière sur la toque du Chef Patron.",
+  "relecture": {
+    "fautes_corrigees": 1,
+    "remplaces": [
+      "Grand Marnier remplacé par Grand Cru"
+    ]
+  }
+}
