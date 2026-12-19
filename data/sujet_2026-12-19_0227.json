@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-19_0227-001",
+  "statut": "valide",
+  "titre": "L'anniversaire à l'hélium",
+  "jeux": [
+    "une vraie fête d'anniversaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde gonfle les joues comme des ballons et retient son souffle dès l'intro du « Joyeux Anniversaire », sauf moi. À la boulangerie « Chez Josette », le gâteau à sept étages attend ses quarante-deux bougies, immobile sous les néons clignotants de la vitrine. L'intro retentit, mamie Josette gonfle les joues, lâche sa spatule et s'effondre face première dans la crème, détruisant trois étages net d'un seul coup. L'intro retentit de nouveau, Kévin le footballeur gonfle les joues, ouvre la vanne d'hélium et la bouteille fuse comme une fusée. Elle tranche les cordes de cinquante ballons, la table décolle violemment vers les lignes à très haute tension en grésillant. La table volante percute le balcon de la mairie où le maire, joues gonflées, récite d'une voix étouffée un discours de cent douze pages sans pouvoir souffler. Seul à respirer normalement, je dégaine mon lance-pierre de compétition et tire cinquante cailloux en dix secondes, perçant chaque ballon. La table s'écrase dans le château gonflable dégonflé de Kévin et le gâteau explose en quatre mille parts de crème sur l'assemblée médusée et crémée. Le gâteau à sept étages finit en tarte géante au sol, mais la bougie en forme de chiffre cinq brûle encore fièrement sur le nez du maire.",
+  "mots": 213,
+  "duree_estimee_sec": 75,
+  "problemes": [],
+  "plan": {
+    "titre": "L'anniversaire à l'hélium",
+    "accroche": "Dans la boulangerie 'Chez Josette', le gâteau à sept étages attend ses quarante-deux bougies, immobile sous les néons.",
+    "regle": "Dans cette ville, tout le monde gonfle les joues comme des ballons et retient sa respiration dès que l'intro de 'Joyeux Anniversaire' résonne, sauf Mathéo.",
+    "evenements": [
+      "L'intro retentit : mamie Josette gonfle les joues, lâche sa spatule et s'effondre la face la première dans la crème du gâteau à sept étages, en détruisant trois étages sur le coup.",
+      "L'intro retentit : Kévin le footballeur gonfle les joues, relâche la vanne de la bouteille d'hélium qui part en vrille comme une fusée, tranche les cordes du bouquet de cinquante ballons et la table du gâteau s'envole vers les lignes à haute tension.",
+      "La table volante fonce sur le balcon de la mairie où le maire, joues gonflées et discours de cent douze pages au sol, ne peut ni crier ni souffler pour écarter le danger imminent."
+    ],
+    "chute": "Mathéo, seul à respirer normalement, sort son lance-pierre de compétition, tire cinquante cailloux en dix secondes pour percer chaque ballon, la table s'écrase dans le château gonflable dégonflé de Kévin et le gâteau explose en quatre mille parts de crème sur l'assemblée.",
+    "phrase_finale": "Le gâteau à sept étages est devenu une tarte géante au sol, mais la bougie chiffre cinq brûle encore sur le nez du maire."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde gonfle les joues comme des ballons et retient sa respiration dès que l'intro de 'Joyeux Anniversaire' résonne, sauf Mathéo. Dans la boulangerie 'Chez Josette', le gâteau à sept étages attend ses quarante-deux bougies, immobile sous les néons. L'intro retentit, mamie Josette gonfle les joues et lâche sa spatule. Elle s'effondre face première dans la crème, détruisant trois étages du gâteau. L'intro retentit, Kévin le footballeur gonfle les joues et ouvre la vanne d'hélium. La bouteille fuse comme une fusée, coupe les cordes de cinquante ballons et la table s'envole vers les lignes à très haute tension. La table volante fonce sur le balcon de la mairie où le maire gonfle les joues. Il tient un discours de cent douze pages au sol, incapable de crier ni de souffler. Mathéo, seul à respirer normalement, sort son lance-pierre de compétition. Il tire cinquante cailloux en dix secondes, perçant chaque ballon. La table s'écrase dans le château gonflable dégonflé de Kévin et le gâteau explose en quatre mille parts de crème sur l'assemblée. Le gâteau à sept étages est devenu une tarte géante au sol, mais la bougie chiffre cinq brûle encore sur le nez du maire.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": []
+  }
+}
