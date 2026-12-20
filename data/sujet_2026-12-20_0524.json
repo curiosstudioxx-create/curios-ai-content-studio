@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-20_0524-001",
+  "statut": "valide",
+  "titre": "Le coup de sifflet fatal",
+  "jeux": [
+    "un vrai match de foot de quartier"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville absurde, tout le monde fait une pirouette arrière dès que l'arbitre siffle, sauf moi. Sur le terrain municipal, quatre minutes avant le coup d'envoi, mon coéquipier Stéphane pose son thermos de café bouillant sur la ligne de but en râlant. Pendant ce temps, les supporters surexcités alignent exactement vingt-cinq fumigènes rouges le long de la main courante. L'arbitre siffle une première fois pour lancer les hostilités. Le gardien Stéphane lâche sa tasse de café qui explose en mille morceaux sur son propre maillot blanc, puis il exécute une magnifique pirouette arrière. L'arbitre siffle une seconde fois pour valider le début du match. Kévin le buteur rate lamentablement son penalty et fait une vrille spectaculaire qui l'atterrir directement dans le seau d'eau glacée des soigneurs, tout en pivotant. Soudain, une montgolfière géante en forme de ballon de foot s'écrase lentement sur la pelouse du stade. Tous les joueurs continuent de faire des pirouettes en boucle au lieu de fuir face à cette énorme menace volante. Je décide d'intervenir courageusement. Je crève l'enveloppe géante avec un simple cure-dents géant trouvé par terre, et la montgolfière se dégonfle mollement dans un grand bruit de pet. Le café brûlant du thermos éclabousse toute la tribune officielle. La tribune est désormais totalement collante de café sucré. Stéphane le gardien retrouve enfin son thermos, totalement vide, ce qui prouve bien que dans cette ville, tout le monde fait une pirouette arrière dès que l'arbitre siffle, sauf moi.",
+  "mots": 244,
+  "duree_estimee_sec": 86,
+  "problemes": [],
+  "plan": {
+    "titre": "Le coup de sifflet fatal",
+    "accroche": "Sur le terrain municipal, quatre minutes avant le coup d'envoi : le gardien Stéphane pose son thermos de café bouillant sur la ligne de but, pendant que les supporters alignent vingt-cinq fumigènes rouges.",
+    "regle": "Dans cette ville, tout le monde fait une pirouette arrière dès que l'arbitre siffle, sauf Mathéo.",
+    "evenements": [
+      "L'arbitre siffle : Stéphane le gardien lâche sa tasse de café qui explose en mille morceaux sur son propre maillot.",
+      "L'arbitre siffle : Kévin le buteur rate son penalty et fait une vrille spectaculaire qui atterrit directement dans le seau d'eau des soigneurs.",
+      "Une montgolfière géante en forme de ballon de foot s'écrase lentement sur le stade, mais tous les joueurs font des pirouettes en boucle au lieu de fuir."
+    ],
+    "chute": "Mathéo crève l'enveloppe géante avec un cure-dents géant, la montgolfière se dégonfle mollement, et le café brûlant du gardien éclabousse toute la tribune officielle.",
+    "phrase_finale": "La tribune est collante de café, mais Stéphane retrouve enfin son thermos, totalement vide."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde fait une pirouette arrière dès que l'arbitre siffle, sauf Mathéo. Sur le terrain municipal, quatre minutes avant le coup d'envoi : le gardien Stéphane pose son thermos de café bouillant sur la ligne de but, pendant que les supporters alignent vingt-cinq fumigènes rouges. L'arbitre siffle : Stéphane le gardien lâche sa tasse de café qui explose en mille morceaux sur son propre maillot, puis il fait une magnifique pirouette arrière. L'arbitre siffle une seconde fois : Kévin le buteur rate son penalty et fait une vrille spectaculaire qui atterrit directement dans le seau d'eau des soigneurs, tout en pivotant. Une montgolfière géante en forme de ballon de foot s'écrase lentement sur le stade, mais tous les joueurs font des pirouettes en boucle au lieu de fuir face à cette énorme menace. Mathéo crève l'enveloppe géante avec un cure-dents géant, la montgolfière se dégonfle mollement, et le café brûlant du gardien éclabousse toute la tribune officielle. La tribune est collante de café, mais Stéphane retrouve enfin son thermos, totalement vide.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
