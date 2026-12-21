@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-21_0550-001",
+  "statut": "valide",
+  "titre": "Le Grand Buzzer",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde hurle le mot « OUI ! » à pleins poumons dès que le buzzer rouge retentit, sauf moi. Sur la grande scène de la salle des fêtes, le micro sur pied tremble sous les projecteurs. Pendant ce temps, mamie Josette ajuste son troisième tricot de laine et le public retient son souffle dans la salle comble. Le buzzer rouge retentit soudainement et mamie Josette hurle « OUI ! » si fort qu'elle lâche ses aiguilles à tricoter et fait trébucher douze candidats d'affilée sur le plateau en bois. Le buzzer retentit à nouveau et le danseur vedette hurle « OUI ! » en plein saut carpé, atterrit la tête la première dans le gigantesque gâteau du jury et renverse la lourde table des notes sur quatre cents spectateurs complètement abasourdis. Une gigantesque structure en acier du décor, extrêmement menaçante, s'effondre lourdement sur scène, mais tout le monde continue de hurler « OUI ! » en chœur au lieu de fuir vers la sortie de secours. J'arrache alors le gros bouton rouge avec une tenaille géante pour stopper enfin cette panique générale, et j'assomme par mégarde le présentateur vedette avec le couvercle en plastique du buzzer. Le pauvre présentateur est totalement assommé sur le sol. Mamie Josette a enfin fini son troisième tricot de laine en direct, prouvant que dans cette ville, tout le monde hurle le mot « OUI ! » à pleins poumons dès que le buzzer rouge retentit, sauf moi.",
+  "mots": 248,
+  "duree_estimee_sec": 88,
+  "problemes": [],
+  "plan": {
+    "titre": "Le Grand Buzzer",
+    "accroche": "Sur la grande scène de la salle des fêtes, le micro sur pied tremble sous les projecteurs, pendant que mamie Josette ajuste son 3e tricot de laine et que le public retient son souffle.",
+    "regle": "Dans cette ville, tout le monde hurle le mot « OUI ! » à plein poumons dès que le buzzer rouge retentit, sauf Mathéo.",
+    "evenements": [
+      "Le buzzer rouge retentit : mamie Josette hurle « OUI ! » si fort qu'elle lâche ses aiguilles et fait trébucher 12 candidats d'affilée.",
+      "Le buzzer rouge retentit à nouveau : Kévin le danseur étoile hurle « OUI ! » en plein saut carpé, atterrit la tête la première dans le gâteau du jury et renverse la table des notes sur 400 spectateurs.",
+      "Une gigantesque structure en acier du décor menaçante s'effondre sur scène, mais tout le monde continue de hurler « OUI ! » en chœur au lieu de fuir."
+    ],
+    "chute": "Mathéo arrache le gros bouton rouge avec une tenaille géante pour stopper la panique générale, et assomme par mégarde le présentateur avec le couvercle en plastique du buzzer.",
+    "phrase_finale": "Le présentateur est assommé, mais mamie Josette a enfin fini son 3e tricot de laine."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde hurle le mot « OUI ! » à plein poumons dès que le buzzer rouge retentit, sauf Mathéo. Sur la grande scène de la salle des fêtes, le micro sur pied tremble sous les projecteurs, pendant que mamie Josette ajuste son troisième tricot de laine et que le public retient son souffle. Le buzzer rouge retentit et mamie Josette hurle « OUI ! » si fort qu'elle lâche ses aiguilles et fait trébucher douze candidats d'affilée sur le plateau. Le buzzer rouge retentit à nouveau et Kévin le danseur étoile hurle « OUI ! » en plein saut carpé, atterrit la tête la première dans le gâteau du jury et renverse la table des notes sur quatre cents spectateurs abasourdis. Une gigantesque structure en acier du décor menaçante s'effondre sur scène, mais tout le monde continue de hurler « OUI ! » en chœur au lieu de fuir vers la sortie. Mathéo arrache le gros bouton rouge avec une tenaille géante pour stopper la panique générale, et assomme par mégarde le présentateur avec le couvercle en plastique du buzzer. Le présentateur est assommé, mais mamie Josette a enfin fini son troisième tricot de laine.",
+  "relecture": {
+    "fautes_corrigees": 1,
+    "remplaces": []
+  }
+}
