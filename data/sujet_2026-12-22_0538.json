@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-22_0538-001",
+  "statut": "valide",
+  "titre": "Le Buzzer Figé",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde fige en copiant la pose du candidat éliminé dès que le buzzer rouge retentit, sauf moi. Sur le plateau de « Talents en Herbe », la mamie tricoteuse déroule une écharpe de quarante mètres. Le juré blasé noircit sa grille sur dix, le maire astique son micro doré pour la finale en direct. Le buzzer retentit violemment. La mamie fige en grand écart comme la contorsionniste éliminée : son écharpe enroule trois caméras et étrangle le présentateur sur place. Le buzzer retentit encore. Le juré fige en statue de sel comme le mime raté : son stylo perce la tablette des votes et fait planter le direct devant cinq cent mille téléspectateurs médusés. Un canon à confettis géant se détraque et vise le public terrorisé au premier rang. Le buzzer sonne tout seul sans raison. Tout le public fige en mime et personne ne bouge pour l'arrêter. Moi, seul mobile, je saisis le micro doré que le maire pétrifié serre encore, j'enfonce le bouton d'arrêt d'urgence avec le trophée lourd en or. Le canon s'arrête net et ensevelit la scène sous deux tonnes de confettis roses brillants. La scène est ensevelie, mais le micro doré ressort intact des confettis, toujours coincé dans les mains du maire.",
+  "mots": 212,
+  "duree_estimee_sec": 75,
+  "problemes": [],
+  "plan": {
+    "titre": "Le Buzzer Figé",
+    "accroche": "Sur le plateau de 'Talents en Herbe', mamie Georgette tricote une écharpe de 40 mètres, le juré Kévin noircit sa grille de notes, le maire astique son micro doré pour la finale.",
+    "regle": "Dans cette ville, tout le monde fige en copiant la pose du candidat éliminé dès que le buzzer rouge retentit, sauf Mathéo.",
+    "evenements": [
+      "Le buzzer retentit : mamie Georgette fige en grand écart comme la contorsionniste éliminée, son écharpe enroule trois caméras et étrangle le présentateur.",
+      "Le buzzer retentit : Kévin fige en statue de sel comme le mime raté, son stylo perce la tablette des votes et fait planter le direct devant 500 000 téléspectateurs.",
+      "Un canon à confettis géant se détraque et vise le public, mais le buzzer sonne tout seul : tout le public fige en mime et personne ne bouge pour l'arrêter."
+    ],
+    "chute": "Mathéo, seul mobile, arrache le micro doré des mains du maire, enfonce le bouton d'arrêt d'urgence avec le trophée et stoppe le canon, ensevelissant la scène sous deux tonnes de confettis.",
+    "phrase_finale": "La scène est ensevelie, mais le micro doré ressort intact des confettis, toujours dans les mains du maire."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde fige en copiant la pose du candidat éliminé dès que le buzzer rouge retentit, sauf Mathéo. Sur le plateau de « Talents en Herbe », mamie Georgette tricote une écharpe de 40 mètres. Le juré Kévin noircit sa grille de notes sur dix, le maire astique son micro doré pour la finale en direct. Le buzzer retentit violemment. Mamie Georgette fige en grand écart comme la contorsionniste éliminée. Son écharpe enroule trois caméras et étrangle le présentateur stupéfait sur place. Le buzzer retentit encore. Kévin fige en statue de sel comme le mime raté. Son stylo perce la tablette des votes et fait planter le direct devant 500 000 téléspectateurs médusés chez eux. Un canon à confettis géant se détraque et vise le public terrorisé au premier rang. Le buzzer sonne tout seul sans raison. Tout le public fige en mime et personne ne bouge pour l'arrêter. Mathéo, seul mobile, arrache le micro doré des mains du maire pétrifié. Il enfonce le bouton d'arrêt d'urgence avec le trophée lourd en or. Le canon s'arrête net et ensevelit la scène sous deux tonnes de confettis roses brillants. La scène est ensevelie, mais le micro doré ressort intact des confettis, toujours dans les mains du maire.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": [
+      "Kévin -> le juré blasé",
+      "Georgette -> la mamie tricoteuse",
+      "Mathéo (narration 3e personne) -> moi/je (1re personne)"
+    ]
+  }
+}
