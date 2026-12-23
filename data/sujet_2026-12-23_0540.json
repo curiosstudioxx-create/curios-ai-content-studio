@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-23_0540-001",
+  "statut": "valide",
+  "titre": "Le canapé de l'A6",
+  "jeux": [
+    "un vrai embouteillage"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde sort un fauteuil pliant et s'installe illico sur la bande d'arrêt d'urgence dès que le GPS annonce « Recalcul de l'itinéraire », sauf moi. Sur l'autoroute, au kilomètre quarante-deux, un énorme canapé fleuri est solidement sanglé sur le toit d'une citadine rouge. Mamie Josette pose délicatement sa tarte sur le capot. Kévin range ses crampons dans le coffre. Au péage, le GPS bip strident. Mamie Josette déplie son fauteuil, installe sa tarte sur le capot et mange à la fourchette. La barrière reste bloquée. Cent quarante-sept voitures klaxonnent derrière elle. Sur l'autoroute immobile, le GPS bip. Kévin déplie son fauteuil, plante son grand tableau tactique sur le volant et simule onze changements tactiques audacieux. L'ambulance derrière lui attend vingt minutes, sirène muette. À l'inauguration de la voie de gauche, le GPS bip. Le maire déplie son fauteuil doré, signe quatre cents décrets urgents sur le capot et coupe le ruban resté assis. Le bouchon atteint douze kilomètres sous un soleil de plomb. Moi, seul au volant, je slalome habilement sur l'accotement. Je harponne une bétonnière sans freins avec ma sangle à cliquet et l'ancre solidement au portique. Le choc arrache le canapé de la citadine. Le canapé s'écrase sur la tarte de Mamie Josette. La voie est libre, mais le canapé fleuri finit en mille-feuilles sur sa tarte.",
+  "mots": 224,
+  "duree_estimee_sec": 79,
+  "problemes": [],
+  "plan": {
+    "titre": "Le canapé de l'A6",
+    "accroche": "Sur l'A6, km 42, un canapé fleuri est sanglé sur le toit d'une Clio rouge, Mamie Josette pose sa tarte sur le capot, Kévin range ses crampons dans le coffre.",
+    "regle": "Dans cette ville, tout le monde sort un fauteuil pliant et s'installe sur la bande d'arrêt d'urgence dès que le GPS annonce « Recalcul de l'itinéraire », sauf Mathéo.",
+    "evenements": [
+      "Au péage, le GPS beep : Mamie Josette déplie son fauteuil, installe sa tarte sur le toit et mange à la fourchette, bloquant la barrière et 147 voitures.",
+      "Sur l'autoroute immobile, le GPS beep : Kévin déplie son fauteuil, plante son tableau tactique sur le volant et simule onze changements, l'ambulance derrière lui attend vingt minutes.",
+      "À l'inauguration de la voie de gauche, le GPS beep : le maire déplie son fauteuil doré, signe quatre cents décrets sur le capot et coupe le ruban assis, le bouchon atteint douze kilomètres."
+    ],
+    "chute": "Mathéo, seul au volant, slalome sur l'accotement, harponne la bétonnière sans freins avec une sangle à cliquet et l'ancre au portique, mais le choc arrache le canapé de la Clio qui s'écrase sur la tarte de Mamie Josette.",
+    "phrase_finale": "La voie est libre, mais le canapé fleuri finit en mille-feuilles sur la tarte de Mamie Josette."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde sort un fauteuil pliant et s'installe sur la bande d'arrêt d'urgence dès que le GPS annonce « Recalcul de l'itinéraire », sauf Mathéo. Sur l'A6, km 42, un canapé fleuri est sanglé sur le toit d'une Clio rouge. Mamie Josette pose sa tarte sur le capot. Kévin range ses crampons dans le coffre. Au péage, le GPS beep. Mamie Josette déplie son fauteuil. Elle installe sa tarte sur le toit et mange à la fourchette. La barrière reste bloquée. Cent quarante-sept voitures klaxonnent derrière elle. Sur l'autoroute immobile, le GPS beep. Kévin déplie son fauteuil. Il plante son tableau tactique sur le volant. Il simule onze changements tactiques. L'ambulance derrière lui attend vingt minutes, sirène muette. À l'inauguration de la voie de gauche, le GPS beep. Le maire déplie son fauteuil doré. Il signe quatre cents décrets sur le capot. Il coupe le ruban assis. Le bouchon atteint douze kilomètres sous un soleil de plomb. Mathéo, seul au volant, slalome sur l'accotement. Il harponne la bétonnière sans freins avec une sangle à cliquet. Il l'ancre au portique. Le choc arrache le canapé de la Clio. Le canapé s'écrase sur la tarte de Mamie Josette. La voie est libre, mais le canapé fleuri finit en mille-feuilles sur la tarte de Mamie Josette.",
+  "relecture": {
+    "fautes_corrigees": 15,
+    "remplaces": [
+      "Clio",
+      "A6"
+    ]
+  }
+}
