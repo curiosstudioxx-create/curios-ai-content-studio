@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-24_0539-001",
+  "statut": "rejete",
+  "titre": "Le coup de feu de trop",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde jongle avec un couteau de cuisine dès que le chef crie « chaud devant », sauf moi, Mathéo. En plein service dans le restaurant Le Bouillon d'Or, les douze tickets de la table trois s'accumulent sur le long rail en inox brillant. Le chef hurle de nouveau « chaud devant », et le plongeur Stéphane se fige complètement avant de lâcher ses trois grands bacs de vaisselle tout en jonglant maladroitement avec quatre couteaux pointus. Le chef hurle encore une fois « chaud devant », et la serveuse Gladys fait soudain voler seize assiettes fragiles en jonglant avec six couteaux au milieu des clients totalement terrifiés et paniqués. Une tour géante et totalement instable de trois mille plats de cassoulet en fusion menace alors de s'écrouler lourdement sur toute la salle comble. Tout le personnel de la cuisine jongle frénétiquement avec des couteaux et absolument personne ne peut plus l'arrêter. J'attrape alors rapidement un extincteur géant et je pulvérise toute la cuisine pour stopper cette immense tour de cassoulet qui penche dangereusement. Le restaurant se retrouve totalement inondé de mousse blanche abondante et complètement sous l'eau savonneuse. Les douze tickets de la table trois finissent enfin directement dans la grande poubelle noire. Tout cela prouve qu'ici, tout le monde jongle avec un couteau de cuisine dès que le chef crie « chaud devant », sauf moi, Mathéo.",
+  "mots": 233,
+  "duree_estimee_sec": 82,
+  "problemes": [
+    "2 phrase(s) de plus de 30 mots : coupe-les en deux phrases (point, pas virgule) : « Le chef hurle de nouveau « chaud devant », et le plongeur Stéphane se fige complètement avant de lâcher ses trois grands bacs de vaisselle tout en jonglant maladroitement » / « Le chef hurle encore une fois « chaud devant », et la serveuse Gladys fait soudain voler seize assiettes fragiles en jonglant avec six couteaux au milieu des clients tota »"
+  ],
+  "plan": {
+    "titre": "Le coup de feu de trop",
+    "accroche": "En plein service dans le restaurant 'Le Bouillon d'Or', les douze tickets de la table trois s'accumulent sur le rail en inox.",
+    "regle": "Dans cette ville, tout le monde jongle avec un couteau de cuisine dès que le chef crie 'chaud devant', sauf Mathéo.",
+    "evenements": [
+      "Le chef hurle 'chaud devant' : le plongeur Stéphane se fige et lâche ses trois pelles de vaisselle pendant qu'il jongle avec quatre couteaux.",
+      "Le chef hurle 'chaud devant' : la serveuse Gladys fait voler seize assiettes en jonglant avec six couteaux au milieu des clients terrifiés.",
+      "Une tour géante de trois mille plats de cassoulet en fusion menace de s'écrouler sur la salle, mais tout le personnel jongle avec des couteaux et personne ne peut l'arrêter."
+    ],
+    "chute": "Mathéo attrape un extincteur géant et pulvérise toute la cuisine pour stopper la tour de cassoulet, et le restaurant est totalement inondé de mousse blanche.",
+    "phrase_finale": "Le restaurant est sous l'eau, mais les douze tickets de la table trois finissent enfin dans la poubelle."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde jongle avec un couteau de cuisine dès que le chef crie « chaud devant », sauf Mathéo. En plein service dans le restaurant « Le Bouillon d'Or », les douze tickets de la table trois s'accumulent sur le rail en inox. Le chef hurle « chaud devant » et le plongeur Stéphane se fige et lâche ses trois pelles de vaisselle pendant qu'il jongle avec quatre couteaux. Le chef hurle de nouveau « chaud devant » et la serveuse Gladys fait voler seize assiettes en jonglant avec six couteaux au milieu des clients terrifiés. Une tour géante de trois mille plats de cassoulet en fusion menace de s'écrouler sur la salle, mais tout le personnel jongle avec des couteaux et personne ne peut l'arrêter. Mathéo attrape un extincteur géant et pulvérise toute la cuisine pour stopper la tour de cassoulet, et le restaurant est totalement inondé de mousse blanche. Le restaurant est sous l'eau, mais les douze tickets de la table trois finissent enfin dans la poubelle.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
