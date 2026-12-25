@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-25_0542-001",
+  "statut": "valide",
+  "titre": "Le Buzzer de la Gloire",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde appuie frénétiquement sur son buzzer rouge dès que le jury lève la main gauche, sauf moi. Sur la scène de la grande finale de ce concours télévisé, un immense buzzer rouge clignote sous les projecteurs, pendant que le public retient son souffle. Sur le plateau, le juré Jean-Marc lève la main gauche. Aussitôt, les quatre cents spectateurs appuient frénétiquement sur leur buzzer, brisant net trente-huit accoudoirs en plastique. Pendant la répétition générale, la présidente du jury Sylvie lève à nouveau la main gauche. Les cent cinquante candidats lâchent leurs instruments et appuient sur leur buzzer, provoquant une gigantesque coupure de courant dans tout le quartier. Un énorme projecteur de scène de deux tonnes se détache alors du plafond et menace d'écraser le plateau en direct. Le public et les candidats refusent d'agir pour l'en empêcher et continuent d'appuyer frénétiquement sur leur buzzer. Moi, Mathéo, je reste le seul à ignorer les buzzers et je fonce pour sauver la situation. J'attrape la longue perche d'un micro pour stopper la chute du projecteur. L'appareil lourd s'écrase sur la table du jury en pulvérisant toutes les notes. La table du jury est en mille morceaux, mais l'immense buzzer rouge continue de clignoter sous les projecteurs.",
+  "mots": 208,
+  "duree_estimee_sec": 73,
+  "problemes": [],
+  "plan": {
+    "titre": "Le Buzzer de la Gloire",
+    "accroche": "Sur la scène de la grande finale de 'Talents en Herbe', un immense buzzer rouge clignote sous les projecteurs, pendant que le public retient son souffle.",
+    "regle": "Dans cette ville, tout le monde appuie frénétiquement sur son buzzer rouge dès que le jury lève la main gauche, sauf Mathéo.",
+    "evenements": [
+      "Sur le plateau de télévision, le membre du jury Jean-Marc lève la main gauche : les 400 spectateurs appuient frénétiquement sur leur buzzer, brisant 380 accoudoirs en plastique.",
+      "Pendant la répétition générale, la présidente du jury Sylvie lève la main gauche : les 150 candidats lâchent leurs instruments et appuient sur leur buzzer, provoquant une coupure de courant dans tout le quartier.",
+      "Un gigantesque projecteur de scène de deux tonnes se détache du plafond et menace d'écraser le plateau en direct, mais le public et les candidats refusent d'agir et continuent d'appuyer frénétiquement sur leur buzzer."
+    ],
+    "chute": "Mathéo, seul, ignore les buzzers, attrape la perche d'un micro pour stopper la chute du projecteur, qui s'écrase sur la table du jury en pulvérisant les notes.",
+    "phrase_finale": "La table du jury est en mille morceaux, mais le immense buzzer rouge clignote toujours sous les projecteurs."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde appuie frénétiquement sur son buzzer rouge dès que le jury lève la main gauche, sauf Mathéo. Sur la scène de la grande finale de « Talents en Herbe », un immense buzzer rouge clignote sous les projecteurs, pendant que le public retient son souffle. Sur le plateau de télévision, le membre du jury Jean-Marc lève la main gauche. Aussitôt, les quatre cents spectateurs appuient frénétiquement sur leur buzzer, brisant net trente-huit accoudoirs en plastique. Pendant la répétition générale, la présidente du jury Sylvie lève la main gauche. Les cent cinquante candidats lâchent leurs instruments et appuient sur leur buzzer, provoquant une gigantesque coupure de courant dans tout le quartier. Un gigantesque projecteur de scène de deux tonnes se détache du plafond et menace d'écraser le plateau en direct. Le public et les candidats refusent d'agir pour l'en empêcher et continuent d'appuyer frénétiquement sur leur buzzer. Mathéo, seul, ignore les buzzers et fonce. Il attrape la longue perche d'un micro pour stopper la chute du projecteur. L'appareil lourd s'écrase sur la table du jury en pulvérisant toutes les notes. La table du jury est en mille morceaux, mais l'immense buzzer rouge clignote toujours sous les projecteurs.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
