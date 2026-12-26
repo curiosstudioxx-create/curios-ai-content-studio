@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-26_1925-001",
+  "statut": "valide",
+  "titre": "La sonnerie de la finale",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde se bouche les oreilles, ferme les yeux et chante l'hymne à tue-tête dès que la sonnerie retentit, sauf moi. Studio douze, vingt heures cinquante-huit : ma machine à café de la régie crache un gobelet. Mamie Suzette accorde son ukulélé. Bilal le jongleur fait tournoyer ses sept massues au-dessus du jury. À la répétition générale, l'ingénieur son teste la sonnerie. Mamie Suzette lâche son ukulélé, se bouche les oreilles, ferme les yeux et entonne l'hymne en ratant les trente-deux mesures. Son ukulélé valse jusqu'au bord de la scène et tombe dans la fosse d'orchestre, et le buzzer rouge arrête mamie Suzette. En finale en direct, la sonnerie retentit quand Bilal jongle avec ses sept massues. Il se bouche les oreilles et chante l'hymne les yeux fermés. Ses sept massues rebondissent sur le piano à queue et brisent les quatre-vingt-dix ampoules du décor en étoile, qui s'éteint. Au vote final, la sonnerie se bloque en boucle. Madame Duchemin la jurée brandit son crayon rouge sans rien voir. Les lettres « TALENT » de trois mètres se décrochent et penchent au-dessus des premiers rangs, et personne ne peut rien attraper. Je grimpe sur la table du jury. J'enroule les lettres « TALENT » dans le rideau comme des crêpes géantes. Je les expédie à travers la baie vitrée, qui vole en éclats. La baie vitrée est en miettes sur le trottoir, mais ma machine à café de la régie, indemne, redonne enfin son gobelet à moi.",
+  "mots": 250,
+  "duree_estimee_sec": 88,
+  "problemes": [],
+  "plan": {
+    "titre": "La sonnerie de la finale",
+    "accroche": "Studio 12 de la salle des fêtes, 20h58 : la machine à café de la régie crache un dernier gobelet brûlant, mamie Suzette accorde son ukulélé, et Bilal le jongleur fait tournoyer ses sept massues au-dessus du jury.",
+    "regle": "Dans cette ville, tout le monde se bouche les oreilles, ferme les yeux et chante l'hymne de la ville à tue-tête dès que la sonnerie du vote retentit, sauf Mathéo.",
+    "evenements": [
+      "À la répétition générale, l'ingénieur son teste la sonnerie du vote : mamie Suzette lâche son ukulélé, se bouche les oreilles, ferme les yeux et entonne l'hymne à tue-tête en ratant les trente-deux mesures de son solo, pendant que son ukulélé valse jusqu'au bord de la scène et tombe dans la fosse d'orchestre.",
+      "En finale en direct, la sonnerie du vote retentit au moment où Bilal jongle avec ses sept massues : il se bouche les oreilles et chante l'hymne les yeux fermés, et les sept massues rebondissent sur le piano à queue avant de briser les quatre-vingt-dix ampoules du décor en étoile.",
+      "Au vote final, la sonnerie se bloque en boucle : tout le studio chante l'hymne les yeux fermés, Mme Duchemin la jurée brandit son crayon rouge vers le plafond sans rien voir, et personne — les mains occupées à se boucher les oreilles — ne peut rien attraper quand les lettres géantes « TALENT » de trois mètres se décrochent et penchent au-dessus des premiers rangs."
+    ],
+    "chute": "Mathéo, seul les yeux ouverts, grimpe sur la table du jury, enroule les lettres « TALENT » dans le rideau de scène comme des crêpes géantes et les expédie à travers la baie vitrée du studio, qui vole en éclats sur le trottoir.",
+    "phrase_finale": "La baie vitrée est en miettes sur le trottoir, mais la machine à café de la régie, indemne, redonne enfin son gobelet à Mathéo."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde se bouche les oreilles, ferme les yeux et chante l'hymne de la ville à tue-tête dès que la sonnerie du vote retentit, sauf Mathéo. Studio 12, 20h58 : la machine à café de la régie crache un gobelet. Mamie Suzette accorde son ukulélé. Bilal le jongleur fait tournoyer ses sept massues au-dessus du jury. À la répétition générale, l'ingénieur son teste la sonnerie. Mamie Suzette lâche son ukulélé, se bouche les oreilles, ferme les yeux et entonne l'hymne en ratant les trente-deux mesures. Son ukulélé valse jusqu'au bord de la scène et tombe dans la fosse d'orchestre, et le buzzer rouge arrête mamie Suzette. En finale en direct, la sonnerie retentit quand Bilal jongle avec ses sept massues. Il se bouche les oreilles et chante l'hymne les yeux fermés. Ses sept massues rebondissent sur le piano à queue et brisent les quatre-vingt-dix ampoules du décor en étoile, qui s'éteint. Au vote final, la sonnerie se bloque en boucle. Mme Duchemin la jurée brandit son crayon rouge sans rien voir. Les lettres « TALENT » de trois mètres se décrochent et penchent au-dessus des premiers rangs, et personne ne peut rien attraper. Mathéo grimpe sur la table du jury. Il enroule les lettres « TALENT » dans le rideau comme des crêpes géantes. Il les expédie à travers la baie vitrée, qui vole en éclats. La baie vitrée est en miettes sur le trottoir, mais la machine à café de la régie, indemne, redonne enfin son gobelet à Mathéo.",
+  "relecture": {
+    "fautes_corrigees": 8,
+    "remplaces": []
+  }
+}
