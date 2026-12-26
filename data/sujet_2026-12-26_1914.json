@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-26_1914-001",
+  "statut": "valide",
+  "titre": "L'embouteillage de la 2x2 voies",
+  "jeux": [
+    "un vrai embouteillage"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde coupe complètement le moteur. Chacun sort faire une sieste sur le toit de sa voiture dès que le GPS annonce un nouveau recalcul. Sauf moi. Sur la portion de l'A12, au kilomètre quarante-quatre, un panneau lumineux clignote en orange. Le conducteur de la berline retire sa cravate pendant que le GPS de la Clio bleue hurle son troisième recalcul. Le GPS recalcule l'itinéraire. Le conducteur coupe son moteur. Il monte sur le toit de sa berline et s'allonge pour une sieste de deux heures, pendant que la file s'allonge de trois kilomètres. Quatre cents klaxons hurlent, et la file avance d'un mètre par heure sans réveiller personne. Le GPS recalcule encore. Kévin le chauffeur du bus et ses quarante-deux passagers coupent le contact. Ils montent sur le toit du bus avec leurs oreillers et s'endorment profondément au milieu de la voie. Le bus penche de quatre degrés, et son rétroviseur frôle la bande d'arrêt d'urgence. Un camion-citerne incontrôlé de vingt tonnes dévale la pente en marche arrière vers le péage. Tous les conducteurs dorment sur leur toit, et personne ne peut bouger les véhicules. À cent mètres du péage, tout ralentit, même la catastrophe. Moi, seul éveillé, je cours sur la bande d'arrêt d'urgence. Je saute au volant du camion-citerne en marche arrière. Je m'arrête pile net à dix centimètres de la guérite, mais j'écrase complètement la Clio bleue du début. La Clio est entièrement aplatie, mais le conducteur de la berline réussit enfin sa sieste sous le panneau lumineux.",
+  "mots": 256,
+  "duree_estimee_sec": 90,
+  "problemes": [],
+  "plan": {
+    "titre": "L'embouteillage de la 2x2 voies",
+    "accroche": "Sur la portion de l'A12, km 44, un panneau lumineux clignote en orange, pendant que Jean-Claude retire sa cravate et que le GPS de la Clio bleue hurle son troisième recalcul.",
+    "regle": "Dans cette ville, tout le monde coupe complètement le moteur et sort faire une sieste sur le toit de sa voiture dès que le GPS annonce un nouveau recalcul d'itinéraire, sauf Mathéo.",
+    "evenements": [
+      "Le GPS recalcule l'itinéraire : Jean-Claude coupe son moteur, monte sur le toit de sa berline et s'allonge pour une sieste de deux heures pendant que la file s'allonge de trois kilomètres.",
+      "Le GPS recalcule encore : Kévin le chauffeur du bus et ses quarante-deux passagers coupent le contact, montent sur le toit du bus avec leurs oreillers et s'endorment profondément au milieu de la voie.",
+      "Un camion-citerne incontrôlé de vingt tonnes dévale la pente en marche arrière vers le péage, mais tous les conducteurs dorhent sur leur toit et personne ne peut bouger les véhicules."
+    ],
+    "chute": "Mathéo saute au volant du camion-citerne en marche arrière, pile net à dix centimètres de la guérite, mais écrase complètement la Clio bleue du début.",
+    "phrase_finale": "La Clio est entièrement aplatie, mais Jean-Claude réussit enfin sa sieste sous le panneau lumineux."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde coupe complètement le moteur et sort faire une sieste sur le toit de sa voiture dès que le GPS annonce un nouveau recalcul d'itinéraire, sauf Mathéo. Sur la portion de l'A12, km 44, un panneau lumineux clignote en orange, pendant que Jean-Claude retire sa cravate et que le GPS de la Clio bleue hurle son troisième recalcul. Le GPS recalcule l'itinéraire. Jean-Claude coupe son moteur. Il monte sur le toit de sa berline et s'allonge pour une sieste de deux heures, pendant que la file s'allonge de trois kilomètres. Quatre cents klaxons hurlent, et la file avance d'un mètre par heure sans réveiller personne. Le GPS recalcule encore. Kévin le chauffeur du bus et ses quarante-deux passagers coupent le contact. Ils montent sur le toit du bus avec leurs oreillers et s'endorment profondément au milieu de la voie. Le bus penche de quatre degrés, et son rétroviseur frôle la bande d'arrêt d'urgence. Un camion-citerne incontrôlé de vingt tonnes dévale la pente en marche arrière vers le péage. Tous les conducteurs dorment sur leur toit, et personne ne peut bouger les véhicules. À cent mètres du péage, tout ralentit, même la catastrophe. Mathéo, seul éveillé, court sur la bande d'arrêt d'urgence. Mathéo saute au volant du camion-citerne en marche arrière. Il s'arrête pile net à dix centimètres de la guérite, mais écrase complètement la Clio bleue du début. La Clio est entièrement aplatie, mais Jean-Claude réussit enfin sa sieste sous le panneau lumineux.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
