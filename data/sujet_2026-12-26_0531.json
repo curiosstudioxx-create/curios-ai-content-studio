@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-26_0531-001",
+  "statut": "rejete",
+  "titre": "Le Buzzer de la Gloire",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde appuie frénétiquement sur le grand buzzer rouge dès que le présentateur tousse dans son micro, sauf moi. Sur la scène de la grande finale de ce concours, un immense buzzer rouge clignote sous les projecteurs. Le jury compte les quatre-vingt-dix-neuf notes du jour. La finale est en direct, le public vote, et la répétition générale vient de rater. Le jury note sur dix, et le buzzer rouge doit arrêter le candidat. Le présentateur tousse. Le juré strict se jette sur le buzzer et écrase la main d'une mamie qui tenait son tricot de douze mètres. La mamie lâche tout en hurlant, et le juré la note zéro sur dix. Le présentateur tousse une deuxième fois, et les dix-huit candidats se ruent sur le plateau pour frapper le buzzer en hurlant. Pendant ce temps, le maire s'assomme lui-même en essayant d'appuyer avec son front. Le maire s'effondre, et le buzzer sonne six secondes tout seul. Une immense tour d'enceintes de dix tonnes, suspendue au plafond, vacille et menace de s'écraser sur la scène. Mais tout le monde est occupé à taper sur le buzzer, et personne ne peut bouger. Seul le tricot continue de filer vers la sortie. J'ignore le buzzer, grimpe à l'échelle et sectionne les câbles de la tour. La tour s'effondre doucement sur le jury, en détruisant seulement les quatre-vingt-cinq trophées en plastique. Le studio est en morceaux. Le buzzer rouge brille encore fièrement au milieu des débris. Cet appareil prouve que dans cette ville, tout le monde appuie frénétiquement sur le grand buzzer rouge dès que le présentateur tousse dans son micro, sauf moi.",
+  "mots": 273,
+  "duree_estimee_sec": 96,
+  "problemes": [
+    "recopie de « _2026-12-25_0542 » (8 passages identiques, ex. « buzzer rouge clignote sous les projecteurs »)"
+  ],
+  "plan": {
+    "titre": "Le Buzzer de la Gloire",
+    "accroche": "Sur la scène de la grande finale de 'Talents en Herbe', un immense buzzer rouge clignote sous les projecteurs, pendant que le jury compte les quatre-vingt-dix-neuf notes du jour.",
+    "regle": "Dans cette ville, tout le monde appuie frénétiquement sur le grand buzzer rouge dès que le présentateur tousse dans son micro, sauf Mathéo.",
+    "evenements": [
+      "Le présentateur tousse : le juré strict Kévin se jette sur le buzzer et écrase la main de mamie Josette qui tenait son tricot de douze mètres.",
+      "Le présentateur tousse une deuxième fois : les dix-huit candidats se ruent sur le plateau pour frapper le buzzer en hurlant, pendant que le maire s'assomme lui-même en essayant d'appuyer avec son front.",
+      "Une immense tour d'enceintes de dix tonnes vacille au plafond et menace de s'écraser sur la scène, mais tout le monde est occupé à taper sur le buzzer et personne ne peut bouger."
+    ],
+    "chute": "Mathéo ignore le buzzer, grimpe à l'échelle et sectionne les câbles de la tour qui s'effondre doucement sur le jury, en détruisant seulement les 85 trophées en plastique.",
+    "phrase_finale": "Le studio est en morceaux, mais le buzzer rouge brille encore fièrement au milieu des enceintes."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde appuie frénétiquement sur le grand buzzer rouge dès que le présentateur tousse dans son micro, sauf Mathéo. Sur la scène de la grande finale de « Talents en Herbe », un immense buzzer rouge clignote sous les projecteurs. Le jury compte les quatre-vingt-dix-neuf notes du jour. La finale est en direct, le public vote, et la répétition générale vient de rater. Le jury note sur dix, et le buzzer rouge doit arrêter le candidat. Le présentateur tousse. Le juré strict Kévin se jette sur le buzzer et écrase la main de mamie Josette qui tenait son tricot de douze mètres. Mamie Josette lâche tout en hurlant, et Kévin la note zéro sur dix. Le présentateur tousse une deuxième fois, et les dix-huit candidats se ruent sur le plateau pour frapper le buzzer en hurlant. Pendant ce temps, le maire s'assomme lui-même en essayant d'appuyer avec son front. Le maire s'effondre, et le buzzer sonne six secondes tout seul. Une immense tour d'enceintes de dix tonnes vacille au plafond et menace de s'écraser sur la scène. Mais tout le monde est occupé à taper sur le buzzer, et personne ne peut bouger. Seul le tricot continue de filer vers la sortie. Mathéo ignore le buzzer, grimpe à l'échelle et sectionne les câbles de la tour. La tour s'effondre doucement sur le jury, en détruisant seulement les 85 trophées en plastique. Le studio est en morceaux, mais le buzzer rouge brille encore fièrement au milieu des enceintes.",
+  "relecture": {
+    "fautes_corrigees": 2,
+    "remplaces": [
+      "mamie Josette -> une mamie"
+    ]
+  }
+}
