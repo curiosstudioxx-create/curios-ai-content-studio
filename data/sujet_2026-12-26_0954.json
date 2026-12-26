@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-26_0954-001",
+  "statut": "valide",
+  "titre": "La cloche de La Bonne Fourchette",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde lâche son affaire et fonce vers La Bonne Franquette dès que la cloche de service tinte, sauf moi. Rue des Saveurs, midi moins deux : la plonge déborde de mousse. Le chef hurle « chaud devant ! » et le soufflé de la table sept doit sortir dans quatre minutes. Tout le quartier tend l'oreille. La cloche tinte : au marché, une mamie lâche son panier de 214 prunes et fonce. Les prunes dégringolent la rue pavée jusqu'au caniveau. Personne ne les ramasse. La cloche tinte : le buteur abandonne son penalty en plein élan et fonce. Le ballon roule dans le but vide, et c'est 1-0 pour l'adversaire à la 89e minute. La cloche tinte encore : tout le monde fonce et laisse la rue des Saveurs déserte. Un camion-citerne de 300 litres de sauce tomate y dévale, freins en rade. Le maire plaque son discours de 96 pages pour foncer, et personne ne peut arrêter le camion. Seul à ne pas avoir bougé, je renverse la bassine de la plonge au milieu de la rue. Le camion dérape sur la mousse, pivote et s'encastre dans la fontaine de la place, aspergeant la foule de 300 litres de sauce tomate. Bilan : la fontaine gicle rosé, les prunes de la mamie flottent dans la sauce. Mais tout le monde est sain et sauf — et personne ne manque le tintement. Rue des Saveurs, la sauce tomate dégouline des stores. Mais le soufflé de la table sept sort à l'heure, porté par moi.",
+  "mots": 259,
+  "duree_estimee_sec": 91,
+  "problemes": [],
+  "plan": {
+    "titre": "La cloche de La Bonne Fourchette",
+    "accroche": "Rue des Saveurs, midi moins deux : la plonge de La Bonne Fourchette déborde déjà de mousse, le chef hurle « chaud devant ! » et le soufflé de la table sept doit sortir dans quatre minutes. Tout le quartier a déjà l'oreille tendue vers la cloche de service.",
+    "regle": "Dans cette ville, tout le monde lâche son affaire et fonce vers La Bonne Fourchette dès que la cloche de service tinte, sauf Mathéo.",
+    "evenements": [
+      "La cloche tinte : en plein marché, mamie Giselle lâche son panier de 214 prunes et fonce, pendant que les prunes dégringolent la rue pavée jusqu'au caniveau.",
+      "La cloche tinte : Paulo le buteur abandonne son penalty en plein élan et fonce ; le ballon roule tout seul dans le but vide, et c'est 1-0 pour l'adversaire à la 89e minute.",
+      "La cloche tinte encore : tout le monde fonce vers La Bonne Fourchette et laisse la rue des Saveurs déserte, juste au moment où un camion-citerne de 300 litres de sauce tomate y dévale avec les freins en vrac ; même le maire a plaqué son discours de 96 pages pour foncer, et personne ne peut arrêter le camion."
+    ],
+    "chute": "Mathéo, seul à ne pas avoir bougé, renverse la bassine de la plonge au milieu de la rue : le camion dérape sur la mousse, pivote et s'encastre dans la fontaine de la place, aspergeant la foule de 300 litres de sauce tomate. Bilan : la fontaine gicle rosé, les prunes de mamie Giselle flottent dans la sauce, mais tout le monde est sain et sauf — et personne n'a manqué le tintement.",
+    "phrase_finale": "Rue des Saveurs, la sauce tomate dégouline encore des stores, mais le soufflé de la table sept sort à l'heure, porté à bout de bras par Mathéo."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde lâche son affaire et fonce vers La Bonne Fourchette dès que la cloche de service tinte, sauf Mathéo. Rue des Saveurs, midi moins deux : la plonge déborde de mousse. Le chef hurle « chaud devant ! » et le soufflé de la table sept doit sortir dans quatre minutes. Tout le quartier tend l'oreille. La cloche tinte : au marché, mamie Giselle lâche son panier de 214 prunes et fonce. Les prunes dégringolent la rue pavée jusqu'au caniveau. Personne ne les ramasse. La cloche tinte : Paulo le buteur abandonne son penalty en élan et fonce. Le ballon roule dans le but vide, et c'est 1-0 pour l'adversaire à la 89e minute. La cloche tinte encore : tout le monde fonce et laisse la rue des Saveurs déserte. Un camion-citerne de 300 litres de sauce tomate y dévale, freins en vrac. Le maire plaque son discours de 96 pages pour foncer, et personne ne peut arrêter le camion. Mathéo, seul à ne pas avoir bougé, renverse la bassine de la plonge au milieu de la rue. Le camion dérape sur la mousse, pivote et s'encastre dans la fontaine de la place, aspergeant la foule de 300 litres de sauce tomate. Bilan : la fontaine gicle rosé, les prunes de mamie Giselle flottent dans la sauce. Mais tout le monde est sain et sauf — et personne ne manque le tintement. Rue des Saveurs, la sauce tomate dégouline des stores. Mais le soufflé de la table sept sort à l'heure, porté par Mathéo.",
+  "relecture": {
+    "fautes_corrigees": 9,
+    "remplaces": [
+      "mamie Giselle -> une mamie (personnage generique invente)",
+      "Paulo le buteur -> le buteur (personnage generique invente)",
+      "La Bonne Fourchette -> La Bonne Franquette (enseigne generique inventee)",
+      "Mathéo -> premiere personne « je » / « moi » (narrateur, sans prenom)"
+    ]
+  }
+}
