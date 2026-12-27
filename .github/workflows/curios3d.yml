@@ -1,0 +1,57 @@
+name: CURIOS 3D
+on:
+  push:
+    branches: [curios-3d]
+  workflow_dispatch:
+    inputs:
+      mode: {description: "manuel = ton texte, auto = histoire de l'IA", type: choice, options: [manuel, auto], default: manuel}
+      titre: {description: "Titre"}
+      histoire: {description: "Ton histoire complète (sur une ligne, jamais réécrite)"}
+      lieu: {description: "Lieu de départ", type: choice, options: [place_mairie, miam_burger, rue_commercante]}
+      personnages: {description: "Personnages de départ, séparés par des virgules", default: "matheo"}
+      qualite: {description: "apercu = 1 image par plan, final = vidéo, eevee = vidéo plus belle mais lente", type: choice, options: [apercu, final, eevee], default: apercu}
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core
+      - run: pip install edge-tts
+      - run: python3 -m unittest discover -s tests -v
+      - name: Préparer l'histoire
+        if: inputs.mode != 'auto'
+        env:
+          TITRE: ${{ inputs.titre }}
+          HISTOIRE: ${{ inputs.histoire || 'Mathéo arrive devant la mairie. Il aperçoit une foule. Le maire annonce une nouvelle. Tout le monde court vers le restaurant. Mathéo prend un carton.' }}
+          LIEU: ${{ inputs.lieu }}
+          PERSOS: ${{ inputs.personnages || 'matheo' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          e = os.environ
+          json.dump({"titre": e["TITRE"], "histoire": e["HISTOIRE"], "lieu": e["LIEU"],
+                     "personnages": [x.strip() for x in e["PERSOS"].split(",") if x.strip()]},
+                    open("data/histoire3d.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+      - name: Écrire l'histoire (auto)
+        if: inputs.mode == 'auto'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          LLM_GEMINI_FORT: gemini-3.8-flash,gemini-3.5-flash-lite
+        run: python3 agents/sujet3d.py
+      - name: Produire
+        env:
+          QUALITE: ${{ inputs.qualite || 'apercu' }}
+        run: xvfb-run -a python3 agents/produire.py data/histoire3d.json --qualite "$QUALITE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: curios3d
+          path: |
+            output/curios3d/**
+            data/histoire3d.json
+          if-no-files-found: warn
