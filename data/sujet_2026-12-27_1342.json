@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-27_1342-001",
+  "statut": "valide",
+  "titre": "Le coup de feu de la dernière chance",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde se met à lécher les vitres de la cuisine dès que le chef crie « chaud devant », sauf moi. En plein service dans mon restaurant, les douze tickets de la table trois s'accumulent sur le rail. Le serveur pose alors un canapé trois places chiné sur un célèbre site d'annonces au milieu de la salle bondée. Le chef hurle « chaud devant ». Mamie Josette lâche sa casserole de sauce et se jette sur la vitre, laissant la bisque bouillir sur ses chaussures. Le chef hurle à nouveau « chaud devant ». Kévin abandonne son plateau de quarante-deux assiettes en équilibre. Les assiettes s'écrasent en mille morceaux pendant qu'il lèche frénétiquement la vitre. Un camion semi-remorque chargé de trois tonnes de moutarde fonce droit sur la vitrine du restaurant. Tout le personnel est collé aux carreaux à lécher la vitre et personne ne peut l'arrêter. Je décide d'agir. J'attrape le fameux canapé trois places. Je le bloque en travers de l'entrée pour stopper net le camion. Le véhicule répand toute la moutarde sur les fauteuils en velours rose. Le restaurant est inondé de moutarde, mais le canapé trois places est désormais parfaitement glissé sous le comptoir.",
+  "mots": 203,
+  "duree_estimee_sec": 72,
+  "problemes": [],
+  "plan": {
+    "titre": "Le coup de feu de la dernière chance",
+    "accroche": "En plein service dans le restaurant Le Bouillon d'Or, les douze tickets de la table trois s'accumulent sur le rail, pendant que le serveur pose un canapé 3 places chiné sur le bon coin au milieu de la salle bondée.",
+    "regle": "Dans cette ville, tout le monde se met à lécher les vitres de la cuisine dès que le chef crie « chaud devant », sauf Mathéo.",
+    "evenements": [
+      "Le chef hurle « chaud devant » : mamie Josette lâche sa casserole de sauce et se jette sur la vitre, laissant la bisque bouillir sur ses chaussures.",
+      "Le chef hurle « chaud devant » : Kévin le footballeur abandonne son plateau de quarante-deux assiettes en équilibre qui s'écrasent en mille morceaux pendant qu'il lèche frénétiquement la vitre.",
+      "Un camion semi-remorque chargé de trois tonnes de moutarde fonce droit sur la vitrine du restaurant, mais tout le personnel est collé aux carreaux à lécher la vitre et personne ne peut l'arrêter."
+    ],
+    "chute": "Mathéo attrape le canapé 3 places, le bloque en travers de l'entrée pour stopper net le camion, qui répand toute la moutarde sur les fauteuils en velours rose.",
+    "phrase_finale": "Le restaurant est inondé de moutarde, mais le canapé 3 places est désormais parfaitement glissé sous le comptoir."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde se met à lécher les vitres de la cuisine dès que le chef crie « chaud devant », sauf Mathéo. En plein service dans le restaurant Le Bouillon d'Or, les douze tickets de la table trois s'accumulent sur le rail. Le serveur pose alors un canapé trois places chiné sur le bon coin au milieu de la salle bondée. Le chef hurle « chaud devant ». Mamie Josette lâche sa casserole de sauce et se jette sur la vitre, laissant la bisque bouillir sur ses chaussures. Le chef hurle à nouveau « chaud devant ». Kévin le footballeur abandonne son plateau de quarante-deux assiettes en équilibre. Les assiettes s'écrasent en mille morceaux pendant qu'il lèche frénétiquement la vitre. Un camion semi-remorque chargé de trois tonnes de moutarde fonce droit sur la vitrine du restaurant. Tout le personnel est collé aux carreaux à lécher la vitre et personne ne peut l'arrêter. Mathéo attrape le canapé trois places. Il le bloque en travers de l'entrée pour stopper net le camion. Le véhicule répand toute la moutarde sur les fauteuils en velours rose. Le restaurant est inondé de moutarde, mais le canapé trois places est désormais parfaitement glissé sous le comptoir.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": [
+      "le bon coin"
+    ]
+  }
+}
