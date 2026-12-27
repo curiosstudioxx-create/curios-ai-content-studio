@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-27_0536-001",
+  "statut": "rejete",
+  "titre": "Le grand plongeon du Bistrot du Rail",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde plonge tête la première dans la plonge dès que le minuteur du dessert sonne, sauf moi. Au Bistrot du Rail, à dix-neuf heures, le rail déborde de cinquante-deux tickets. Le chef crie « chaud devant », et une mamie au dentier en or guette son dessert depuis quarante minutes. À dix-neuf heures quatre, le minuteur sonne : la mamie lâche sa fourchette et plonge tête la première dans la plonge en inox. Son dentier en or reste accroché au bord, tandis que sa crème brûlée numéro cinquante-deux attend sur le rail. À dix-neuf heures trente et une, le minuteur sonne : le plongeur plonge, gants jaunes jusqu'aux coudes. La plonge déborde de mousse, et le plat d'un client atterrit sur le rail sans que personne ne le reprenne. À vingt heures pile, la plonge déborde pour de bon : une vague géante de mousse franchit la porte, dévale la grand-rue et emporte les terrasses. Le minuteur sonne toutes les trente secondes, et même le chef replonge au lieu de colmater la fuite. Seul à garder la tête hors de l'eau, j'arrache la sonnerie du minuteur du dessert d'un coup sec. Tout le monde sort de la plonge en hurlant, et je renverse la plonge en inox comme un seau géant sur la vague, qui rebrousse chemin dans la grand-rue. Petit dégât : la plonge écrase le kiosque à journaux, qui rend l'âme. Bilan : la ville ruisselle de mousse, mais la mamie retrouve son dentier en or et les cinquante-deux desserts sortent à l'heure pile. Depuis, au Bistrot du Rail, le minuteur vibre en silence, et la plonge en inox trône en face, recyclée en fontaine à mousse.",
+  "mots": 284,
+  "duree_estimee_sec": 100,
+  "problemes": [
+    "longueur : 284 mots, il en faut entre 200 et 280"
+  ],
+  "plan": {
+    "titre": "Le grand plongeon du Bistrot du Rail",
+    "accroche": "Au Bistrot du Rail, 19h pile : le rail déborde de cinquante-deux tickets, le chef crie « chaud devant », et mamie Berthe, dentier en or, guette son dessert depuis quarante minutes.",
+    "regle": "Dans cette ville, tout le monde plonge tête la première dans la plonge dès que le minuteur du dessert sonne, sauf Mathéo.",
+    "evenements": [
+      "À 19h04, le minuteur sonne : mamie Berthe lâche sa fourchette et plonge tête la première dans la plonge en inox, son dentier en or reste accroché au bord, et sa crème brûlée numéro 52 attend, oubliée, sur le rail.",
+      "À 19h31, le minuteur sonne pour le banquet : Samy le plongeur plonge à son tour, gants jaunes jusqu'aux coudes, la plonge déborde de mousse, et le plat trop salé de monsieur Ledoux atterrit sur le rail sans que personne ne le reprenne.",
+      "À 20h pile, la plonge déborde pour de bon : une vague géante de mousse franchit la porte du Bistrot, dévale la grand-rue et emporte les terrasses ; le minuteur sonne toutes les trente secondes pour les cinquante-deux desserts, et même le chef Honoré, toque la première, replonge au lieu de colmater la brèche."
+    ],
+    "chute": "Mathéo, seul à garder la tête hors de l'eau, arrache le minuteur du dessert d'un coup sec, tout le monde sort de la plonge en hurlant, et il renverse la plonge en inox comme un seau géant sur la vague, qui rebrousse chemin dans la grand-rue ; petit dégât : la plonge écrase le kiosque à journaux, qui rend l'âme. Bilan : la ville ruisselle de mousse, mais mamie Berthe retrouve son dentier en or et les cinquante-deux desserts sortent à l'heure, pile.",
+    "phrase_finale": "Depuis, au Bistrot du Rail, le minuteur vibre en silence — et la plonge en inox trône sur le trottoir d'en face, recyclée en fontaine à mousse."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde plonge tête la première dans la plonge dès que le minuteur du dessert sonne, sauf Mathéo. Au Bistrot du Rail, dix-neuf heures pile : le rail déborde de cinquante-deux tickets, le chef crie « chaud devant », et mamie Berthe, dentier en or, guette son dessert depuis quarante minutes. À dix-neuf heures quatre, le minuteur sonne : mamie Berthe lâche sa fourchette et plonge tête la première dans la plonge en inox. Son dentier en or reste accroché au bord, et sa crème brûlée numéro cinquante-deux attend, oubliée, sur le rail. À dix-neuf heures trente et une, le minuteur sonne pour le banquet : Samy le plongeur plonge à son tour, gants jaunes jusqu'aux coudes. La plonge déborde de mousse, et le plat trop salé de monsieur Ledoux atterrit sur le rail sans que personne ne le reprenne. À vingt heures pile, la plonge déborde pour de bon : une vague géante de mousse franchit la porte du Bistrot, dévale la grand-rue et emporte les terrasses. Le minuteur sonne toutes les trente secondes pour les cinquante-deux desserts, et même le chef Honoré, toque la première, replonge au lieu de colmater la brèche. Mathéo, seul à garder la tête hors de l'eau, arrache le minuteur du dessert d'un coup sec. Tout le monde sort de la plonge en hurlant, et il renverse la plonge en inox comme un seau géant sur la vague, qui rebrousse chemin dans la grand-rue. Petit dégât : la plonge écrase le kiosque à journaux, qui rend l'âme. Bilan : la ville ruisselle de mousse, mais mamie Berthe retrouve son dentier en or et les cinquante-deux desserts sortent à l'heure, pile. Depuis, au Bistrot du Rail, le minuteur vibre en silence — et la plonge en inox trône sur le trottoir d'en face, recyclée en fontaine à mousse.",
+  "relecture": {
+    "fautes_corrigees": 0,
+    "remplaces": []
+  }
+}
