@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-27_1345-001",
+  "statut": "valide",
+  "titre": "Le sifflet de la discorde",
+  "jeux": [
+    "un vrai match de foot de quartier"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde enlève son short et fait des galipettes dès que l'arbitre siffle un coup franc, sauf moi. Sur la pelouse du stade municipal, à trois minutes du coup d'envoi, le ballon officiel est posé sur le rond central. Stéphane le gardien ajuste ses gants neufs et les oranges de la mi-temps attendent en quartiers sur le banc. L'arbitre brandit un carton jaune puis siffle un coup franc imaginaire. Cela pousse Stéphane à poser ses gants, à enlever son short sur-le-champ et à enchaîner six galipettes dans sa propre surface de réparation. Le ballon officiel ne bouge pas d'un millimètre. Le buteur vedette s'élance pour son penalty quand l'arbitre siffle une deuxième fois. Cette action oblige Kévin le buteur à lâcher son ballon et à retirer son short devant 400 spectateurs ébahis. Il exécute douze galipettes consécutives jusqu'à la cabine de bronzage pendant que son ballon passe par-dessus le mur. L'arbitre siffle une troisième fois au milieu de la rue principale. Cette fois, les 152 joueurs de la ligue régionale enlèvent leur short et font des galipettes. Le mouvement bloque un camion de pompiers en feu qui fonce droit vers la tribune. Le camion freine à un mètre de la première galipette. Cela me permet, resté seul en pantalon, d'attraper la lance à incendie pour noyer le véhicule ainsi que l'arbitre, provoquant l'inondation totale du terrain. Les oranges se mettent à flotter et le carton jaune se met à voltiger. Le ballon de Kévin revient par-dessus le mur, si bien que le stade est totalement inondé mais que le ballon officiel est enfin sauvé au milieu des flaques.",
+  "mots": 272,
+  "duree_estimee_sec": 96,
+  "problemes": [],
+  "plan": {
+    "titre": "Le sifflet de la discorde",
+    "accroche": "Sur la pelouse du stade municipal, à trois minutes du coup d'envoi : le ballon officiel est posé sur le rond central, pendant que le gardien Stéphane ajuste ses gants neufs.",
+    "regle": "Dans cette ville, tout le monde enlève son short et fait des galipettes dès que l'arbitre siffle un coup franc, sauf Mathéo.",
+    "evenements": [
+      "L'arbitre siffle un coup franc imaginaire : Stéphane le gardien pose ses gants, enlève son short sur-le-champ et enchaîne six galipettes dans sa propre surface de réparation.",
+      "L'arbitre siffle une deuxième fois : Kévin le buteur vedette lâche son ballon, retire son short devant 400 spectateurs ébahis et exécute douze galipettes consécutives jusqu'à la cabine de bronzage.",
+      "L'arbitre siffle une troisième fois au milieu de la rue principale : les 152 joueurs de la ligue régionale enlèvent leur short et font des galipettes en bloquant un camion de pompiers en feu qui fonce droit vers la tribune."
+    ],
+    "chute": "Mathéo, seul en pantalon, attrape la lance à incendie et noie le camion de pompiers ainsi que l'arbitre, provoquant l'inondation totale du terrain.",
+    "phrase_finale": "Le stade est totalement inondé, mais le ballon officiel est enfin sauvé au milieu des flaques."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enlève son short et fait des galipettes dès que l'arbitre siffle un coup franc, sauf Mathéo. Sur la pelouse du stade municipal, à trois minutes du coup d'envoi : le ballon officiel est posé sur le rond central. Le gardien Stéphane ajuste ses gants neufs. Les oranges de la mi-temps attendent en quartiers sur le banc. L'arbitre brandit un carton jaune, puis siffle un coup franc imaginaire. Stéphane le gardien pose ses gants, enlève son short sur-le-champ et enchaîne six galipettes dans sa propre surface de réparation. Le ballon officiel, lui, ne bouge pas d'un millimètre. Le buteur vedette s'élance pour son penalty quand l'arbitre siffle une deuxième fois. Kévin le buteur vedette lâche son ballon, retire son short devant 400 spectateurs ébahis et exécute douze galipettes consécutives jusqu'à la cabine de bronzage. Son ballon passe par-dessus le mur. L'arbitre siffle une troisième fois au milieu de la rue principale : les 152 joueurs de la ligue régionale enlèvent leur short et font des galipettes. Leurs galipettes bloquent un camion de pompiers en feu qui fonce droit vers la tribune. Le camion freine à un mètre de la première galipette. Mathéo, seul en pantalon, attrape la lance à incendie et noie le camion de pompiers ainsi que l'arbitre, provoquant l'inondation totale du terrain. Les oranges flottent, le carton jaune virevolte, et le ballon de Kévin revient par-dessus le mur. Le stade est totalement inondé, mais le ballon officiel est enfin sauvé au milieu des flaques.",
+  "relecture": {
+    "fautes_corrigees": 12,
+    "remplaces": []
+  }
+}
