@@ -17,16 +17,23 @@ def controle(rep):
         return "JSON invalide"
     if INTERDITS.search(plat(rep)):
         return "thème jeu vidéo"
+    if not h.startswith("Dans cette ville"):
+        return "doit commencer par la règle"
     if not 80 <= len(h.split()) <= 200:
         return "longueur"
     return None
 
 
 ville, persos = lire("city.json"), lire("characters.json")
-prompt = f"""Écris une histoire originale du quotidien, drôle, en français, sur le thème : {random.choice(THEMES)}.
-100 à 160 mots, 8 à 14 phrases courtes, avec une vraie chute. Jamais de jeux vidéo.
-Seuls personnages : {", ".join(n for n in persos if not n.startswith("habitant"))}. Seuls lieux : {", ".join(a for l in ville["lieux"].values() for a in l["alias"][:2])}.
-Chaque phrase décrit une action visible et nomme qui agit.
+prompt = f"""Tu écris une vidéo TikTok « Dans cette ville », drôle et absurde, en français. Thème : {random.choice(THEMES)}.
+Structure :
+1. La toute première phrase est la règle : « Dans cette ville, tout le monde ... sauf Mathéo. »
+2. Trois situations de plus en plus grosses, chacune avec un chiffre précis.
+3. Le fait que Mathéo ne suive pas la règle résout la dernière.
+4. Une chute courte qui renvoie à la première phrase.
+110 à 160 mots, 9 à 14 phrases courtes. Jamais de jeux vidéo.
+Seuls personnages : {", ".join(n for n in persos if not n.startswith("habitant"))}. Seuls lieux : {", ".join(l["alias"][0] for l in ville["lieux"].values())}.
+Chaque phrase nomme qui agit et montre un geste : court, marche, saute, danse, lève les bras, montre, prend, pose, s'assoit.
 Réponds en JSON : {{"titre": "...", "histoire": "..."}}"""
 d = json.loads(LLM.ask(prompt, "fort", 1.0, check=controle, json_mode=True))
 (RACINE / "data" / "histoire3d.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
