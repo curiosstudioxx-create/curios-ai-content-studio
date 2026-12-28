@@ -1,6 +1,8 @@
-"""Pipeline unique (manuel et auto) : histoire -> plans -> voix -> rendu Blender -> MP4."""
+"""Pipeline unique (manuel et auto) : histoire -> plans -> voix -> ville three.js -> MP4."""
 import argparse, json, math, pathlib, subprocess, sys, wave
 from director3d import RACINE, diriger
+sys.path.insert(0, str(RACINE / "engine"))
+from capture import filmer
 
 FPS, HZ = 30, 22050
 SORTIE = RACINE / "output" / "curios3d"
@@ -63,8 +65,7 @@ def main():
         voix(board["plans"])
     fichier = SORTIE / "storyboard.json"
     fichier.write_text(json.dumps(board, ensure_ascii=False, indent=1), encoding="utf-8")
-    subprocess.run(["blender", "-b", "--python-exit-code", "1", "-P", str(RACINE / "engine" / "render.py"),
-                    "--", str(fichier), a.qualite], check=True)
+    filmer(board["plans"], a.qualite)
     if a.qualite != "apercu":
         sous_titres(board["plans"])
         monter()
