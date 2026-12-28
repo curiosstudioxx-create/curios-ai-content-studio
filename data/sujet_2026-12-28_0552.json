@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-28_0552-001",
+  "statut": "valide",
+  "titre": "La sonnerie du lycée",
+  "jeux": [
+    "une vraie semaine de rentrée scolaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde se met à danser la gigue bretonne dès que retentit la sonnerie de l'interclasse, sauf moi. Dans le couloir du bâtiment B, à 8h00 pile, le CPE pose son tampon encreur sur sa chemise. Le prof d'histoire ajuste ses lunettes rondes devant l'emploi du temps affiché et annonce : « Interrogation surprise vendredi ! » Et le vieux canapé du foyer est cerné par douze sacs à dos. La sonnerie retentit : le CPE lâche son tampon, qui explose sur sa chemise blanche, et danse la gigue, dossiers au vent. Un hibou violet s'imprime sur sa poitrine ; ses quarante-deux dossiers et la liste de fournitures tourbillonnent comme des feuilles mortes. La sonnerie retentit de nouveau. Le prof d'histoire lâche ses craies, attrape sa table et fait un tour de gigue bretonne au milieu de 34 élèves ébahis. Sa table décrit trois cercles et une craie atterrit dans la corbeille à trente mètres. Soudain, une armoire de 200 kilos bascule de la réserve du CDI et menace d'écraser la cour. La sonnerie retentit : tous les élèves et profs se mettent à danser la gigue sans pouvoir intervenir. L'armoire penche à quarante degrés au-dessus du bitume et personne ne peut l'arrêter. Je m'élance, attrape un balai et coince l'armoire à temps, pulvérisant la porte d'entrée des vestiaires, mais sauvant la cour. Les douze propriétaires filent vers la cantine, sacs à dos au poing. La porte des vestiaires est en mille morceaux, mais le vieux canapé du foyer est enfin tranquille : moi, je n'ai toujours pas dansé la gigue.",
+  "mots": 265,
+  "duree_estimee_sec": 94,
+  "problemes": [],
+  "plan": {
+    "titre": "La sonnerie du lycée",
+    "accroche": "Dans le couloir du bâtiment B, à 8h00 pile : le CPE pose son tampon encreur sur sa chemise, le prof d'histoire ajuste ses lunettes rondes, et le vieux canapé du foyer est cerné par douze sacs à dos.",
+    "regle": "Dans cette ville, tout le monde se met à danser la gigue bretonne dès que retentit la sonnerie de l'interclasse, sauf Mathéo.",
+    "evenements": [
+      "La sonnerie retentit : le CPE lâche son tampon qui explose sur sa chemise blanche en dansant la gigue avec ses dossiers.",
+      "La sonnerie retentit de nouveau : le prof d'histoire lâche ses craies, attrape sa table et fait un tour de gigue bretonne au milieu de 34 élèves ébahis.",
+      "Une armoire de 200 kilos bascule de la réserve du CDI et menace d'écraser la cour, mais tous les élèves et profs se mettent à danser la gigue sans pouvoir intervenir."
+    ],
+    "chute": "Mathéo s'élance, attrape un balai et coince l'armoire à temps, pulvérisant la porte d'entrée des vestiaires, mais sauvant la cour.",
+    "phrase_finale": "La porte des vestiaires est en mille morceaux, mais le vieux canapé du foyer est enfin tranquille."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde se met à danser la gigue bretonne dès que retentit la sonnerie de l'interclasse, sauf Mathéo. Dans le couloir du bâtiment B, à 8h00 pile : le CPE pose son tampon encreur sur sa chemise. Le prof d'histoire ajuste ses lunettes rondes devant l'emploi du temps affiché et annonce : « Interrogation surprise vendredi ! » Et le vieux canapé du foyer est cerné par douze sacs à dos. La sonnerie retentit : le CPE lâche son tampon qui explose sur sa chemise blanche et danse la gigue, dossiers au vent. Un hibou violet s'imprime sur sa poitrine, ses quarante-deux dossiers et la liste de fournitures tourbillonnent comme des feuilles mortes. La sonnerie retentit de nouveau. Le prof d'histoire lâche ses craies, attrape sa table et fait un tour de gigue bretonne au milieu de 34 élèves ébahis. Sa table décrit trois cercles et une craie atterrit dans la corbeille à trente mètres. Soudain, une armoire de 200 kilos bascule de la réserve du CDI et menace d'écraser la cour. La sonnerie retentit : tous les élèves et profs se mettent à danser la gigue sans pouvoir intervenir. L'armoire penche à quarante degrés au-dessus du bitume et personne ne peut l'arrêter. Mathéo s'élance, attrape un balai et coince l'armoire à temps, pulvérisant la porte d'entrée des vestiaires, mais sauvant la cour. Les douze propriétaires filent vers la cantine, sacs à dos au poing. La porte des vestiaires est en mille morceaux, mais le vieux canapé du foyer est enfin tranquille.",
+  "relecture": {
+    "fautes_corrigees": 6,
+    "remplaces": []
+  }
+}
