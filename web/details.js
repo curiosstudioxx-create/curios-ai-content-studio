@@ -35,6 +35,39 @@
     for (let i = 0; i < 70; i++) b((h01() - .5) * (w + 8), .2, 5.8 + h01() * 8, .12 + h01() * .2, .05, .12 + h01() * .2, un(['#8d8494', '#c9c2b4', '#6f8f4a', '#d9a441'])); // gravillons et feuilles
   }
 
+  // Réalisme : grain des matières, asphalte, marquages, ombres au pied des façades
+  const toile = (n, dessin, rep = 1) => {
+    const c = document.createElement('canvas'); c.width = c.height = n;
+    dessin(c.getContext('2d'));
+    const t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep);
+    t.encoding = T.sRGBEncoding; t.anisotropy = 8;
+    return t;
+  };
+  const grain = (min, rep) => toile(256, g => {
+    for (let y = 0; y < 256; y += 2) for (let x = 0; x < 256; x += 2) {
+      const v = min + h01() * (255 - min) | 0;
+      g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, y, 2, 2);
+    }
+  }, rep);
+  M.mat.map = grain(218, 1); M.mat.bumpMap = grain(0, 1); M.mat.bumpScale = .03; M.mat.needsUpdate = true;
+
+  const poser = (geo, x, y, z, m, ry = 0) => {
+    const p = new T.Mesh(geo.rotateX(-Math.PI / 2), m);
+    p.position.set(x, y, z); p.rotation.y = ry; p.receiveShadow = true; groupe.add(p);
+  };
+  poser(new T.CircleGeometry(130, 64), 0, -.07, 0, new T.MeshStandardMaterial({ map: grain(170, 60), color: '#5c5e63', roughness: .92 }));
+  const peinture = new T.MeshStandardMaterial({ color: '#d8d5c8', roughness: .8 });
+  for (const c of [-100, -60, -20, 20, 60, 100]) for (let t = -96; t <= 96; t += 6) {
+    if (Math.abs((t % 40 + 40) % 40 - 20) < 6 || Math.hypot(c, t) > 128) continue; // pas dans les carrefours
+    poser(new T.PlaneGeometry(.25, 2.5), c, -.05, t, peinture);
+    poser(new T.PlaneGeometry(2.5, .25), t, -.05, c, peinture);
+  }
+  const contact = new T.MeshBasicMaterial({ transparent: true, opacity: .45, depthWrite: false, map: toile(128, g => {
+    g.shadowColor = g.fillStyle = '#000'; g.shadowBlur = 20; g.fillRect(22, 22, 84, 84);
+  }) });
+  for (const [, , x, z, q, w] of lieux) poser(new T.PlaneGeometry(w + 5, 15), x, .17, z, contact, q * Math.PI / 2);
+
   // Flou en haut et en bas : effet maquette, qui détache les personnages du fond
   const flou = new T.ShaderPass({
     uniforms: { tDiffuse: { value: null }, pas: { value: new T.Vector2() } },
@@ -53,6 +86,9 @@ gl_FragColor=c/9.;}`
     axe.set(55, 45, 30).normalize(); dr.set(0, 1, 0).cross(axe).normalize(); ht.copy(axe).cross(dr);
     sun.intensity = 2.1; hemi.intensity = .28;
     sun.shadow.mapSize.set(4096, 4096);
+    // couleurs moins « jouet », halo plus discret, vitres plus réfléchissantes
+    grade.uniforms.sat.value = 1.02; grade.uniforms.gain.value.set(1.06, 1, .95);
+    bloom.strength = .12; M.win.envMapIntensity = 1.3;
     flou.uniforms.pas.value.set(7 / 1080, 7 / 1920);
   };
 })();
