@@ -13,7 +13,7 @@ def page_studio(dossier):
     html = source.read_text(encoding="utf-8")
     if REPERE not in html:
         raise SystemExit(f"web/ville.html ne contient pas « {REPERE} » : le pilote ne sait pas où se brancher.")
-    pilote = (RACINE / "web" / "studio.js").read_text(encoding="utf-8")
+    pilote = "\n".join((RACINE / "web" / f).read_text(encoding="utf-8") for f in ("studio.js", "details.js"))
     sortie = dossier / "studio.html"
     sortie.write_text(html.replace(REPERE, pilote + "\n" + REPERE, 1), encoding="utf-8")
     return sortie

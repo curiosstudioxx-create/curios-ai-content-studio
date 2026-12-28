@@ -29,18 +29,21 @@ def temps(s):
 
 
 def sous_titres(plans):
+    """Gros sous-titres en capitales, le mot prononcé en jaune (calage estimé dans la phrase)."""
     lignes = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
               "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, Bold, BorderStyle, Outline, Alignment, MarginL, MarginR, MarginV",
-              "Style: S,DejaVu Sans,72,&H00FFFFFF,&H00000000,-1,1,5,2,80,80,420", "", "[Events]",
+              "Style: S,DejaVu Sans,94,&H00FFFFFF,&H00000000,-1,1,9,2,60,60,560", "", "[Events]",
               "Format: Layer, Start, End, Style, Text"]
     debut = 0.0
     for p in plans:
-        duree, mots = p["images"] / FPS, p["texte"].split()
-        blocs = [" ".join(mots[i:i + 4]) for i in range(0, len(mots), 4)]
-        total, t = sum(map(len, blocs)), debut
-        for b in blocs:  # réparti selon la longueur du texte : approximatif à l'intérieur d'une phrase
-            fin = t + duree * len(b) / total
-            lignes.append(f"Dialogue: 0,{temps(t)},{temps(fin)},S,{b.replace('{', '(').replace('}', ')')}")
+        duree = p["images"] / FPS
+        mots = p["texte"].replace("{", "(").replace("}", ")").upper().split()
+        total, t = sum(len(m) + 1 for m in mots), debut
+        for i, m in enumerate(mots):
+            fin = t + duree * (len(m) + 1) / total
+            bloc = mots[i - i % 3:i - i % 3 + 3]
+            txt = " ".join("{\\c&H00D7FF&}" + x + "{\\c&HFFFFFF&}" if j == i % 3 else x for j, x in enumerate(bloc))
+            lignes.append(f"Dialogue: 0,{temps(t)},{temps(fin)},S,{txt}")
             t = fin
         debut += duree
     (SORTIE / "sous_titres.ass").write_text("\n".join(lignes), encoding="utf-8")
