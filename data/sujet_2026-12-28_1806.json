@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-28_1806-001",
+  "statut": "valide",
+  "titre": "Le Grand Buzzer de l'Espace",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde appuie frénétiquement sur le buzzer rouge dès que la cloche de l'entracte retentit, sauf moi. Sur la scène de l'Auditorium municipal, dix projecteurs aveuglants illuminent l'immense buzzer rouge installé sur le pupitre central. La cloche retentit : le jury de la finale se jette instantanément sur les dix buzzers et brise les boutons sous mes yeux ébahis. Il se retrouve avec les mains pleines de bouts de plastique. La cloche retentit de nouveau : le public entier quitte les gradins et se rue sur la scène pour écraser les cinquante buzzers de secours en hurlant. Le danseur vedette reste planté, les bras en croix, au milieu des spectateurs fous furieux. Un énorme lustre en cristal de trois tonnes se décroche du plafond et chute vers la scène. Mais tout le monde est trop occupé à marteler les buzzers pour l'éviter et personne ne regarde en l'air. J'attrape le micro du maire, assomme le mécanisme central du lustre à coups de pied et repousse le lustre. Il s'écrase sur la console de son, détruisant tout le matériel sono mais sauvant la salle de justesse. La scène est entièrement détruite, mais l'immense buzzer rouge fonctionne encore, clignotant sous les débris, prouvant que j'ai bien fait de ne jamais appuyer dessus.",
+  "mots": 214,
+  "duree_estimee_sec": 76,
+  "problemes": [],
+  "plan": {
+    "titre": "Le Grand Buzzer de l'Espace",
+    "accroche": "Sur la scène de l'Auditorium municipal, dix projecteurs aveuglants illuminent le immense buzzer rouge installé sur le pupitre central.",
+    "regle": "Dans cette ville, tout le monde appuie frénétiquement sur le buzzer rouge dès que la cloche de l'entracte retentit, sauf Mathéo.",
+    "evenements": [
+      "La cloche retentit : le jury de la finale se jette instantanément sur les dix buzzers et brise les boutons sous les yeux ébahis du premier candidat.",
+      "La cloche retentit de nouveau : le public entier quitte les gradins et se rue sur la scène pour écraser les cinquante buzzers de secours en hurlant, pendant que Kévin le danseur reste planté les bras en croix.",
+      "Un énorme lustre en cristal de trois tonnes se décroche du plafond et chute vers la scène, mais tout le monde est trop occupé à marteler les buzzers pour l'éviter."
+    ],
+    "chute": "Mathéo attrape le micro du maire, assomme le mécanisme central à coups de pied et repousse le lustre qui s'écrase sur la console de son, détruisant tout le matériel sono mais sauvant la salle.",
+    "phrase_finale": "La scène est entièrement détruite, mais le immense buzzer rouge fonctionne encore, clignotant sous les débris."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde appuie frénétiquement sur le buzzer rouge dès que la cloche de l'entracte retentit, sauf Mathéo. Sur la scène de l'Auditorium municipal, dix projecteurs aveuglants illuminent l'immense buzzer rouge installé sur le pupitre central. La cloche retentit : le jury de la finale se jette instantanément sur les dix buzzers et brise les boutons sous les yeux ébahis du premier candidat, pendant que le jury se retrouve avec des bouts de plastique plein les mains. La cloche retentit de nouveau : le public entier quitte les gradins et se rue sur la scène pour écraser les cinquante buzzers de secours en hurlant, pendant que Kévin le danseur reste planté les bras en croix au milieu des spectateurs fous furieux. Un énorme lustre en cristal de trois tonnes se décroche du plafond et chute vers la scène, mais tout le monde est trop occupé à marteler les buzzers pour l'éviter et personne ne regarde en l'air. Mathéo attrape le micro du maire, assomme le mécanisme central à coups de pied et repousse le lustre qui s'écrasase sur la console de son, détruisant tout le matériel sono mais sauvant la salle de justesse. La scène est entièrement détruite, mais l'immense buzzer rouge fonctionne encore, clignotant sous les débris.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
