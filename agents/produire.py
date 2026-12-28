@@ -1,5 +1,5 @@
 """Pipeline unique (manuel et auto) : histoire -> plans -> voix -> ville three.js -> MP4."""
-import argparse, json, math, pathlib, subprocess, sys, wave
+import argparse, array, json, math, pathlib, random, subprocess, sys, wave
 from director3d import RACINE, diriger
 sys.path.insert(0, str(RACINE / "engine"))
 from capture import filmer
@@ -21,6 +21,32 @@ def voix(plans):
         audio += pcm + bytes(p["images"] * HZ // FPS * 2 - len(pcm))
     with wave.open(str(SORTIE / "voix.wav"), "wb") as o:
         o.setnchannels(1), o.setsampwidth(2), o.setframerate(HZ), o.writeframes(bytes(audio))
+
+
+def bruitages(plans):
+    """Sons fabriqués par le code (aucun fichier) : souffle à chaque changement de plan, choc sur la chute."""
+    with wave.open(str(SORTIE / "voix.wav"), "rb") as r:
+        son = array.array("h", r.readframes(r.getnframes()))
+    alea = random.Random(7)
+
+    def ajouter(debut, duree, forme):
+        i0, n = max(0, int(debut * HZ)), int(duree * HZ)
+        for i in range(min(n, len(son) - i0)):
+            son[i0 + i] = max(-32768, min(32767, son[i0 + i] + int(forme(i / HZ, i / n))))
+
+    t = 0.0
+    for i, p in enumerate(plans):
+        if i:
+            doux = [0.0]
+            def souffle(_, k):
+                doux[0] += 0.25 * (alea.uniform(-1, 1) - doux[0])
+                return 7000 * doux[0] * math.sin(math.pi * k) ** 2
+            ajouter(t - 0.12, 0.3, souffle)
+        if i and i == len(plans) - 1:
+            ajouter(t, 0.6, lambda s, k: 9000 * math.sin(2 * math.pi * (85 - 30 * k) * s) * math.exp(-5 * k))
+        t += p["images"] / FPS
+    with wave.open(str(SORTIE / "voix.wav"), "wb") as o:
+        o.setnchannels(1), o.setsampwidth(2), o.setframerate(HZ), o.writeframes(son.tobytes())
 
 
 def temps(s):
@@ -66,6 +92,7 @@ def main():
     print("\n".join(board["alertes"]))
     if a.qualite != "apercu":
         voix(board["plans"])
+        bruitages(board["plans"])
     fichier = SORTIE / "storyboard.json"
     fichier.write_text(json.dumps(board, ensure_ascii=False, indent=1), encoding="utf-8")
     filmer(board["plans"], a.qualite)
