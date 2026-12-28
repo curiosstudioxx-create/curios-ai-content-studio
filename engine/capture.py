@@ -1,5 +1,5 @@
 """Filme web/ville.html avec Chrome : une capture par image."""
-import json, pathlib, subprocess, sys
+import base64, json, pathlib, subprocess, sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 REPERE = "window.CURIOS={"
@@ -13,7 +13,7 @@ def page_studio(dossier):
     html = source.read_text(encoding="utf-8")
     if REPERE not in html:
         raise SystemExit(f"web/ville.html ne contient pas « {REPERE} » : le pilote ne sait pas où se brancher.")
-    pilote = "\n".join((RACINE / "web" / f).read_text(encoding="utf-8") for f in ("studio.js", "details.js"))
+    pilote = "\n".join((RACINE / "web" / f).read_text(encoding="utf-8") for f in ("avatars.js", "studio.js", "details.js"))
     sortie = dossier / "studio.html"
     sortie.write_text(html.replace(REPERE, pilote + "\n" + REPERE, 1), encoding="utf-8")
     return sortie
@@ -47,6 +47,10 @@ def filmer(plans, qualite):
             page.wait_for_function("window.STUDIO", timeout=300000)
         except Exception:
             raise SystemExit("La ville n'a pas démarré : " + " | ".join(erreurs))
+        modeles = sorted(RACINE.glob("web/**/*.glb"))  # tes personnages
+        for f in modeles:
+            page.evaluate("([n,d]) => AVATARS.charger(n,d)", [f.stem, base64.b64encode(f.read_bytes()).decode()])
+        print(f"{len(modeles)} personnage(s) 3D chargé(s)", flush=True)
         page.evaluate("([p,l,h]) => STUDIO.preparer(p,l,h,false)", [persos, largeur, hauteur])
         n, temps = 0, 0.0
         for k, plan in enumerate(plans):
