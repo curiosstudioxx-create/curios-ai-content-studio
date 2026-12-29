@@ -55,11 +55,12 @@ def temps(s):
 
 
 def sous_titres(plans):
-    """Gros sous-titres en capitales, le mot prononcé en jaune (calage estimé dans la phrase)."""
+    """Gros sous-titres en capitales, le mot prononcé en jaune qui « saute » (calage estimé dans la phrase)."""
     lignes = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
               "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, Bold, BorderStyle, Outline, Alignment, MarginL, MarginR, MarginV",
-              "Style: S,DejaVu Sans,94,&H00FFFFFF,&H00000000,-1,1,9,2,60,60,560", "", "[Events]",
+              "Style: S,DejaVu Sans,100,&H00FFFFFF,&H00000000,-1,1,11,2,60,60,560", "", "[Events]",
               "Format: Layer, Start, End, Style, Text"]
+    saut = "{\\c&H00D7FF&\\fscx90\\fscy90\\t(0,80,\\fscx116\\fscy116)\\t(80,160,\\fscx108\\fscy108)}"
     debut = 0.0
     for p in plans:
         duree = p["images"] / FPS
@@ -68,7 +69,7 @@ def sous_titres(plans):
         for i, m in enumerate(mots):
             fin = t + duree * (len(m) + 1) / total
             bloc = mots[i - i % 3:i - i % 3 + 3]
-            txt = " ".join("{\\c&H00D7FF&}" + x + "{\\c&HFFFFFF&}" if j == i % 3 else x for j, x in enumerate(bloc))
+            txt = " ".join(saut + x + "{\\r}" if j == i % 3 else x for j, x in enumerate(bloc))
             lignes.append(f"Dialogue: 0,{temps(t)},{temps(fin)},S,{txt}")
             t = fin
         debut += duree
