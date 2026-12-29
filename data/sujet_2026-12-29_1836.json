@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-29_1836-001",
+  "statut": "valide",
+  "titre": "L'embouteillage de la A12",
+  "jeux": [
+    "un vrai embouteillage"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde klaxonne en continu avec la tête par la fenêtre dès qu'une voiture avance d'un mètre, sauf moi. Sur la portion de l'A12, au kilomètre 44, un panneau lumineux clignote en orange, pendant que le conducteur Jean retire sa cravate pour la nouer autour de son rétroviseur. La voiture avance d'un mètre. Mamie Josette, au volant de sa Twingo rose, klaxonne la tête par la fenêtre et lâche son dentier qui atterrit sur le pare-brise de la voiture derrière. La voiture avance d'un mètre. Kévin le footballeur, bloqué dans son SUV, hurle en klaxonnant si fort qu'il réveille le maire endormi sur la banquette arrière. Ce dernier se met à klaxonner avec ses deux pieds tout en beuglant au micro de sa voiture de fonction. Un camion-citerne rempli de trente mille litres de soupe à l'oignon roule à contresens sur la bande d'arrêt d'urgence et fonce droit sur le péage. Tout le monde klaxonne la tête par la fenêtre au lieu de freiner ou de bouger. J'attrape une barre de fer dans mon coffre, je bloque la direction du camion-citerne pour l'envoyer valser dans le décor. Cela provoque une immense inondation de soupe tiède sur tout le péage. Le péage est totalement détruit sous une tonne de soupe, mais Jean a enfin retrouvé sa cravate, ce qui me prouve que je n'avais vraiment aucune raison de klaxonner.",
+  "mots": 232,
+  "duree_estimee_sec": 82,
+  "problemes": [],
+  "plan": {
+    "titre": "L'embouteillage de la A12",
+    "accroche": "Sur la portion de l'A12, km 44, un panneau lumineux clignote en orange, pendant que Jean-Claude retire sa cravate pour la nouer autour de son rétroviseur.",
+    "regle": "Dans cette ville, tout le monde klaxonne en continu avec la tête par la fenêtre dès qu'une voiture avance d'un mètre, sauf Mathéo.",
+    "evenements": [
+      "La voiture avance d'un mètre : mamie Josette, au volant de sa Twingo rose, klaxonne la tête par la fenêtre et lâche son dentier qui atterrit sur le pare-brise de la voiture derrière.",
+      "La voiture avance d'un mètre : Kévin le footballeur, bloqué dans son SUV, hurle en klaxonnant si fort qu'il réveille le maire endormi sur la banquette arrière, lequel se met à klaxonner avec ses deux pieds tout en beuglant au micro de sa voiture de fonction.",
+      "Un camion-citerne rempli de trente mille litres de soupe à l'oignon roule à contresens sur la bande d'arrêt d'urgence et fonce droit sur le péage, mais tout le monde klaxonne la tête par la fenêtre au lieu de freiner ou de bouger."
+    ],
+    "chute": "Mathéo attrape une barre de fer dans son coffre, bloque la direction du camion-citerne pour l'envoyer valser dans le décor, provoquant une immense inondation de soupe tiède sur tout le péage.",
+    "phrase_finale": "Le péage est totalement détruit sous une tonne de soupe, mais Jean-Claude a enfin retrouvé sa cravate."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde klaxonne en continu avec la tête par la fenêtre dès qu'une voiture avance d'un mètre, sauf Mathéo. Sur la portion de l'A12, km 44, un panneau lumineux clignote en orange, pendant que Jean-Claude retire sa cravate pour la nouer autour de son rétroviseur. La voiture avance d'un mètre : mamie Josette, au volant de sa Twingo rose, klaxonne la tête par la fenêtre et lâche son dentier qui atterrit sur le pare-brise de la voiture derrière. La voiture avance d'un mètre : Kévin le footballeur, bloqué dans son SUV, hurle en klaxonnant si fort. Il réveille le maire endormi sur la banquette arrière, lequel se met à klaxonner avec ses deux pieds tout en beuglant au micro de sa voiture de fonction. Un camion-citerne rempli de trente mille litres de soupe à l'oignon roule à contresens sur la bande d'arrêt d'urgence et fonce droit sur le péage, mais tout le monde klaxonne la tête par la fenêtre au lieu de freiner ou de bouger. Mathéo attrape une barre de fer dans son coffre, bloque la direction du camion-citerne pour l'envoyer valser dans le décor, provoquant une immense inondation de soupe tiède sur tout le péage. Le péage est totalement détruit sous une tonne de soupe, mais Jean-Claude a enfin retrouvé sa cravate.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": [
+      "Jean-Claude"
+    ]
+  }
+}
