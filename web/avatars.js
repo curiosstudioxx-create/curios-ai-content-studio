@@ -1,5 +1,5 @@
 // Tes personnages 3D (web/glb/*.glb) : lecture du fichier et animation sans squelette.
-// La découpe bras / jambes / tête est faite d'après leur forme (tous ont la même silhouette).
+// Modèles « blocs » : la pièce de chaque sommet est écrite dans le fichier. Sinon elle est devinée d'après la forme.
 window.AVATARS = (() => {
   const modeles = {};
   const lisse = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -24,6 +24,7 @@ window.AVATARS = (() => {
     };
     return {
       pos: eclater(acc(p.attributes.POSITION), 3), uv: eclater(acc(p.attributes.TEXCOORD_0), 2),
+      part: p.attributes._PART == null ? null : eclater(acc(p.attributes._PART), 1),
       image: new Uint8Array(bin, im.byteOffset || 0, im.byteLength), mime: j.images[0].mimeType
     };
   }
@@ -52,8 +53,7 @@ window.AVATARS = (() => {
 
   // membres : 0 jambe gauche, 1 jambe droite, 2 bras gauche, 3 bras droit, 4 tête
   const PIVOTS = [[-.3, 1.5, 0], [.3, 1.5, 0], [-.6, 2.65, 0], [.6, 2.65, 0], [0, 2.95, 0]];
-  // Bras et jambes : chaque triangle appartient à un seul morceau et pivote d'un bloc (rien ne s'étire).
-  // La tête garde un raccord progressif pour ne pas couper les cheveux longs.
+  // Anciens modèles d'un seul bloc : bras et jambes devinés triangle par triangle.
   function decouper(pos) {
     const membre = new Uint8Array(pos.length / 3), poids = new Float32Array(pos.length / 3);
     for (let t = 0; t < poids.length; t += 3) {
@@ -70,11 +70,19 @@ window.AVATARS = (() => {
     return { membre, poids };
   }
 
+  // modèles « blocs » : 4 membres, tête, et le corps (5) qui ne bouge pas
+  const PIVOTS_BLOCS = [[-.41, 1.55, 0], [.41, 1.55, 0], [-.72, 3, 0], [.72, 3, 0], [0, 3.12, 0]];
+  function pieces(part) {
+    const membre = new Uint8Array(part.length), poids = new Float32Array(part.length);
+    for (let i = 0; i < part.length; i++) { membre[i] = Math.min(4, part[i]); poids[i] = part[i] < 5 ? 1 : 0; }
+    return { membre, poids, pivots: PIVOTS_BLOCS };
+  }
+
   // angles = 5 rotations [x, y, z] ; chaque sommet tourne autour de son pivot selon son poids
   function deformer(m, angles, sortiePos, sortieNor) {
     const { pos, nor, membre, poids } = m;
     for (let i = 0; i < poids.length; i++) {
-      const w = poids[i], q = 3 * i, k = membre[i], a = angles[k], p = PIVOTS[k];
+      const w = poids[i], q = 3 * i, k = membre[i], a = angles[k], p = (m.pivots || PIVOTS)[k];
       let x = pos[q] - p[0], y = pos[q + 1] - p[1], z = pos[q + 2] - p[2];
       let u = nor[q], v = nor[q + 1], t = nor[q + 2], c, s, h;
       if (w > 0) {
@@ -90,14 +98,14 @@ window.AVATARS = (() => {
   function preparerModele(tampon) {
     const m = lire(tampon);
     m.nor = normales(m.pos);
-    return Object.assign(m, decouper(m.pos));
+    return Object.assign(m, m.part ? pieces(m.part) : decouper(m.pos));
   }
 
   async function charger(nom, base64) {
     const m = preparerModele(Uint8Array.from(atob(base64), c => c.charCodeAt(0)).buffer);
     const t = new T.Texture(await createImageBitmap(new Blob([m.image], { type: m.mime })));
     t.flipY = false; t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.needsUpdate = true;
-    m.matiere = new T.MeshStandardMaterial({ map: t, roughness: .55, emissive: '#fff', emissiveMap: t, emissiveIntensity: .14, envMapIntensity: .45 });
+    m.matiere = new T.MeshStandardMaterial({ map: t, roughness: .55, emissive: '#fff', emissiveMap: t, emissiveIntensity: .14, envMapIntensity: .45, side: T.DoubleSide });
     modeles[nom] = m;
   }
 
@@ -113,7 +121,7 @@ window.AVATARS = (() => {
     const animer = () => {
       const [jg, jd, bg, bd] = m.map(o => o.rotation);
       const jambe = r => [borne(r.x, -1.1, .9), 0, 0];
-      const bras = r => [borne(r.x, -1.5, 1.2), 0, borne(r.z, -1.9, 1.9)]; // au-delà, le maillage se déchire
+      const bras = r => [borne(r.x, -1.5, 1.2), 0, borne(r.z, -1.9, 1.9)];
       const h = tete.rotation;
       deformer(d, [jambe(jg), jambe(jd), bras(bg), bras(bd), [h.x, h.y, h.z]], pos.array, nor.array);
       pos.needsUpdate = nor.needsUpdate = true;
