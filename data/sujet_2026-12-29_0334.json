@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-29_0334-001",
+  "statut": "valide",
+  "titre": "Le vol 404",
+  "jeux": [
+    "un vrai vol en avion"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde se met à imiter le bruit d'un réacteur d'avion avec la bouche dès que le signal lumineux de la ceinture s'allume, sauf moi. Dans la cabine du vol 404 à destination de Nice, le steward s'apprête à distribuer les plateaux repas tandis qu'un passager coince une valise géante dans le compartiment à bagages. Le signal lumineux s'allume. Le steward se fige net et fait « VROOOOO » à s'en rompre les cordes vocales en lâchant ses quatre plateaux repas. Le sol est jonché de petits pois volants. Le signal lumineux clignote à nouveau. Un joueur de football célèbre, assis au rang 12, hurle « BZZZZZ » les mains sur les oreilles. Le maire refuse d'attacher sa ceinture pour continuer son imitation de turbine et postillonne sur tout le dossier avant. Une violente turbulence secoue l'appareil et fait piquer le nez de l'avion. L'équipage et les passagers restent pétrifiés sur leurs sièges à hurler « VROOOOO » sans rien actionner. Les masques à oxygène tombent sur des têtes qui continuent de vibrer. Je me détache, fonce dans le cockpit et redresse le manche de l'appareil à la force des bras. Je pose l'avion d'un seul coup sec sur la piste. La roulette de nez détruit la rambarde du tarmac. La rambarde du tarmac est en mille morceaux, mais le steward a enfin récupéré son plateau repas intact.",
+  "mots": 232,
+  "duree_estimee_sec": 82,
+  "problemes": [],
+  "plan": {
+    "titre": "Le vol 404",
+    "accroche": "Dans la cabine du vol 404 à destination de Nice, le steward s'apprête à distribuer les plateaux repas tandis qu'un passager coince une valise géante dans le compartiment à bagages.",
+    "regle": "Dans cette ville, tout le monde se met à imiter le bruit d'un réacteur d'avion avec la bouche dès que le signal lumineux de la ceinture s'allume, sauf Mathéo.",
+    "evenements": [
+      "Le signal lumineux s'allume : le steward se fige net et fait 'VROOOOO' à s'en rompre les cordes vocales en lâchant ses quatre plateaux repas.",
+      "Le signal lumineux clignote à nouveau : Kévin le footballeur, assis au rang 12, se fige les mains sur les oreilles en hurlant 'BZZZZZ' pendant que le maire refuse d'attacher sa ceinture pour continuer son imitation de turbine.",
+      "Une violente turbulence secoue l'appareil et fait piquer le nez de l'avion, mais l'équipage et les passagers restent pétrifiés sur leurs sièges à hurler 'VROOOOO' sans rien actionner."
+    ],
+    "chute": "Mathéo se détache, fonce dans le cockpit, redresse le manche de l'appareil à la force des bras et pose l'avion d'un seul coup sec sur la piste, détruisant la rambarde du tarmac avec la roulette de nez.",
+    "phrase_finale": "La rambarde du tarmac est en mille morceaux, mais le steward a enfin récupéré son plateau repas intact."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde se met à imiter le bruit d'un réacteur d'avion avec la bouche dès que le signal lumineux de la ceinture s'allume, sauf Mathéo. Dans la cabine du vol 404 à destination de Nice, le steward s'apprête à distribuer les plateaux repas tandis qu'un passager coince une valise géante dans le compartiment à bagages. Le signal lumineux s'allume. Le steward se fige net et fait « VROOOOO » à s'en rompre les cordes vocales en lâchant ses quatre plateaux repas. Le sol est jonché de petits pois volants. Le signal lumineux clignote à nouveau. Kévin le footballeur, assis au rang 12, hurle « BZZZZZ » les mains sur les oreilles pendant que le maire refuse d'attacher sa ceinture pour continuer son imitation de turbine. Le maire postillonne sur tout le dossier avant. Une violente turbulence secoue l'appareil et fait piquer le nez de l'avion. L'équipage et les passagers restent pétrifiés sur leurs sièges à hurler « VROOOOO » sans rien actionner. Les masques à oxygène tombent sur des têtes qui continuent de vibrer. Mathéo se détache, fonce dans le cockpit et redresse le manche de l'appareil à la force des bras. Il pose l'avion d'un seul coup sec sur la piste. La roulette de nez détruit la rambarde du tarmac. La rambarde du tarmac est en mille morceaux, mais le steward a enfin récupéré son plateau repas intact.",
+  "relecture": {
+    "fautes_corrigees": 1,
+    "remplaces": []
+  }
+}
