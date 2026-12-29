@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-29_0333-001",
+  "statut": "rejete",
+  "titre": "Le coup de feu de la dernière chance",
+  "jeux": [
+    "un vrai restaurant en plein coup de feu"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde jongle avec sa cuillère dès que le chef crie « chaud devant », sauf moi qui garde toujours la tête froide. En plein service dans le restaurant Le Bouillon d'Or, les quatre-vingt-douze tickets de la table trois s'accumulent sur le long rail en métal. Je prends mon temps pendant que je pose une assiette de frites sur la table de la porte tournante. Le chef hurle « chaud devant » et le premier commis se fige net. Il lâche sa louche et rate sa jonglerie, envoyant sa soupe bouillante sur les quarante-six clients du premier rang. Le chef hurle « chaud devant » une nouvelle fois. La serveuse lâche ses huit assiettes en l'air pour essayer de rattraper sa cuillère, provoquant une avalanche de purée sur le sol de la cuisine. Une immense tour de pancakes haute de douze mètres s'effondre alors depuis le faux plafond en bloquant complètement la sortie principale. Malgré ce chaos total, tout le monde continue de jongler désespérément au lieu de fuir en catastrophe. J'attrape le tuyau d'arrosage géant de la plonge pour régler ce problème. J'inonde toute la salle afin de dissoudre rapidement cette fichue tour de pancakes, et je démolis accidentellement le comptoir en chêne massif avec la pression. Le magnifique comptoir est en miettes, mais l'assiette de frites que j'ai posée sur la porte tournante est totalement intacte.",
+  "mots": 232,
+  "duree_estimee_sec": 82,
+  "problemes": [
+    "recopie de « _2026-12-24_0539 » (11 passages identiques, ex. « dans le restaurant le bouillon d'or »)"
+  ],
+  "plan": {
+    "titre": "Le coup de feu de la dernière chance",
+    "accroche": "En plein service dans le restaurant Le Bouillon d'Or, les quatre-vingt-douze tickets de la table trois s'accumulent sur le rail pendant que le serveur pose une assiette de frites sur la table de la porte tournante.",
+    "regle": "Dans cette ville, tout le monde jongle avec sa cuillère dès que le chef crie « chaud devant », sauf Mathéo.",
+    "evenements": [
+      "Le chef hurle « chaud devant » : le premier commis se fige net, lâche sa louche et rate sa jonglerie, envoyant sa soupe bouillante sur les quarante-six clients du premier rang.",
+      "Le chef hurle « chaud devant » : la serveuse lâche ses huit assiettes en l'air pour essayer de rattraper sa cuillère, provoquant une avalanche de purée sur le sol de la cuisine.",
+      "Une immense tour de pancakes haute de douze mètres s'effondre depuis le faux plafond en bloquant la sortie, mais tout le monde continue de jongler désespérément au lieu de fuir."
+    ],
+    "chute": "Mathéo attrape le tuyau d'arrosage géant de la plonge, inonde toute la salle pour dissoudre la tour de pancakes, et démolit accidentellement le comptoir en chêne massif.",
+    "phrase_finale": "Le comptoir est en miettes, mais l'assiette de frites posée sur la porte tournante est intacte."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde jongle avec sa cuillère dès que le chef crie « chaud devant », sauf Mathéo. En plein service dans le restaurant Le Bouillon d'Or, les quatre-vingt-douze tickets de la table trois s'accumulent sur le rail pendant que le serveur pose une assiette de frites sur la table de la porte tournante. Le chef hurle « chaud devant » et le premier commis se fige net, lâche sa louche et rate sa jonglerie, envoyant sa soupe bouillante sur les quarante-six clients du premier rang. Le chef hurle « chaud devant » et la serveuse lâche ses huit assiettes en l'air pour essayer de rattraper sa cuillère, provoquant une avalanche de purée sur le sol de la cuisine. Une immense tour de pancakes haute de douze mètres s'effondre depuis le faux plafond en bloquant la sortie, mais tout le monde continue de jongler désespérément au lieu de fuir. Mathéo attrape le tuyau d'arrosage géant de la plonge, inonde toute la salle pour dissoudre la tour de pancakes, et démolit accidentellement le comptoir en chêne massif. Le comptoir est en miettes, mais l'assiette de frites posée sur la porte tournante est intacte.",
+  "relecture": {
+    "fautes_corrigees": 0,
+    "remplaces": []
+  }
+}
