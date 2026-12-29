@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-29_0615-001",
+  "statut": "rejete",
+  "titre": "Le sifflet du match",
+  "jeux": [
+    "un vrai match de foot de quartier"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cette ville, tout le monde enlève son short et fait la roue sur place dès que l'arbitre siffle, sauf moi. Sur la pelouse du stade municipal, à trois minutes du coup d'envoi, le ballon officiel repose sur le rond central. Un vieux canapé en skaï orange est installé sur la touche. L'arbitre siffle. Kévin le joueur enlève son short et fait la roue. Il rate complètement sa passe et casse la vitre de trois voitures. L'arbitre siffle. Mamie Josette, venue vendre ses sandwichs au bord du terrain, enlève son tablier et son short. Elle fait la roue en lâchant ses vingt-quatre barquettes de frites. Une meute de soixante sangliers en furie traverse le terrain en direction des spectateurs. Tous les joueurs et les supporters sont occupés à faire la roue en short. Ils sont totalement impuissants face à cette terrible menace qui fonce sur eux. Je reste en survêtement bien au chaud. J'attrape le canapé en skaï orange et le balance en travers du terrain pour bloquer les sangliers. J'écrase par la même occasion le banc de touche flambant neuf. Le banc de touche est réduit en miettes. Le canapé orange a sauvé le match, prouvant qu'en ville, tout le monde enlève son short et fait la roue sur place dès que l'arbitre siffle, sauf moi.",
+  "mots": 217,
+  "duree_estimee_sec": 77,
+  "problemes": [
+    "recopie de « _2026-12-27_1345 » (10 passages identiques, ex. « du coup d'envoi le ballon officiel »)"
+  ],
+  "plan": {
+    "titre": "Le sifflet du match",
+    "accroche": "Sur la pelouse du stade municipal, à trois minutes du coup d'envoi : le ballon officiel repose sur le rond central, tandis qu'un vieux canapé en skaï orange est installé sur la touche.",
+    "regle": "Dans cette ville, tout le monde enlève son short et fait la roue sur place dès que l'arbitre siffle, sauf Mathéo.",
+    "evenements": [
+      "L'arbitre siffle : Kévin le footballeur enlève son short et fait la roue, ratant complètement sa passe et cassant la vitre de trois voitures.",
+      "L'arbitre siffle : mamie Josette, venue vendre ses sandwichs au bord du terrain, enlève son tablier, son short et fait la roue en lâchant ses vingt-quatre barquettes de frites.",
+      "Une meute de soixante sangliers en furie traverse le terrain en direction des spectateurs, mais tous les joueurs et supporters, occupés à faire la roue en short, sont totalement impuissants."
+    ],
+    "chute": "Mathéo reste en survêtement, attrape le canapé en skaï orange et le balance en travers du terrain pour bloquer les sangliers, mais il écrase par la même occasion le banc de touche flambant neuf.",
+    "phrase_finale": "Le banc de touche est réduit en miettes, mais le canapé orange a sauvé le match."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enlève son short et fait la roue sur place dès que l'arbitre siffle, sauf Mathéo. Sur la pelouse du stade municipal, à trois minutes du coup d'envoi, le ballon officiel repose sur le rond central. Un vieux canapé en skaï orange est installé sur la touche. L'arbitre siffle. Kévin le footballeur enlève son short et fait la roue. Il rate complètement sa passe et casse la vitre de trois voitures. L'arbitre siffle. Mamie Josette, venue vendre ses sandwichs au bord du terrain, enlève son tablier et son short. Elle fait la roue en lâchant ses vingt-quatre barquettes de frites. Une meute de soixante sangliers en furie traverse le terrain en direction des spectateurs. Tous les joueurs et les supporters sont occupés à faire la roue en short. Ils sont totalement impuissants face à cette terrible menace qui fonce sur eux. Mathéo reste en survêtement bien au chaud. Il attrape le canapé en skaï orange et le balance en travers du terrain pour bloquer les sangliers. Il écrase par la même occasion le banc de touche flambant neuf. Le banc de touche est réduit en miettes, mais le canapé orange a sauvé le match.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
