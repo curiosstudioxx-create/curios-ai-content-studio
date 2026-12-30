@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-30_0542-001",
+  "statut": "valide",
+  "titre": "La Sonnerie du Cartable",
+  "jeux": [
+    "une vraie semaine de rentrée scolaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde enfile le cartable du voisin sur sa tête dès que la sonnerie de la cantine retentit, sauf moi. Au lycée du quartier, onze heures cinquante-cinq, le canapé du foyer déborde de cartables. La cantinière essuie ses lunettes, le délégué aligne les tickets resto, le principal trempe sa cuillère dans la purée. La sonnerie hurle. La cantinière attrape les cartables de vingt-trois sixièmes et les empile sur son crâne. Elle avance comme une tortue géante, renverse le présentoir à pommes, les fruits roulent jusqu'au portail. La sonnerie hurle. Le délégué hisse quarante-sept cartables sur sa tête, la tour dépasse du plafond du hall. Le CPE se cogne dedans et perd son talkie-walkie dans une manche de sac à dos. La sonnerie hurle. Le principal coiffe le cartable bourré de dossiers de l'inspectrice d'académie. Une remorque de trois cents baguettes dévale la pente sans frein. Personne ne la voit, tous aveuglés par leurs chargements. Moi, seul visage découvert, je sprinte dans la pente. Je saute sur le timon et tire le frein à main à deux mains. L'attelage fait un looping par-dessus le toit du bâtiment B. La remorque s'écrase sur le canapé du foyer en éparpillant les baguettes. Le toit du bâtiment B est ouvert, mais le canapé sent enfin bon la baguette croustillante.",
+  "mots": 219,
+  "duree_estimee_sec": 77,
+  "problemes": [],
+  "plan": {
+    "titre": "La Sonnerie du Cartable",
+    "accroche": "Au lycée Jean-Jaurès, 11h55 : le canapé du foyer des élèves déborde de cartables, Mamie Ginette essuie ses lunettes, Kévin le délégué aligne les tickets resto, le Principal trempe sa cuillère dans la purée de la cantine.",
+    "regle": "Dans cette ville, tout le monde enfile le cartable du voisin sur sa propre tête dès que la sonnerie de la cantine retentit, sauf Mathéo.",
+    "evenements": [
+      "La sonnerie hurle : Mamie Ginette attrape les cartables de vingt-trois sixièmes et les empile sur son crâne, elle avance comme une tortue géante et renverse le présentoir à pommes qui roule jusqu'au portail.",
+      "La sonnerie hurle : Kévin le délégué hisse quarante-sept cartables sur sa tête, la tour dépasse du plafond du hall, le CPE se cogne dedans et perd son walkie-talkie dans la manche d'un sac Eastpak.",
+      "La sonnerie hurle : Le Principal coiffe le cartable bourré de dossiers de l'inspectrice d'académie, pendant qu'une remorque de livraison de trois cents baguettes dévale la pente de la cour sans frein, mais personne ne la voit, tous aveuglés par leurs chargements."
+    ],
+    "chute": "Mathéo, seul visage découvert, sprint dans la pente, saute sur le timon de la remorque, tire le frein à main à deux mains et fait faire un looping à l'attelage par-dessus le toit du bâtiment B, la remorque s'écrase sur le canapé du foyer en éparpillant les baguettes.",
+    "phrase_finale": "Le toit du bâtiment B est ouvert, mais le canapé du foyer sent enfin bon la baguette croustillante."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enfile le cartable du voisin sur sa propre tête dès que la sonnerie de la cantine retentit, sauf Mathéo. Au lycée Jean-Jaurès, 11h55, le canapé du foyer déborde de cartables. Mamie Ginette essuie ses lunettes. Kévin le délégué aligne les tickets resto. Le Principal trempe sa cuillère dans la purée. La sonnerie hurle. Mamie Ginette attrape les cartables de vingt-trois sixièmes et les empile sur son crâne. Elle avance comme une tortue géante et renverse le présentoir à pommes. Les pommes roulent jusqu'au portail. La sonnerie hurle. Kévin hisse quarante-sept cartables sur sa tête, la tour dépasse du plafond du hall. Le CPE se cogne dedans et perd son walkie-talkie dans une manche Eastpak. La sonnerie hurle. Le Principal coiffe le cartable bourré de dossiers de l'inspectrice d'académie. Une remorque de trois cents baguettes dévale la pente sans frein. Personne ne la voit, tous aveuglés par leurs chargements. Mathéo, seul visage découvert, sprint dans la pente. Il saute sur le timon et tire le frein à main à deux mains. L'attelage fait un looping par-dessus le toit du bâtiment B. La remorque s'écrase sur le canapé du foyer en éparpillant les baguettes. Le toit du bâtiment B est ouvert, mais le canapé sent enfin bon la baguette croustillante.",
+  "relecture": {
+    "fautes_corrigees": 14,
+    "remplaces": [
+      "Eastpak (marque) -> sac à dos",
+      "Jean-Jaurès (nom réel d'établissement) -> lycée du quartier",
+      "Mamie Ginette (nom propre) -> la cantinière",
+      "Kévin (prénom propre) -> le délégué",
+      "Mathéo / Il (troisième personne) -> Moi / Je (première personne)",
+      "sprint (anglicisme) -> sprinte"
+    ]
+  }
+}
