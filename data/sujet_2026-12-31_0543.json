@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-31_0543-001",
+  "statut": "valide",
+  "titre": "Le Buzzer du Jury",
+  "jeux": [
+    "un vrai concours de talents"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde fige instantanément en jury sévère, bras croisés et sourcils froncés, dès que le buzzer rouge retentit, sauf moi. Dans les coulisses du théâtre municipal, la finale de « Talents Incroyables » bat son plein. Mamie Huguette tricote une écharpe de douze mètres pendant que Kevin huile soigneusement sa scie circulaire, le présentateur lustre son brushing impeccable. Le buzzer sonne pour un simple test technique. Huguette se fige net, ses aiguilles jaillissent et l'écharpe enroule son caniche en trente-deux tours serrés. Le buzzer retentit encore par erreur pendant la répétition générale de Kevin. Le magicien se fige en lévitation, sa scie continue de tourner, son assistante reste coincée quatre mètres au-dessus du sol, la tête en bas. Soudain, en direct, le lourd contrepoids de deux tonnes du rideau principal se détache. Les quatre cents spectateurs et le jury se figent sous l'ombre massive, menacés d'être littéralement écrasés net. Seul mobile, je saute sur la table de mixage et hurle « BUZZER ANNULÉ » dans le micro HF à saturation maximale. Le feedback audio projette violemment le contrepoids dans les cintres et arrache les quatre cents fauteuils d'orchestre. Le théâtre est complètement méconnaissable, pourtant Mamie Huguette retrouve son écharpe, toujours parfaitement tricotée autour de son caniche.",
+  "mots": 210,
+  "duree_estimee_sec": 74,
+  "problemes": [],
+  "plan": {
+    "titre": "Le Buzzer du Jury",
+    "accroche": "Dans les coulisses du Théâtre Municipal pour la finale de 'Talents Incroyables', Mamie Huguette tricote une écharpe de douze mètres, Kévin le magicien huile sa scie circulaire, et le présentateur Jean-Michel Apollon lustre son brushing impeccable.",
+    "regle": "Dans cette ville, tout le monde se fige en position de jury sévère (bras croisés, sourcils froncés) dès que le buzzer rouge retentit, sauf Mathéo.",
+    "evenements": [
+      "Le buzzer rouge retentit pour un test technique : Mamie Huguette se fige bras croisés, ses aiguilles jaillissent et l'écharpe enroule son caniche en trente-deux tours serrés.",
+      "Le buzzer rouge retentit par erreur pendant la répétition de Kévin : le magicien se fige en lévitation, sa scie continue de tourner et son assistante reste coincée quatre mètres au-dessus du sol, la tête en bas.",
+      "En direct, le contrepoids de deux tonnes du rideau de scène se détache : les quatre cents spectateurs et le jury se figent instantanément en position sévère au lieu de fuir, écrasés par l'ombre massive."
+    ],
+    "chute": "Mathéo, seul mobile, saute sur la table de mixage, hurle « BUZZER ANNULÉ » dans le micro HF à saturation maximale : le feedback audio projette le contrepoids dans les cintres mais arrache les quatre cents fauteuils d'orchestre.",
+    "phrase_finale": "Le théâtre est méconnaissable, mais Mamie Huguette retrouve son écharpe, toujours parfaitement tricotée autour du caniche."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde se fige en position de jury sévère (bras croisés, sourcils froncés) dès que le buzzer rouge retentit, sauf Mathéo. Dans les coulisses du Théâtre Municipal, la finale de « Talents Incroyables » commence. Mamie Huguette tricote une écharpe de douze mètres pendant que Kévin huile sa scie circulaire. Le présentateur Jean-Michel Apollon lustre son brushing impeccable. Le buzzer rouge retentit pour un test technique. Mamie Huguette se fige bras croisés. Ses aiguilles jaillissent et l'écharpe enroule son caniche en trente-deux tours serrés. Le buzzer rouge retentit par erreur pendant la répétition de Kévin. Le magicien se fige en lévitation. Sa scie continue de tourner. Son assistante reste coincée quatre mètres au-dessus du sol, la tête en bas. En direct, le contrepoids de deux tonnes du rideau se détache. Les quatre cents spectateurs et le jury se figent instantanément en position sévère. Ils sont écrasés par l'ombre massive. Mathéo, seul mobile, saute sur la table de mixage. Il hurle « BUZZER ANNULÉ » dans le micro HF à saturation maximale. Le feedback audio projette le contrepoids dans les cintres. Il arrache les quatre cents fauteuils d'orchestre. Le théâtre est méconnaissable. Mamie Huguette retrouve son écharpe, toujours parfaitement tricotée autour du caniche.",
+  "relecture": {
+    "fautes_corrigees": 1,
+    "remplaces": []
+  }
+}
