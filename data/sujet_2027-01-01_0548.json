@@ -1,0 +1,31 @@
+{
+  "id": "2027-01-01_0548-001",
+  "statut": "valide",
+  "titre": "L'anniversaire piége",
+  "jeux": [
+    "une vraie fête d'anniversaire"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans ma ville, tout le monde se bouche les oreilles et ferme les yeux dès que « Joyeux Anniversaire » retentit, sauf moi. Dans la salle polyvalente, la sono portable crache le tube à fond, mamie Georgette brandit férocement son gâteau à douze étages, Kévin aligne soigneusement cent quarante-quatre cadeaux. Le refrain démarre, Mamie Georgette se bouche les oreilles et ferme les yeux. Son gâteau bascule, une vague de crème ensevelit les chaussures neuves du maire. Mon cousin arrive en retard, la sono repart de plus belle. Kévin fige, cent quarante-quatre cadeaux dévalent l'escalier et forment un mur brillant bloquant la seule sortie. Un camion de location perd sa remorque, un château gonflable géant « Joyeux Anniversaire » de six mètres dévale la pente vers la baie vitrée. La sono tourne en boucle, personne ne voit le monstre arriver. J'arrache la batterie de la sono et la balance dans l'étang. Le silence tombe, tout le monde rouvre les yeux. Je lance la table du gâteau dans l'escalier pour freiner le château. Le château finit encastré dans la voiture officielle du maire. La sono repose en paix au fond de l'étang. Du gâteau à douze étages, il ne reste qu'une part sur la chaussure du maire.",
+  "mots": 205,
+  "duree_estimee_sec": 72,
+  "problemes": [],
+  "plan": {
+    "titre": "L'anniversaire piége",
+    "accroche": "Dans la salle polyvalente, la sono portable crache 'Joyeux Anniversaire', mamie Georgette brandit son gâteau à douze étages, Kévin aligne cent quarante-quatre cadeaux.",
+    "regle": "Dans cette ville, tout le monde se bouche les oreilles et ferme les yeux dès que la chanson 'Joyeux Anniversaire' retentit, sauf Mathéo.",
+    "evenements": [
+      "Le refrain démarre : mamie Georgette se bouchonne, ferme les yeux, et son gâteau à douze étages bascule en une vague de crème qui ensevelit les chaussures neuves du maire.",
+      "Le cousin arrive en retard, la sono repart : Kévin fige, cent quarante-quatre cadeaux dévalent l'escalier et forment un mur de papier brillant qui bloque la seule sortie.",
+      "Un camion de location perd sa remorque : un château gonflable géant 'Joyeux Anniversaire' de six mètres de haut dévale la pente vers la baïe vitrée, mais la sono tourne en boucle et personne ne voit le monstre arriver."
+    ],
+    "chute": "Mathéo arrache la batterie de la sono, le silence tombe, tout le monde rouvre les yeux, il lance la table du gâteau dans l'escalier pour freiner le château qui finit encastré dans la voiture officielle du maire.",
+    "phrase_finale": "La sono portable repose en paix au fond de l'étang, mais le gâteau à douze étages... il n'en reste qu'une part sur la chaussure du maire."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde se bouche les oreilles et ferme les yeux dès que la chanson 'Joyeux Anniversaire' retentit, sauf Mathéo. Dans la salle polyvalente, la sono portable crache 'Joyeux Anniversaire', mamie Georgette brandit son gâteau à douze étages, Kévin aligne cent quarante-quatre cadeaux. Le refrain démarre. Mamie Georgette se bouche les oreilles, ferme les yeux. Son gâteau à douze étages bascule, une vague de crème ensevelit les chaussures neuves du maire. Le cousin arrive en retard, la sono repart. Kévin fige, cent quarante-quatre cadeaux dévalent l'escalier et forment un mur de papier brillant qui bloque la seule sortie. Un camion de location perd sa remorque. Un château gonflable géant « Joyeux Anniversaire » de six mètres dévale la pente vers la baie vitrée. La sono tourne en boucle et personne ne voit le monstre arriver. Mathéo arrache la batterie de la sono. Le silence tombe. Tout le monde rouvre les yeux. Il lance la table du gâteau dans l'escalier pour freiner le château. Le château finit encastré dans la voiture officielle du maire. La sono portable repose en paix au fond de l'étang. Mais le gâteau à douze étages il n'en reste qu'une part sur la chaussure du maire.",
+  "relecture": {
+    "fautes_corrigees": 14,
+    "remplaces": []
+  }
+}
