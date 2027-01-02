@@ -1,0 +1,31 @@
+{
+  "id": "2027-01-02_0534-001",
+  "statut": "valide",
+  "titre": "Le Ding de l'Apocalypse",
+  "jeux": [
+    "un vrai vol en avion"
+  ],
+  "jeux_a_verifier": [],
+  "histoire": "Dans cet avion, la règle est stricte : au « ding » du voyant, tout le monde enfile son gilet jaune et tire la cordelette rouge, sauf moi. Rang 14, hublot : mamie Ginette range son tricot, l'influenceur Kévin calibre sa perche à selfie, le chef de cabine Marco verrouille son chariot repas. Au roulage, le « ding » retentit. Mamie Ginette gonfle son gilet en trois secondes et reste coincée entre le siège et la tablette, bloquant quatre hôtesses avec leur chariot de duty-free. En pleine turbulence, second « ding ». Kévin gonfle son gilet, décolle vers le plafond comme un ballon baudruche. Il reste scotché à la ventilation, obligeant douze passagers à lui tenir les chevilles pour ne pas boucher la sortie de secours. Le chariot repas géant, détaché par la secousse, dévale l'allée centrale à soixante kilomètres-heure vers la porte de secours. Les cent quatre-vingts passagers, gonflés comme des ballons, ne peuvent même pas lever le petit doigt. Seul dégonflé, je saute sur le chariot, freine avec l'extincteur de bord et l'encastre dans la cuisine, projetant quarante-deux plateaux sur le chef Marco. Le chariot est bon pour la casse, mais mamie Ginette retrouve son tricot intact sur le ventre du commandant, pendant que j'attache enfin ma ceinture sous son regard.",
+  "mots": 213,
+  "duree_estimee_sec": 75,
+  "problemes": [],
+  "plan": {
+    "titre": "Le Ding de l'Apocalypse",
+    "accroche": "Rang 14, hublot : Mamie Suzanne range son tricot, Kévin l'influenceur calibre sa perche à selfie, le chef Pedro verrouille son chariot repas.",
+    "regle": "Dans cette ville, tout le monde enfile son gilet de sauvetage jaune et tire la cordelette rouge dès que le 'ding' du voyant 'Attachez vos ceintures' retentit, sauf Mathéo.",
+    "evenements": [
+      "Le 'ding' sonne au roulage : Mamie Suzanne gonfle son gilet en trois secondes, reste coincée entre le siège et la tablette, et bloque le passage à quatre hôtesses avec son chariot de duty-free.",
+      "Le 'ding' sonne en pleine turbulence : Kévin l'influenceur gonfle le sien, décolle vers le plafond comme un ballon baudruche et reste scotché à la ventilation, obligeant douze passagers à lui tenir les chevilles pour qu'il ne bouche pas la sortie de secours.",
+      "Le chariot repas géant, détaché par la secousse, dévale l'allée centrale à soixante kilomètres-heure vers la porte de secours, mais les cent quatre-vingts passagers, tous gonflés comme des michelins, ne peuvent même pas lever le petit doigt."
+    ],
+    "chute": "Mathéo, seul dégonflé, saute sur le chariot, freine avec l'extincteur du bord et l'encastre dans la cuisine, projetant quarante-deux plateaux sur le chef Pedro.",
+    "phrase_finale": "Le chariot repas est bon pour la casse, mais Mamie Suzanne retrouve son tricot intact sur le ventre du commandant."
+  },
+  "format": "ville_regle",
+  "histoire_originale": "Dans cette ville, tout le monde enfile son gilet de sauvetage jaune et tire la cordelette rouge dès que le « ding » du voyant « Attachez vos ceintures » retentit, sauf Mathéo. Rang 14, hublot : Mamie Suzanne range son tricot, Kévin l'influenceur calibre sa perche à selfie, le chef Pedro verrouille son chariot repas. Le « ding » sonne au roulage : Mamie Suzanne gonfle son gilet en trois secondes et reste coincée entre le siège et la tablette. Elle bloque le passage à quatre hôtesses avec son chariot de duty-free. Le « ding » sonne en pleine turbulence : Kévin l'influenceur gonfle le sien et décolle vers le plafond comme un ballon baudruche. Il reste scotché à la ventilation, obligeant douze passagers à lui tenir les chevilles pour ne pas boucher la sortie de secours. Le chariot repas géant, détaché par la secousse, dévale l'allée centrale à soixante kilomètres-heure vers la porte de secours. Les cent quatre-vingts passagers, tous gonflés comme des michelins, ne peuvent même pas lever le petit doigt. Mathéo, seul dégonflé, saute sur le chariot, freine avec l'extincteur du bord et l'encastre dans la cuisine, projetant quarante-deux plateaux sur le chef Pedro. Le chariot repas est bon pour la casse, mais Mamie Suzanne retrouve son tricot intact sur le ventre du commandant.",
+  "relecture": {
+    "fautes_corrigees": 4,
+    "remplaces": []
+  }
+}
